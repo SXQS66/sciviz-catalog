@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "1.5.0",
-  "updatedAt": "2026-11-13",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-01",
   "pkg": {
     "version": "",
     "url": "",
@@ -10,13 +10,13 @@
   "tools": [
     {
       "id": "line",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "line",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/line.png?v=40b11e02",
       "price": "",
       "buyUrl": "",
-      "version": "1.5.0",
+      "version": "2.0.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -43,15 +43,31 @@
     },
     {
       "id": "heatmap",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "matrix",
       "glyph": "heatmap",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/heatmap.png?v=31e13adb",
       "price": "",
       "buyUrl": "https://xhslink.com/m/71f8ozIhzfJ",
-      "version": "7.6.0",
-      "changelog": "",
-      "versions": [],
+      "version": "7.9.0",
+      "changelog": "字体选项中文统一为三类写法，帮助文本去掉「内嵌」字样",
+      "versions": [
+        {
+          "version": "7.9.0",
+          "date": "2026-11-14",
+          "notes": "字体选项中文统一为三类写法，帮助文本去掉「内嵌」字样"
+        },
+        {
+          "version": "7.8.0",
+          "date": "2026-11-14",
+          "notes": "着色设置拆分为「预置色板」与「自定义色板」两个子块"
+        },
+        {
+          "version": "7.7.0",
+          "date": "2026-11-14",
+          "notes": "min/max 限值输入统一两列同排，Apply/Reset 按钮统一"
+        }
+      ],
       "cn": {
         "name": "热图",
         "scope": "转录组 / 蛋白组表达矩阵；聚类、标准化、色标可调",
@@ -76,7 +92,7 @@
     },
     {
       "id": "volcano",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "deg",
       "glyph": "volcano",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/volcano.png?v=ced09e80",
@@ -120,13 +136,13 @@
     },
     {
       "id": "meta-volcano",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "deg",
       "glyph": "volcano",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/meta-volcano.png?v=cfb3333f",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3YpS4GjsuP1",
-      "version": "4.2.0",
+      "version": "5.0.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -151,7 +167,7 @@
     },
     {
       "id": "degs-volcano",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "deg",
       "glyph": "volcano",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/degs-volcano.png?v=4cabc8d7",
@@ -183,7 +199,7 @@
     },
     {
       "id": "enrich-bar",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "hbar",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-bar.png?v=3f881dcc",
@@ -193,33 +209,30 @@
       "changelog": "",
       "versions": [],
       "cn": {
-        "name": "通用气泡-条形图",
-        "scope": "任意「类别 + 标签 + 数值」表格；富集/排名/问卷/金融通用，长标签自动换行，支持垂直布局",
+        "name": "富集气泡条形图",
+        "scope": "GO / KEGG 富集结果；条目名过长自动换行",
         "tags": [
-          "气泡图",
-          "条形图",
-          "通用绘图",
           "富集分析",
           "GO",
-          "KEGG"
+          "KEGG",
+          "气泡图",
+          "条形图"
         ]
       },
       "en": {
-        "name": "General Bubble-Bar Chart",
-        "scope": "Any table with a category, a label and numeric scores — enrichment, rankings, surveys or finance; long labels wrapped; vertical layout supported",
+        "name": "Enrichment Bubble-Bar",
+        "scope": "GO / KEGG terms as bubble bars, long labels wrapped",
         "tags": [
-          "bubble",
-          "bar",
-          "general plot",
           "enrichment",
           "GO",
-          "KEGG"
+          "KEGG",
+          "bubble"
         ]
       }
     },
     {
       "id": "enrich-lollipop",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "lollipop",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-lollipop.png?v=92383e23",
@@ -257,15 +270,26 @@
     },
     {
       "id": "gsea-bubble",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "bubble",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-bubble.png?v=ed6f39a2",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1EdB2lxvuSy",
-      "version": "5.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "5.3.0",
+      "changelog": "通用 uiHelpers 接管标签/滚动/回顶；设置区统一 form-range + ui-switch；示例图居中并与绘图区等高；滑杆重绘按帧节流",
+      "versions": [
+        {
+          "version": "5.3.0",
+          "date": "2026-11-25",
+          "notes": "通用 uiHelpers 接管标签/滚动/回顶；设置区统一 form-range + ui-switch；示例图居中并与绘图区等高；滑杆重绘按帧节流"
+        },
+        {
+          "version": "5.2.0",
+          "date": "2026-11-17",
+          "notes": "字体面板改用通用 fontSettingsKit；设置区绑定教程步骤并移除图标；撤销重做改用通用管理器，内置示例改为 Excel"
+        }
+      ],
       "cn": {
         "name": "GSEA 气泡图",
         "scope": "GSEA 通路结果；NES × 显著性 × 基因数三重编码",
@@ -290,7 +314,7 @@
     },
     {
       "id": "gsea-lollipop",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "lollipop",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-lollipop.png?v=c595a05d",
@@ -321,13 +345,13 @@
     },
     {
       "id": "go-center-bar",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "hbar",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/go-center-bar.png?v=e0e496e9",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1eTwzMuDItM",
-      "version": "2.2.0",
+      "version": "3.0.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -356,7 +380,7 @@
     },
     {
       "id": "gsea-ridge",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "ridge",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-ridge.png?v=6225baeb",
@@ -388,7 +412,7 @@
     },
     {
       "id": "enrich-sankey",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "sankey",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-sankey.png?v=4119ef37",
@@ -428,15 +452,21 @@
     },
     {
       "id": "enrich-chord",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "chord",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-chord.png?v=61b43556",
       "price": "",
       "buyUrl": "https://xhslink.com/m/62jr8IObW8a",
-      "version": "3.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "3.5.0",
+      "changelog": "内置示例与上传改用 Excel 工作簿；设置区绑定教程步骤并移除图标；通用模块替换与撤销重做上线",
+      "versions": [
+        {
+          "version": "3.5.0",
+          "date": "2026-11-16",
+          "notes": "内置示例与上传改用 Excel 工作簿；设置区绑定教程步骤并移除图标；通用模块替换与撤销重做上线"
+        }
+      ],
       "cn": {
         "name": "富集弦图",
         "scope": "富集条目与基因的对应关系；看共享基因",
@@ -459,15 +489,21 @@
     },
     {
       "id": "dot-pie",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "dotpie",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/dot-pie.png?v=13bea886",
       "price": "",
       "buyUrl": "https://xhslink.com/m/26AyG4tQSdu",
-      "version": "1.5.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.0.0",
+      "changelog": "期刊预设色板配色饼图分组且可单独改色；新增撤销/重做；设置区 UI 与教程全面优化",
+      "versions": [
+        {
+          "version": "2.0.0",
+          "date": "2026-11-16",
+          "notes": "期刊预设色板配色饼图分组且可单独改色；新增撤销/重做；设置区 UI 与教程全面优化"
+        }
+      ],
       "cn": {
         "name": "点饼组合图",
         "scope": "富集条目里「占比 + 数值」双编码；饼太小放不下时更清晰",
@@ -491,7 +527,7 @@
     },
     {
       "id": "bubble",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "bubble",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/bubble.png?v=384d2bcf",
@@ -522,15 +558,26 @@
     },
     {
       "id": "grouped-dot",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "enrich",
       "glyph": "dot",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/grouped-dot.png?v=0ea524c8",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4H9SDPltkce",
-      "version": "4.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "4.5.0",
+      "changelog": "性能优化：默认单栏336；点尺寸按短边收缩；复用js/general通用模块；教程逐面板",
+      "versions": [
+        {
+          "version": "4.5.0",
+          "date": "2026-11-19",
+          "notes": "性能优化：默认单栏336；点尺寸按短边收缩；复用js/general通用模块；教程逐面板"
+        },
+        {
+          "version": "4.3.0",
+          "date": "2026-11-19",
+          "notes": "缩小默认点尺寸；图例半径与图中一致；完全重绘加缓进动效；撤销重做与日志提示全量国际化"
+        }
+      ],
       "cn": {
         "name": "分组点图",
         "scope": "单细胞标记基因；多分组 × 多基因的表达与占比",
@@ -555,13 +602,13 @@
     },
     {
       "id": "cor-heatmap",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "matrix",
       "glyph": "heatmap",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/cor-heatmap.png?v=601cabb7",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8ocnYAtnRoK",
-      "version": "3.1.0",
+      "version": "3.5.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -587,15 +634,21 @@
     },
     {
       "id": "circular-heatmap",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "matrix",
       "glyph": "ring",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/circular-heatmap.png?v=bcdfb0ca",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3h3fLkhQQe3",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.5.0",
+      "changelog": "色板默认值修复；标注样式按需显示；聚类树线型/线宽/透明度；帮助按钮与教程逐面板对齐",
+      "versions": [
+        {
+          "version": "2.5.0",
+          "date": "2026-11-18",
+          "notes": "色板默认值修复；标注样式按需显示；聚类树线型/线宽/透明度；帮助按钮与教程逐面板对齐"
+        }
+      ],
       "cn": {
         "name": "环状热图",
         "scope": "基因组区间 / 染色体分布；环形排布省横向空间",
@@ -619,13 +672,13 @@
     },
     {
       "id": "cluster-enrich",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "matrix",
       "glyph": "cluster",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/cluster-enrich.png?v=587e6309",
       "price": "",
       "buyUrl": "",
-      "version": "1.5.0",
+      "version": "1.2.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -652,13 +705,13 @@
     },
     {
       "id": "mantel",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "matrix",
       "glyph": "corr",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/mantel.png?v=65d0925d",
       "price": "",
       "buyUrl": "https://xhslink.com/m/HHcp4m4Bcy",
-      "version": "2.1.0",
+      "version": "3.0.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -685,13 +738,13 @@
     },
     {
       "id": "matrix-cor",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "matrix",
       "glyph": "corr",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/matrix-cor.png?v=76efe283",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1FfxGFOdPgG",
-      "version": "2.1.0",
+      "version": "3.0.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -718,13 +771,13 @@
     },
     {
       "id": "venn",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "set",
       "glyph": "venn",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/venn.png?v=8abf9f53",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8c5qKX87Cnb",
-      "version": "2.2.0",
+      "version": "3.0.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -751,13 +804,13 @@
     },
     {
       "id": "upset",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "set",
       "glyph": "upset",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/upset.png?v=2ae7fcfc",
       "price": "",
       "buyUrl": "https://xhslink.com/m/7BYOOSvoY2Z",
-      "version": "6.1.0",
+      "version": "6.5.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -782,15 +835,21 @@
     },
     {
       "id": "stacked-bar",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "comp",
       "glyph": "stacked",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/stacked-bar.png?v=a1b2aedd",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3ioAISG2RCh",
-      "version": "5.4.0",
-      "changelog": "",
-      "versions": [],
+      "version": "6.0.0",
+      "changelog": "新增横向柱状图与逐类配色；设置界面与教程逐面板升级；通用模块替换冗余脚本",
+      "versions": [
+        {
+          "version": "6.0.0",
+          "date": "2026-11-22",
+          "notes": "新增横向柱状图与逐类配色；设置界面与教程逐面板升级；通用模块替换冗余脚本"
+        }
+      ],
       "cn": {
         "name": "堆叠柱状图",
         "scope": "物种 / 功能组成、流程占比；多组堆叠与百分比归一",
@@ -815,15 +874,21 @@
     },
     {
       "id": "pie",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "comp",
       "glyph": "pie",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/pie.png?v=29fe8478",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4Nr6ZrioyeV",
-      "version": "2.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "3.0.0",
+      "changelog": "支持 Excel 输入；标签可拖动带引线；旋转提速且教程与工具栏全量双语",
+      "versions": [
+        {
+          "version": "3.0.0",
+          "date": "2026-11-23",
+          "notes": "支持 Excel 输入；标签可拖动带引线；旋转提速且教程与工具栏全量双语"
+        }
+      ],
       "cn": {
         "name": "饼图 / 环形图",
         "scope": "少量类别的占比；类别少时优于堆叠柱",
@@ -846,15 +911,21 @@
     },
     {
       "id": "sunburst",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "comp",
       "glyph": "sunburst",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/sunburst.png?v=9d3d5661",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4wuOWAI7fze",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.5.0",
+      "changelog": "分组三列布局；颜色设置补齐；期刊预设不溢出；教程与工具栏全面汉化",
+      "versions": [
+        {
+          "version": "2.5.0",
+          "date": "2026-11-18",
+          "notes": "分组三列布局；颜色设置补齐；期刊预设不溢出；教程与工具栏全面汉化"
+        }
+      ],
       "cn": {
         "name": "旭日图",
         "scope": "层级占比（门 / 纲 / 目 / 科）；一眼看层级构成",
@@ -877,15 +948,21 @@
     },
     {
       "id": "flower",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "comp",
       "glyph": "flower",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/flower.png?v=6e7b1da8",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4mLdgYrJLo0",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "3.0.0",
+      "changelog": "帮助区全折叠；新增策展色板；Excel 直接输入；导出与 UI 全量通用模块",
+      "versions": [
+        {
+          "version": "3.0.0",
+          "date": "2026-11-23",
+          "notes": "帮助区全折叠；新增策展色板；Excel 直接输入；导出与 UI 全量通用模块"
+        }
+      ],
       "cn": {
         "name": "花瓣图",
         "scope": "多组 OTU / 基因交集与核心集；比韦恩图更省空间",
@@ -910,7 +987,7 @@
     },
     {
       "id": "network",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "relation",
       "glyph": "net",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/network.png?v=7a3042b1",
@@ -949,7 +1026,7 @@
     },
     {
       "id": "chord",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "relation",
       "glyph": "chord",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/chord.png?v=8fd46aa2",
@@ -980,15 +1057,21 @@
     },
     {
       "id": "sankey",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "relation",
       "glyph": "sankey",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/sankey.png?v=6584f30c",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AL54L4XGrTk",
       "version": "5.0.0",
-      "changelog": "",
-      "versions": [],
+      "changelog": "画布默认 Nature 整页；重绘渐入动效；滑块补齐标签与统一风格；标签大小写与换行全面升级；色板配色保留手改",
+      "versions": [
+        {
+          "version": "5.0.0",
+          "date": "2026-11-18",
+          "notes": "画布默认 Nature 整页；重绘渐入动效；滑块补齐标签与统一风格；标签大小写与换行全面升级；色板配色保留手改"
+        }
+      ],
       "cn": {
         "name": "桑基图",
         "scope": "多阶段流向（处理 → 物种 → 功能）；宽度即数量",
@@ -1011,15 +1094,20 @@
     },
     {
       "id": "path-net",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "relation",
       "glyph": "net",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/path-net.png?v=610a01b3",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1MXmxSdm1qB",
-      "version": "2.3.0",
-      "changelog": "新增：点击簇自动跳转设置面板、教程补齐 10 项设置说明；优化旋转动效不闪屏",
+      "version": "2.5.0",
+      "changelog": "示例路径与设置区体验优化；补齐双语教程、字体与PNG元数据；修复工程恢复",
       "versions": [
+        {
+          "version": "2.5.0",
+          "date": "2026-11-25",
+          "notes": "示例路径与设置区体验优化；补齐双语教程、字体与PNG元数据；修复工程恢复"
+        },
         {
           "version": "2.3.0",
           "date": "2026-11-13",
@@ -1028,7 +1116,7 @@
       ],
       "cn": {
         "name": "通路相似性网络",
-        "scope": "富集结果聚类成通路模块；从条目列表到主题",
+        "scope": "富集结果聚类成通路模块（aPEAR）；从条目列表到主题",
         "tags": [
           "富集分析",
           "通路",
@@ -1050,13 +1138,13 @@
     },
     {
       "id": "zi-pi",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "relation",
       "glyph": "net",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/zi-pi.png?v=5a4d10cd",
       "price": "",
       "buyUrl": "",
-      "version": "1.5.0",
+      "version": "1.2.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -1083,7 +1171,7 @@
     },
     {
       "id": "circle-packing",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "relation",
       "glyph": "packing",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/circle-packing.png?v=0bad38d7",
@@ -1114,15 +1202,21 @@
     },
     {
       "id": "scatter",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "scatter",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/scatter.png?v=2d5157f9",
       "price": "",
       "buyUrl": "https://xhslink.com/m/2YKt14rWtn3",
-      "version": "4.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "4.5.0",
+      "changelog": "轴范围独立成面板；字体改用 fontSettingsKit；等比例模式改为正方形且两轴刻度一致；教程逐面板重做",
+      "versions": [
+        {
+          "version": "4.5.0",
+          "date": "2026-11-17",
+          "notes": "轴范围独立成面板；字体改用 fontSettingsKit；等比例模式改为正方形且两轴刻度一致；教程逐面板重做"
+        }
+      ],
       "cn": {
         "name": "散点图",
         "scope": "两变量关系、相关趋势；可加拟合线与置信带",
@@ -1145,7 +1239,7 @@
     },
     {
       "id": "four-quadrant",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "quadrant",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/four-quadrant.png?v=38ece8b8",
@@ -1177,7 +1271,7 @@
     },
     {
       "id": "nine-quadrant",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "nine",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/nine-quadrant.png?v=39b8c143",
@@ -1208,15 +1302,21 @@
     },
     {
       "id": "ternary",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "ternary",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/ternary.png?v=8a921080",
       "price": "",
       "buyUrl": "https://xhslink.com/m/6f5NUVGZFhF",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.0.0",
+      "changelog": "Excel 首选输入与示例修复；尺寸切换、控件状态、撤销重做与双语文档校准",
+      "versions": [
+        {
+          "version": "2.0.0",
+          "date": "2026-11-29",
+          "notes": "Excel 首选输入与示例修复；尺寸切换、控件状态、撤销重做与双语文档校准"
+        }
+      ],
       "cn": {
         "name": "三元图",
         "scope": "三组分比例（土壤质地、微生物门、营养配比）",
@@ -1240,7 +1340,7 @@
     },
     {
       "id": "box-violin",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "box",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/box-violin.png?v=3972ba30",
@@ -1271,7 +1371,7 @@
     },
     {
       "id": "survival",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "survival",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/survival.png?v=ae142ed1",
@@ -1304,13 +1404,13 @@
     },
     {
       "id": "forest",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "forest",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/forest.png?v=e8a4b3fc",
       "price": "",
       "buyUrl": "",
-      "version": "1.5.0",
+      "version": "1.3.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -1336,13 +1436,13 @@
     },
     {
       "id": "bump",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "dist",
       "glyph": "bump",
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "1.5.0",
+      "version": "1.2.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -1367,7 +1467,7 @@
     },
     {
       "id": "radar",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "shape",
       "glyph": "radar",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/radar.png?v=4e0ef89b",
@@ -1398,7 +1498,7 @@
     },
     {
       "id": "polar-bar",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "shape",
       "glyph": "polar",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/polar-bar.png?v=8614e8c9",
@@ -1430,7 +1530,7 @@
     },
     {
       "id": "radial-bar",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "shape",
       "glyph": "radial",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/radial-bar.png?v=b6dea96b",
@@ -1461,13 +1561,13 @@
     },
     {
       "id": "rose",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "shape",
       "glyph": "rose",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/rose.png?v=08fc099a",
       "price": "",
       "buyUrl": "",
-      "version": "1.5.0",
+      "version": "1.2.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -1492,7 +1592,7 @@
     },
     {
       "id": "panel-forge",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "shape",
       "glyph": "panel",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/panel-forge.png?v=0a526fcd",
@@ -1525,7 +1625,7 @@
     },
     {
       "id": "as-te",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "omics",
       "glyph": "genome",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/as-te.png?v=087c1dbd",
@@ -1557,13 +1657,13 @@
     },
     {
       "id": "synteny",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "omics",
       "glyph": "synteny",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/synteny.png?v=0c6d7576",
       "price": "",
       "buyUrl": "",
-      "version": "1.5.0",
+      "version": "1.2.0",
       "changelog": "",
       "versions": [],
       "cn": {
@@ -1588,7 +1688,7 @@
     },
     {
       "id": "map",
-      "addedAt": "2026-11-13",
+      "addedAt": "2026-12-01",
       "group": "omics",
       "glyph": "map",
       "thumb": "",
