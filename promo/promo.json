@@ -367,6 +367,19 @@
         "zip"
       ],
       "path": "040-install-svz-zip.html"
+    },
+    {
+      "id": "041-panel-forge-guide",
+      "title": "37 号 SCI 拼图工作台：把小图拼成一张能投出去的 Figure",
+      "summary": "四张图拼成一张 A4 面板图，间距、编号、字体全得自己盯。37 号把「定画布 → 放图 → 对齐 → 导出」做成一条直线，全程在浏览器本地完成，不用装 R 包。",
+      "date": "2026-12-01",
+      "tags": [
+        "拼图",
+        "多面板",
+        "终稿",
+        "离线"
+      ],
+      "path": "041-panel-forge-guide.html"
     }
   ]
 }

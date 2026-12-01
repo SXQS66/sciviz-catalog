@@ -42,28 +42,40 @@
   --line:#e6ebf2;--line2:#f1f4f8;
 
   /* ---- 品牌色：交互蓝（style.css --accent）+ 品牌紫（style.css --primary） ---- */
-  --brand:#4568bd;--brand2:#845EC2;--tint:#eef2ff;
+  --brand:#4568bd;--brand2:#845EC2;--brand-ink:#ffffff;--tint:#eef2ff;
+
+  /* ---- 三个面：纸 / 卡 / 软底 ----
+     正文在查看器里是「深色壳里的一张纸」，这三个面必须能整层换掉：
+     深色主题下 --card 是深灰、--page 更深一档，浅色主题下是白与浅灰。
+     下面这组浅色值只是**没拿到主题时的兜底**；promo.js 把父页的 --t-*
+     折算成同名变量发进来后，整套面、墨、线会一起换成当前主题的色值。 ---- */
+  --page:#f2f5fa;--card:#ffffff;--soft:#fafbff;
+
+  /* ---- 代码与语义色：浅底一套，深底在文末整组覆盖 ---- */
+  --dot:#c3cddf;--inline-code:#9d3b5d;--pre-bg:#141a2e;
+  --warn-bd:#f3d9a4;--warn-bg:#fdf8ee;--warn-ink:#6b5618;--warn-strong:#8a6d1f;
+  --tip-bd:#cfe8d8;--tip-bg:#f2faf5;--tip-ink:#2e5e41;--tip-strong:#2e5e41;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fa;color:var(--ink);
+body{margin:0;background:var(--page);color:var(--ink);
   font:17px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",
        "Microsoft YaHei",system-ui,sans-serif;-webkit-text-size-adjust:100%;
   font-kerning:normal;padding:24px 16px 32px}
 /* 正文 = 一张白卡：与 Hub 的 .hub-shell 同一语言（--r-lg + 柔阴影 + 1px 描边）。
    早期是 min-height:100vh 的满屏白条：圆角看不见、左右留白等于 0，
    在 46px 深色查看器条下面像一张纸直接铺到屏幕边缘。 */
-.post{max-width:768px;margin:0 auto;background:#fff;border-radius:var(--r-lg);
+.post{max-width:768px;margin:0 auto;background:var(--card);border-radius:var(--r-lg);
   box-shadow:0 10px 30px rgba(31,43,61,.07),0 0 0 1px var(--line);
   overflow:hidden}
 
 /* ---- 标题区 ---- */
 .hero{padding:40px 30px 24px;
-  background:linear-gradient(165deg,var(--tint) 0%,#fff 70%)}
+  background:linear-gradient(165deg,var(--tint) 0%,var(--card) 70%)}
 .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
   font-size:12px;color:var(--muted);letter-spacing:.02em}
 .no{display:inline-block;padding:2px 10px;border-radius:var(--r-pill);
-  background:var(--brand);color:#fff;font-weight:700;letter-spacing:.06em}
-.dot{width:3px;height:3px;border-radius:50%;background:#c3cddf}
+  background:var(--brand);color:var(--brand-ink);font-weight:700;letter-spacing:.06em}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--dot)}
 .hero h1{margin:16px 0 12px;font-size:1.78rem;line-height:1.4;
   letter-spacing:-.01em}
 /* 导语：左侧竖线与 h2 装饰条同一色系（品牌紫）。早期写的是 var(--tint)，
@@ -111,7 +123,7 @@ sup{font-size:.72em;color:var(--muted)}
 /* ---- 配图 ---- */
 figure{margin:22px 0 24px}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);
-  border-radius:var(--r-md);background:#fff}
+  border-radius:var(--r-md);background:var(--card)}
 figcaption{margin-top:9px;font-size:12.5px;line-height:1.7;color:var(--muted);
   text-align:center}
 
@@ -119,7 +131,7 @@ figcaption{margin-top:9px;font-size:12.5px;line-height:1.7;color:var(--muted);
 .table-wrap{overflow-x:auto;margin:18px 0 20px;border:1px solid var(--line);
   border-radius:var(--r-md);-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.65;
-  color:var(--ink2);background:#fff}
+  color:var(--ink2);background:var(--card)}
 thead th{background:var(--tint);color:var(--ink);font-weight:600;text-align:left;
   padding:9px 14px;border-bottom:2px solid var(--brand);white-space:nowrap}
 td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -127,7 +139,7 @@ td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
    「背景基因 / 集」很难看 —— 让它们不折行（表宽不够时由 .table-wrap 横向滚动） */
 td:first-child{white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
-tbody tr:nth-child(even){background:#fafbff}
+tbody tr:nth-child(even){background:var(--soft)}
 td code{white-space:nowrap}
 
 
@@ -141,8 +153,8 @@ td code{white-space:nowrap}
 /* ---- 行内代码与代码块 ---- */
 code{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
   font-size:.82em;background:var(--line2);border:1px solid var(--line);border-radius:var(--r-xs);
-  padding:.1em .4em;color:#9d3b5d;word-break:break-word}
-pre{margin:18px 0 20px;padding:15px 18px;background:#141a2e;color:#d9e2f5;
+  padding:.1em .4em;color:var(--inline-code);word-break:break-word}
+pre{margin:18px 0 20px;padding:15px 18px;background:var(--pre-bg);color:#d9e2f5;
   border-radius:var(--r-md);overflow-x:auto;font-size:13px;line-height:1.75;
   font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
   -webkit-overflow-scrolling:touch}
@@ -158,13 +170,13 @@ blockquote{margin:16px 0 18px;padding:12px 16px;border-left:4px solid var(--bran
 blockquote p{margin:0 0 6px;color:var(--ink)}
 blockquote p:last-child{margin:0}
 .note{margin:16px 0 18px;padding:12px 16px;border-radius:var(--r-md);font-size:.92rem;
-  line-height:1.8;border:1px solid var(--line);background:#fafbff;color:var(--ink2)}
+  line-height:1.8;border:1px solid var(--line);background:var(--soft);color:var(--ink2)}
 .note p{margin:0 0 6px}
 .note p:last-child{margin:0}
-.note-warn{border-color:#f3d9a4;background:#fdf8ee;color:#6b5618}
-.note-warn strong,.note-warn b{color:#8a6d1f}
-.note-tip{border-color:#cfe8d8;background:#f2faf5;color:#2e5e41}
-.note-tip strong,.note-tip b{color:#2e5e41}
+.note-warn{border-color:var(--warn-bd);background:var(--warn-bg);color:var(--warn-ink)}
+.note-warn strong,.note-warn b{color:var(--warn-strong)}
+.note-tip{border-color:var(--tip-bd);background:var(--tip-bg);color:var(--tip-ink)}
+.note-tip strong,.note-tip b{color:var(--tip-strong)}
 
 /* ---- 参考文献 ----
    规范（No.000 §9）要求「h3.refs-title + ol.refs」成对出现。早期只有 9 篇
@@ -202,13 +214,51 @@ hr{border:0;border-top:1px dashed var(--line);margin:26px 0}
 }
 
 /* ---- 参考文献悬浮提示（样式源：index.html → assets/css/style.css 的 .tooltip：黑底白字/圆角6px/12px字号） ---- */
-.ref-tip{position:fixed;z-index:1000;max-width:380px;padding:8px 12px;
+.ref-tip{position:fixed;z-index:1000;max-width:min(380px,calc(100vw - 16px));padding:8px 12px;
   background:rgba(0,0,0,0.8);color:#ffffff;border-radius:var(--r-xs);
   font-size:12px;line-height:1.7;pointer-events:none!important;
   opacity:0;visibility:hidden;transition:opacity .12s ease;
   white-space:normal;word-break:break-word}
 .ref-tip.on{opacity:1;visibility:visible}
-sup.ref-cite{cursor:help;padding:0 1px}
+sup.ref-cite{cursor:pointer;padding:0 2px;border-radius:var(--r-xs)}
+sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
+  background:var(--tint);color:var(--brand)}
+@media (prefers-reduced-motion:reduce){.ref-tip{transition:none}}
+
+/* ============================================================
+ * 深色主题
+ *
+ * 正文是 srcdoc 自包含文档：沙箱里没有 allow-same-origin，读不到父页的
+ * localStorage，也拿不到父页的 --t-* 令牌。主题只能写进文档本身：
+ *   · promo.js 注入 srcdoc 时把 data-theme / data-theme-mode 挂到本文档的
+ *     <html> 上 —— 第一帧就是对的，不会先闪一张白纸；
+ *   · 阅读中切主题由 postMessage 改这两个属性，并把这个主题的令牌
+ *     折算成 --ink/--card/--brand… 直接写在根元素的行内 style 上。
+ *     行内 style 的优先级高于本段，所以真实主题色总会压过这里的兜底值。
+ *     这里的深灰蓝是**兜底**：脚本没跑、或父页没启用主题时的深色底。
+ *
+ * 这里不把浅色反相：深底上的品牌色要提亮（原 #4568bd 在 #181E2A 上
+ * 只有 2.6:1），墨色要降到不刺眼的白。整组只改变量 —— 凡是浅色写死在
+ * 属性里的地方已经全部改成 var()，深度切换不需要逐条重写选择器。
+ * ============================================================ */
+:root[data-theme-mode="dark"]{
+  color-scheme:dark;
+  --ink:#E9EDF7;--ink2:#C3CBDE;--muted:#939EB6;
+  --line:#2A3244;--line2:#202734;
+  --brand:#9DB4F5;--brand2:#C0A6F5;--brand-ink:#0F1420;--tint:#212A3D;
+  --page:#10141C;--card:#181E2A;--soft:#1C2330;
+  /* 行内代码的玫红是给浅底调的，深底要提亮到 7:1 以上 */
+  --dot:#41506B;--inline-code:#F2A9C4;--pre-bg:#0F1420;
+  --warn-bd:#4A3A1C;--warn-bg:#2A2417;--warn-ink:#EBCB92;--warn-strong:#F5DCA8;
+  --tip-bd:#25453A;--tip-bg:#16261F;--tip-ink:#AFDCC3;--tip-strong:#C6EAD6;
+}
+/* 白卡投影在深底上太重，换成黑投影；描边仍取 --line */
+:root[data-theme-mode="dark"] .post{
+  box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+/* 代码块本来就是深底：在深卡上再压一档并补一圈内描边，否则与卡面糊成一片 */
+:root[data-theme-mode="dark"] pre{box-shadow:inset 0 0 0 1px #262E40}
+:root[data-theme-mode="dark"] .ref-tip{background:rgba(8,11,18,.94);color:#F2F5FB;
+  box-shadow:0 6px 20px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -408,40 +458,119 @@ sup.ref-cite{cursor:help;padding:0 1px}
 
 </article>
 
-<!-- 参考文献悬浮提示：hover 正文 sup 角标 → 按 index.html 规定的 .tooltip 样式复现参考文献详情 -->
+<!-- 参考文献悬浮提示：鼠标悬停或键盘聚焦显示；Enter/Space 或点击固定，Escape 关闭。 -->
 <script>
 (function(){
   'use strict';
   var refs = document.querySelectorAll('ol.refs > li');
   if (!refs.length) return;
   var tip = document.createElement('div');
+  tip.id = 'promoRefTip';
   tip.className = 'ref-tip';
   tip.setAttribute('role', 'tooltip');
+  tip.setAttribute('aria-hidden', 'true');
   document.body.appendChild(tip);
-  function move(e){
+  var active = null, pinned = null;
+
+  function expanded(s, value){
+    if (s) s.setAttribute('aria-expanded', value ? 'true' : 'false');
+  }
+  function place(s){
+    var r = s.getBoundingClientRect();
     var w = tip.offsetWidth, h = tip.offsetHeight;
-    var x = e.clientX + 14, y = e.clientY + 16;
-    if (x + w > window.innerWidth - 8) x = e.clientX - w - 14;
+    var x = r.left + r.width / 2 - w / 2, y = r.bottom + 8;
+    if (x + w > window.innerWidth - 8) x = window.innerWidth - w - 8;
     if (x < 8) x = 8;
-    if (y + h > window.innerHeight - 8) y = e.clientY - h - 14;
+    if (y + h > window.innerHeight - 8) y = r.top - h - 8;
     if (y < 8) y = 8;
     tip.style.left = x + 'px';
     tip.style.top = y + 'px';
   }
-  function hide(){ tip.classList.remove('on'); }
+  function show(s, n, pin){
+    if (active && active !== s) expanded(active, false);
+    if (pinned && pinned !== s) { expanded(pinned, false); pinned = null; }
+    active = s;
+    if (pin) pinned = s;
+    tip.textContent = '[' + n + '] ' + (refs[n-1].textContent || '').replace(/\s+/g, ' ').trim();
+    tip.classList.add('on');
+    tip.setAttribute('aria-hidden', 'false');
+    expanded(s, true);
+    place(s);
+  }
+  function hide(force){
+    if (pinned && force !== true) return;
+    expanded(active, false);
+    expanded(pinned, false);
+    active = pinned = null;
+    tip.classList.remove('on');
+    tip.setAttribute('aria-hidden', 'true');
+  }
+  function reposition(){ if (active) place(active); }
+
   Array.prototype.forEach.call(document.querySelectorAll('.body sup, .post sup'), function (s) {
     var n = parseInt(s.textContent, 10);
     if (!(n >= 1 && n <= refs.length)) return;
     s.classList.add('ref-cite');
-    s.addEventListener('mouseenter', function (e) {
-      tip.textContent = '[' + n + '] ' + (refs[n-1].textContent || '').replace(/\s+/g, ' ').trim();
-      tip.classList.add('on');
-      move(e);
+    s.setAttribute('tabindex', '0');
+    s.setAttribute('role', 'button');
+    s.setAttribute('aria-label', '参考文献 ' + n);
+    s.setAttribute('aria-describedby', tip.id);
+    expanded(s, false);
+    s.addEventListener('mouseenter', function () { show(s, n, false); });
+    s.addEventListener('mouseleave', function () { if (active === s && pinned !== s) hide(false); });
+    s.addEventListener('focus', function () { show(s, n, false); });
+    s.addEventListener('blur', function () { if (active === s) hide(true); });
+    s.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (pinned === s) hide(true); else show(s, n, true);
     });
-    s.addEventListener('mousemove', move);
-    s.addEventListener('mouseleave', hide);
+    s.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        if (pinned === s) hide(true); else show(s, n, true);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        hide(true);
+      }
+    });
   });
-})();
-</script>
+  document.addEventListener('click', function (e) {
+    if (active && !active.contains(e.target)) hide(true);
+  });
+  window.addEventListener('resize', reposition, { passive: true });
+  window.addEventListener('scroll', reposition, { passive: true, capture: true });
+})();</script>
+<!-- 主题接收：父页用 postMessage 下发主题与调色板（沙箱里读不到父页令牌）。 -->
+<script>
+(function(){
+  'use strict';
+  if (window.top === window) return;      // 直接打开正文（没有父页）：保持自己的浅色底
+  var root = document.documentElement;
+
+  function apply(m){
+    if (!m) return;
+    if (m.theme) root.setAttribute('data-theme', m.theme);
+    root.setAttribute('data-theme-mode', m.mode === 'dark' ? 'dark' : 'light');
+    var p = m.palette || {};
+    for (var k in p) {
+      if (Object.prototype.hasOwnProperty.call(p, k)) root.style.setProperty(k, p[k]);
+    }
+  }
+
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if (!d || d.sciviz !== 'promo-theme') return;
+    apply(d);
+  });
+
+  /* 首帧只靠 srcdoc 里挂的 data-theme-mode（浅/深兜底）；真实色值要问父页要。
+     父页可能还没绑好监听，所以补问一次；两次之后不再重试。 */
+  function ping(){
+    try { parent.postMessage({ sciviz: 'promo-theme-ping' }, '*'); } catch (err) {}
+  }
+  ping();
+  setTimeout(ping, 400);
+})();</script>
 </body>
 </html>
