@@ -272,14 +272,14 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span>SciViz Kit · 推文与教程</span>
     </div>
     <h1>富集分析完整十法</h1>
-    <p class="lede">ORA / GSEA / ssGSEA / GSVA … 十种方法的适用前提与选择路径。</p>
+    <p class="lede">ORA、FCS 与拓扑三类方法的适用前提，以及按数据与问题选择方法的路径。</p>
     <div class="chips"><span class="chip">富集</span><span class="chip">ORA</span><span class="chip">GSEA</span><span class="chip">方法学</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>三种范式：回答的问题不同</h2>
-    <p>富集分析的本质，是把零散的分子变化翻译成可理解的生物学功能。按统计思路分成三代：<strong>ORA</strong>（过表征分析）、<strong>FCS</strong>（功能集打分，如 GSEA<sup>1</sup> / ssGSEA / GSVA<sup>2</sup>）、<strong>PT</strong>（通路拓扑分析，如 SPIA<sup>3</sup> / NetGSA / Clipper / DEGraph）。三者不是替代关系：ORA 问「有没有」，FCS 问「有多少」，PT 问「在哪里」。</p>
+    <h2>三类方法的分工</h2>
+    <p>富集分析把分散的分子变化转换为可解释的生物学功能。按统计思路可分为三类：<strong>ORA</strong>（过表征分析）、<strong>FCS</strong>（功能集打分，如 GSEA<sup>1</sup> / ssGSEA / GSVA<sup>2</sup>）、<strong>PT</strong>（通路拓扑分析，如 SPIA<sup>3</sup> / NetGSA / Clipper / DEGraph）。三者不是替代关系：ORA 判断是否存在过量代表，FCS 判断整体偏移的方向与强度，PT 判断扰动发生在通路的哪一位置。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>范式</th><th>输入</th><th>统计思路</th><th>代表方法</th><th>局限</th></tr></thead>
@@ -290,58 +290,58 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>选方法的顺序应该是「数据能提供什么输入 → 我想回答哪一层问题 → 需要多深的机制证据」，而不是「哪个方法更高级」。</p>
+    <p>选择顺序应为：数据能提供什么输入 → 需要回答哪一层问题 → 需要多深的机制证据。方法本身没有高低之分。</p>
   </section>
 
   <section>
-    <h2>ORA 三剑客：GO / KEGG / Reactome</h2>
+    <h2>ORA：GO、KEGG 与 Reactome</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>数据库</th><th>组织方式</th><th>强项</th><th>典型问法</th></tr></thead>
+        <thead><tr><th>数据库</th><th>组织方式</th><th>强项</th><th>回答的问题</th></tr></thead>
         <tbody>
-          <tr><td><strong>GO</strong></td><td>三个正交维度：BP / CC / MF</td><td>覆盖面最广、条目最细，适合无偏扫描</td><td>这批基因和哪些生物学功能有关？</td></tr>
-          <tr><td><strong>KEGG</strong></td><td>手工绘制的通路地图</td><td>一张图看清上下游，读者友好</td><td>差异基因集中在哪些经典通路？</td></tr>
-          <tr><td><strong>Reactome</strong></td><td>以「反应」为单位、层级嵌套</td><td>粒度最细，可定位到具体反应步骤</td><td>变化发生在哪个反应环节？</td></tr>
+          <tr><td><strong>GO</strong></td><td>三个正交维度：BP / CC / MF</td><td>覆盖面最广、条目最细，适合无偏扫描</td><td>基因对应的生物学功能</td></tr>
+          <tr><td><strong>KEGG</strong></td><td>手工绘制的通路地图</td><td>一张图看清上下游，便于展示</td><td>差异基因集中的经典通路</td></tr>
+          <tr><td><strong>Reactome</strong></td><td>以「反应」为单位、层级嵌套</td><td>粒度最细，可定位到具体反应步骤</td><td>变化发生的反应环节</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note note-tip"><p><strong>互补而非替代：</strong>KEGG 无显著通路时，常见原因是信号集中在某个细分反应、还没汇成「经典通路」——此时换 Reactome 往往能打开局面（数据库分工见 No.035）。</p></div>
+    <div class="note note-tip"><p><strong>互补关系：</strong>KEGG 无显著通路时，常见原因是信号集中在某个细分反应、尚未汇成经典通路；此时改用 Reactome 常能得到结果（数据库分工见 No.035）。</p></div>
   </section>
 
   <section>
-    <h2>FCS 三兄弟：GSEA / ssGSEA / GSVA</h2>
+    <h2>FCS：GSEA、ssGSEA 与 GSVA</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>方法</th><th>输入</th><th>输出</th><th>典型问法</th></tr></thead>
+        <thead><tr><th>方法</th><th>输入</th><th>输出</th><th>回答的问题</th></tr></thead>
         <tbody>
-          <tr><td><strong>GSEA</strong></td><td>全基因排序列表 + 分组</td><td>NES（方向 + 强度）与 leading edge</td><td>某基因集是否整体偏向变化谱的一端？</td></tr>
-          <tr><td><strong>ssGSEA</strong></td><td>表达矩阵（无需分组）</td><td>每个样本 × 每条通路的富集分数</td><td>单个样本的通路活性高不高？</td></tr>
-          <tr><td><strong>GSVA</strong></td><td>表达矩阵（跨样本核密度估计）</td><td>通路活性矩阵</td><td>样本之间通路活性有无系统差异？</td></tr>
+          <tr><td><strong>GSEA</strong></td><td>全基因排序列表 + 分组</td><td>NES（方向 + 强度）与 leading edge</td><td>基因集整体偏移的方向与强度</td></tr>
+          <tr><td><strong>ssGSEA</strong></td><td>表达矩阵（无需分组）</td><td>每个样本 × 每条通路的富集分数</td><td>单样本的通路活性</td></tr>
+          <tr><td><strong>GSVA</strong></td><td>表达矩阵（跨样本核密度估计）</td><td>通路活性矩阵</td><td>样本间通路活性的系统差异</td></tr>
         </tbody>
       </table>
     </div>
-    <p>一句话分工：<strong>GSEA 做组间比较，ssGSEA / GSVA 做个体特征提取</strong>。后两者输出「样本 × 通路」矩阵，可以直接交给热图、聚类或生存分析，也是单细胞与多组学整合最常用的入口。</p>
+    <p>分工是：<strong>GSEA 用于组间比较，ssGSEA 与 GSVA 用于个体特征提取</strong>。后两者输出「样本 × 通路」矩阵，可以直接交给热图、聚类或生存分析，也是单细胞与多组学整合常用的入口。</p>
   </section>
 
   <section>
-    <h2>PT 四法：把拓扑结构算进去</h2>
+    <h2>PT：引入通路拓扑</h2>
     <p>拓扑方法的共同点，是在 ORA / FCS 之上再加一层信息：基因在通路里的<strong>位置</strong>（上游还是下游），或者<strong>边</strong>（调控关系是否存在）。</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>方法</th><th>核心思想</th><th>独特问答</th></tr></thead>
+        <thead><tr><th>方法</th><th>核心思想</th><th>回答的问题</th></tr></thead>
         <tbody>
-          <tr><td><strong>SPIA</strong></td><td>合并差异倍数与拓扑位置，输出 PNDE（富集）与 PPERT（拓扑扰动）</td><td>扰动发生在通路的上游还是下游？</td></tr>
-          <tr><td><strong>NetGSA</strong></td><td>把网络边权重写进模型，看调控结构是否整体重编程</td><td>网络连接方式变了没有？</td></tr>
-          <tr><td><strong>Clipper</strong></td><td>图分解 + 两步检验，先判整体、再定位子结构</td><td>通路里哪一段子结构最受扰动？</td></tr>
-          <tr><td><strong>DEGraph</strong></td><td>多元 Hotelling T² 检验整张网络</td><td>整个子网络在两组间是否整体差异？</td></tr>
+          <tr><td><strong>SPIA</strong></td><td>合并差异倍数与拓扑位置，输出 PNDE（富集）与 PPERT（拓扑扰动）</td><td>扰动发生在通路的上游还是下游</td></tr>
+          <tr><td><strong>NetGSA</strong></td><td>把网络边权重写进模型，看调控结构是否整体重编程</td><td>网络连接方式是否改变</td></tr>
+          <tr><td><strong>Clipper</strong></td><td>图分解 + 两步检验，先判整体、再定位子结构</td><td>通路中最受扰动的子结构</td></tr>
+          <tr><td><strong>DEGraph</strong></td><td>多元 Hotelling T² 检验整张网络</td><td>整个子网络在两组间的整体差异</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note note-warn"><p><strong>使用建议：</strong>优先 SPIA / NetGSA（更稳健），Clipper / DEGraph 作为深度补充。拓扑方法灵敏度高、特异性偏低，结论必须与 ORA / FCS 交叉验证后再写进文章。</p></div>
+    <div class="note note-warn"><p><strong>适用范围：</strong>优先使用 SPIA / NetGSA（更稳健），Clipper / DEGraph 作为补充。拓扑方法灵敏度高、特异性偏低，结论需与 ORA / FCS 交叉验证后再写入正文。</p></div>
   </section>
 
   <section>
-    <h2>三步定位：我的数据该用哪种</h2>
+    <h2>按输入与问题选择方法</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>步骤</th><th>看什么</th><th>结论</th></tr></thead>
@@ -352,18 +352,18 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>推荐组合：<strong>GO + KEGG + Reactome（打底）→ GSEA（验证）→ SPIA（机制）</strong>。重点不是把十种方法都跑一遍，而是想清楚数据能回答到哪一层——跑不动的方法，硬套只会得到无法解释的 p 值。</p>
+    <p>推荐组合：<strong>GO + KEGG + Reactome 作为基础，GSEA 做验证，SPIA 补充机制</strong>。重点不是把十种方法全部运行，而是确认数据能支持到哪一层；输入不匹配的方法只会给出无法解释的 p 值。</p>
   </section>
 
   <section>
-    <h2>论文里怎么写</h2>
+    <h2>结果的写作顺序</h2>
     <ul>
-      <li><strong>先给宏观方向</strong>——GO / KEGG 建立读者预期；</li>
-      <li><strong>再定位具体环节</strong>——Reactome / GSEA 把结论收窄；</li>
-      <li><strong>必要时补拓扑证据</strong>——SPIA / NetGSA 支撑「上游 vs 下游」的判断；</li>
-      <li><strong>措辞落到环节</strong>——写「通过 XX 通路中 YY 环节的 ZZ 机制」，而不是笼统的「通过 XX 通路」。</li>
+      <li><strong>先给宏观方向：</strong>GO / KEGG 建立读者预期；</li>
+      <li><strong>再定位具体环节：</strong>Reactome / GSEA 把结论收窄；</li>
+      <li><strong>必要时补拓扑证据：</strong>SPIA / NetGSA 支持「上游 vs 下游」的判断；</li>
+      <li><strong>措辞落到环节：</strong>写「通过 XX 通路中 YY 环节的 ZZ 机制」，避免笼统地写作「通过 XX 通路」。</li>
     </ul>
-    <p>没有「最好」的方法，只有「最合适」的方法：先问数据能回答什么，再选工具，最后才谈解读。</p>
+    <p>方法的选择取决于数据能回答什么：先确认输入，再选工具，最后解读。</p>
   </section>
 
   <section>

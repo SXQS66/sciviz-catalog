@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=11;date=2026-04-06;id=011-naming-rules">
-<title>No.011 · 基因 · 蛋白命名权威指南</title>
+<title>No.011 · 基因与蛋白命名规范：人、小鼠与模式生物</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,20 +271,20 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>基因 · 蛋白命名权威指南</h1>
-    <p class="lede">人 / 小鼠 / 模式生物五页规范：大小写、斜体、别名与旧名，投稿前逐条对。</p>
+    <h1>基因与蛋白命名规范：人、小鼠与模式生物</h1>
+    <p class="lede">人、小鼠、果蝇与拟南芥的命名规则：斜体与大小写的区分、同源基因的写法差异，以及投稿前的核对清单。</p>
     <div class="chips"><span class="chip">命名规范</span><span class="chip">基因</span><span class="chip">蛋白</span><span class="chip">投稿</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>为什么必须遵循国际命名规则？</h2>
-    <p>基因/蛋白质符号是生物医学研究的「数字身份证」。统一命名确保数据库检索、文献比较、审稿流程无歧义：顶级期刊明确要求遵循各物种命名委员会标准，错误命名可直接导致数据无法被索引，甚至论文退回。</p>
+    <h2>命名规则的约束力</h2>
+    <p>基因与蛋白符号需要在数据库检索、文献比较与审稿流程中保持一致。主流期刊要求遵循各物种命名委员会的标准；符号写错会导致对应记录检索不到，也可能在审稿阶段被要求修正。</p>
     <ul>
-      <li><strong>正确命名的价值</strong>——跨数据库精准映射（NCBI、Ensembl），避免同源基因混淆（人 <i>TP53</i> vs 小鼠 <i>Trp53</i>），提升可复现性与引证效率；</li>
-      <li><strong>错误命名的代价</strong>——审稿阶段被拒或强制修正，生信分析结果错配，结论被同行质疑或无法复现。</li>
+      <li><strong>正确命名：</strong>跨数据库精确映射（NCBI、Ensembl），避免同源基因混淆（人 <i>TP53</i> vs 小鼠 <i>Trp53</i>），便于复现与引用；</li>
+      <li><strong>错误命名：</strong>审稿阶段被要求修正，生信分析结果错配，结论无法复现。</li>
     </ul>
-    <h3>核心速查表 · 三大黄金法则</h3>
+    <h3>四个物种的速查表</h3>
     <div class="table-wrap">
     <table>
       <thead><tr><th>物种</th><th>基因符号（斜体）</th><th>蛋白质（正体）</th><th>命名委员会 / 资源</th></tr></thead>
@@ -296,18 +296,18 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       </tbody>
     </table>
     </div>
-    <div class="note note-tip"><p>斜体/正体、大小写、数字格式均具强制约束力，投稿前务必到官方数据库核实最新符号。</p></div>
+    <div class="note note-tip"><p>斜体与正体、大小写、数字格式均由各委员会规定，投稿前应到官方数据库核实最新符号。</p></div>
   </section>
 
   <section>
-    <h2>人类基因命名（HGNC）：全大写斜体基因，正体蛋白</h2>
+    <h2>人类（HGNC）：基因全大写斜体，蛋白正体</h2>
     <ul>
-      <li><strong>基因</strong>——全大写、斜体，如 <i>TP53</i>、<i>BRCA1</i>、<i>EGFR</i>；避免希腊字母（写作 <code>alpha</code>），可用阿拉伯数字（如 <i>GNAI1</i>）；</li>
-      <li><strong>蛋白质</strong>——正体、全大写，与基因符号字母相同（TP53、BRCA1）；</li>
-      <li><strong>正确示例</strong>——基因 <i>KRAS</i>、<i>MYC</i>、<i>CDKN2A</i>；蛋白 KRAS、MYC、CDKN2A；全称 cyclin dependent kinase inhibitor 2A。</li>
+      <li><strong>基因：</strong>全大写、斜体，如 <i>TP53</i>、<i>BRCA1</i>、<i>EGFR</i>；避免希腊字母（写作 <code>alpha</code>），可用阿拉伯数字（如 <i>GNAI1</i>）；</li>
+      <li><strong>蛋白：</strong>正体、全大写，与基因符号字母相同（TP53、BRCA1）；</li>
+      <li><strong>示例：</strong>基因 <i>KRAS</i>、<i>MYC</i>、<i>CDKN2A</i>；蛋白 KRAS、MYC、CDKN2A；全称 cyclin dependent kinase inhibitor 2A。</li>
     </ul>
-    <div class="note note-warn"><p><strong>常见错误</strong>：把人类基因写成小写 <code>tp53</code>（会被误认为小鼠基因）；把蛋白写成斜体（蛋白必须正体）。官方核实入口：<code><a href="https://www.genenames.org" target="_blank" rel="noopener">www.genenames.org</a></code>。</p></div>
-    <h3>人类 vs 小鼠：同源基因对比陷阱</h3>
+    <div class="note note-warn"><p><strong>常见错误：</strong>把人类基因写成小写 <code>tp53</code>（会被误认为小鼠基因）；把蛋白写成斜体（蛋白必须正体）。官方核实入口：<code><a href="https://www.genenames.org" target="_blank" rel="noopener">www.genenames.org</a></code>。</p></div>
+    <h3>人类与小鼠同源基因的写法差异</h3>
     <div class="table-wrap">
     <table>
       <thead><tr><th>同源基因</th><th>人类基因</th><th>人类蛋白</th><th>小鼠基因</th><th>小鼠蛋白</th></tr></thead>
@@ -322,13 +322,13 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
 
   <section>
     <h2>小鼠（MGI）与大鼠（RGD）</h2>
-    <p>小鼠基因符号<strong>斜体、首字母大写、其余小写</strong>（<i>Brca1</i>、<i>Gfap</i>、<i>Trp53</i>）；蛋白<strong>正体、全大写</strong>（BRCA1、GFAP、TRP53）——MGI 规则明确要求蛋白符号全大写且不加斜体，因此鼠、人蛋白写法相同，<em>只有基因符号的大小写不同</em>。同源的人类基因故意采用全大写以示区分。线粒体基因、tRNA 等遵循特定格式，可在 MGI 查询。</p>
-    <div class="note note-warn"><p><strong>高危错误区</strong>：把小鼠基因写成全大写 <code>TRP53</code>（那是人类基因的风格，且丢了斜体）；把小鼠蛋白写成斜体或小写（蛋白必须正体、全大写）；在同一图表中混用人鼠大小写符号而未加标注。</p></div>
+    <p>小鼠基因符号斜体、首字母大写、其余小写（<i>Brca1</i>、<i>Gfap</i>、<i>Trp53</i>）；蛋白正体、全大写（BRCA1、GFAP、TRP53）。MGI 要求蛋白符号全大写且不加斜体，因此人、鼠蛋白写法相同，只有基因符号的大小写不同；同源的人类基因采用全大写以示区分。线粒体基因、tRNA 等遵循特定格式，可在 MGI 查询。</p>
+    <div class="note note-warn"><p><strong>常见错误：</strong>把小鼠基因写成全大写 <code>TRP53</code>（那是人类基因的写法，且丢了斜体）；把小鼠蛋白写成斜体或小写；在同一图表中混用人、鼠符号而未加标注。</p></div>
     <p><strong>大鼠</strong>规则与小鼠类似：基因斜体首字母大写（<i>Brca1</i>、<i>Tp53</i>），蛋白正体全大写。但大鼠有独立命名委员会，强烈建议用 Rat Genome Database 核实（<code><a href="https://rgd.mcw.edu" target="_blank" rel="noopener">rgd.mcw.edu</a></code>；MGI：<code><a href="https://www.informatics.jax.org" target="_blank" rel="noopener">www.informatics.jax.org</a></code>）。</p>
   </section>
 
   <section>
-    <h2>果蝇与拟南芥的专属规则</h2>
+    <h2>果蝇与拟南芥</h2>
     <h3>果蝇（FlyBase）</h3>
     <p>基因<strong>斜体</strong>，通常小写，基于突变表型命名，如 <i>Dlg1</i>（discs large 1）、<i>shakB</i>（shaker B）；蛋白<strong>正体、首字母大写</strong>（Dlg1、ShakB）。核实：<code><a href="https://flybase.org" target="_blank" rel="noopener">flybase.org</a></code>。</p>
     <h3>拟南芥（TAIR）</h3>
@@ -346,7 +346,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <li>引用公共数据库时提供 accession number（NCBI Gene ID、UniProt ID）。</li>
     </ol>
     <blockquote>
-      <p>基因命名是科学交流的通用语言。正确使用斜体/正体与大小写，是研究成果被全球同行精确发现、引用和验证的基础——投稿前多花十分钟核对，可省去一轮返修。</p>
+      <p>基因与蛋白符号是跨数据库检索与同行引用的共同接口。斜体与大小写用错，检索和引用都会出错。投稿前留出时间核对一遍，可以省去一次返修。</p>
     </blockquote>
     <h3 class="refs-title">延伸阅读与参考文献</h3>
     <ol class="refs">

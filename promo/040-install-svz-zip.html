@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=40;date=2026-10-29;id=040-install-svz-zip">
-<title>No.040 · 装一次，之后只管加购：SciViz 的安装与更新</title>
+<title>No.040 · SciViz 的安装与更新：zip 与 svz 的分工</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,98 +271,94 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>装一次，之后只管加购：SciViz 的安装与更新</h1>
-    <p class="lede">拿到 zip 和 svz 不知道该先点哪个？这篇只讲一件事——第一次怎么装、以后怎么加装和更新，每一步都配实拍图。</p>
+    <h1>SciViz 的安装与更新：zip 与 svz 的分工</h1>
+    <p class="lede">完整包 zip 用于首次安装，加购包 svz 用于后续加装与更新。本文按操作顺序说明两类包的区别、安装步骤、批量安装与常见提示。</p>
     <div class="chips"><span class="chip">安装</span><span class="chip">更新</span><span class="chip">svz</span><span class="chip">zip</span></div>
   </header>
 
   <div class="body">
 
   <section>
-    <h2>两种包，各走一条路</h2>
-    <p>你手里的文件只有两种，用在哪一步是固定的：</p>
+    <h2>两种包的分工</h2>
+    <p>安装包分两类，用途固定：</p>
     <ul>
-      <li><strong>完整包 <code>.zip</code></strong>：第一次安装用。它自带全部公共文件，装完就是一个能直接打开的应用。</li>
-      <li><strong>加购包 <code>.svz</code></strong>：之后加装第二件工具、或者给某件工具更新时用。它只含这一件工具的文件。</li>
+      <li><strong>完整包 <code>.zip</code></strong>：用于首次安装。它自带全部公共文件，装完即为一个可直接打开的应用。</li>
+      <li><strong>加购包 <code>.svz</code></strong>：用于加装第二件工具或更新某件工具。它只含这一件工具的文件。</li>
     </ul>
-    <figure><img src="assets/040-install-svz-zip/01-two-packs.png" alt="完整包 zip 与加购包 svz 的两条安装路径对比" loading="lazy"><figcaption>左边是第一次安装的三步，右边是之后加装与更新的三步。两条路都能把工具装上，区别只在 zip 自带公共文件。</figcaption></figure>
-    <p>还有一个细节：Hub 认包看的是文件头，不是扩展名。把 <code>.svz</code> 改名成 <code>.zip</code> 也不会装错，反过来也一样。</p>
+    <figure><img src="assets/040-install-svz-zip/01-two-packs.png" alt="完整包 zip 与加购包 svz 的两条安装路径对比" loading="lazy"><figcaption>左侧为首次安装的三步，右侧为后续加装与更新的三步。两条路径都能完成安装，区别在于 zip 自带公共文件。</figcaption></figure>
+    <p>Hub 识别包看的是文件头而不是扩展名：把 <code>.svz</code> 改名为 <code>.zip</code> 仍会被正确识别，反之相同。</p>
   </section>
 
   <section>
-    <h2>第一次安装：解压，然后双击 index.html</h2>
-    <p>下载到的完整包是一个压缩文件。先解压到你打算长期放着的位置（比如「文稿」或非系统盘），再看一眼解压出来的文件夹——它必须完整：</p>
-    <figure><img src="assets/040-install-svz-zip/02-folder.png" alt="解压后 SciViz-11-degs-volcano 文件夹的结构：index.html 与 js、data、assets 同级" loading="lazy"><figcaption>解压后得到的这一个文件夹就是你的安装目录。index.html 与 js/、data/、assets/ 是同一层，缺一个都打不开。</figcaption></figure>
+    <h2>首次安装：解压后打开 index.html</h2>
+    <p>完整包为压缩文件。先解压到长期保留的位置（如「文稿」目录或非系统盘），再检查解压出的文件夹是否完整：</p>
+    <figure><img src="assets/040-install-svz-zip/02-folder.png" alt="解压后 SciViz-11-degs-volcano 文件夹的结构：index.html 与 js、data、assets 同级" loading="lazy"><figcaption>解压得到的文件夹即安装目录。index.html 与 js/、data/、assets/ 位于同一层，缺任一项都无法正常打开。</figcaption></figure>
     <ol>
-      <li><strong>解压</strong>：不要直接在压缩包窗口里双击 index.html，那样很多文件其实还没落到磁盘上。</li>
-      <li><strong>打开文件夹</strong>：进到 <code>SciViz-11-degs-volcano/</code> 这一层。</li>
-      <li><strong>双击 index.html</strong>：用 Chrome 或 Edge 打开，出现工具货架（Hub）就成功了。</li>
+      <li><strong>解压</strong>：不要在压缩包的预览窗口中直接双击 index.html，此时部分文件尚未写入磁盘。</li>
+      <li><strong>进入目录</strong>：打开 <code>SciViz-11-degs-volcano/</code> 这一层。</li>
+      <li><strong>双击 index.html</strong>：用 Chrome 或 Edge 打开，出现工具货架（Hub）即安装成功。</li>
     </ol>
     <div class="note">
-      <p><strong>两件容易踩的事：</strong>只把 index.html 拖出来单独放，页面会打开但工具跑不起来；把 <code>js/</code>、<code>data/</code>、<code>assets/</code> 拆到别处，同样不行。整个文件夹一起搬走是可以的。</p>
+      <p>两类常见错误：只把 index.html 单独拷出，页面能打开但工具无法运行；把 <code>js/</code>、<code>data/</code>、<code>assets/</code> 拆到别处，同样无法运行。整个文件夹一起移动不受影响。</p>
     </div>
   </section>
 
   <section>
-    <h2>加装或更新：在 Hub 里点「+ 添加工具」</h2>
-    <p>已经装好、正在用的那份不用动。打开你的 index.html，看货架上方的控件行：</p>
-    <figure><img src="assets/040-install-svz-zip/03-hub-add.png" alt="Hub 页面上方的控件行，高亮标出「+ 添加工具」按钮" loading="lazy"><figcaption>「+ 添加工具」就在分区胶囊的右边、排序与刷新的旁边。它不随卡片多少往下走，切分区也一直在。</figcaption></figure>
-    <p>点它会打开「添加工具」面板，里面只有一条入口：选文件。挑你刚下载的 <code>.svz</code>（完整包 <code>.zip</code> 也收）。选完之后，弹窗先把要写的东西摊开给你看：</p>
-    <figure><img src="assets/040-install-svz-zip/04-dialog.png" alt="安装弹窗：显示版本变化、要写入的文件夹与文件清单，底部是开始安装按钮" loading="lazy"><figcaption>版本那一行是最该看的：左边是你现在的版本，右边是包里的版本，后面写着「新版本」还是「新工具」。下面是这次会写进文件夹的文件清单。</figcaption></figure>
-    <p>确认无误点<strong>开始安装</strong>，进度条会跟着写盘往前推：</p>
-    <figure><img src="assets/040-install-svz-zip/05-progress.png" alt="安装进行中：正在写入 9/17，上方是一条蓝色进度条" loading="lazy"><figcaption>「正在写入 9/17」表示已落盘 9 个文件、共 17 个。数字和进度条是同一个数，扫一眼条走到哪就知道还剩多少。</figcaption></figure>
-    <p>走完会显示「已安装」。如果货架上没立刻多出新卡，刷新一下页面即可。</p>
+    <h2>加装与更新：Hub 中的「+ 添加工具」</h2>
+    <p>已安装的目录无需改动。打开 index.html，使用货架上方的控件行：</p>
+    <figure><img src="assets/040-install-svz-zip/03-hub-add.png" alt="Hub 页面上方的控件行，高亮标出「+ 添加工具」按钮" loading="lazy"><figcaption>「+ 添加工具」位于分区胶囊右侧、排序与刷新按钮旁，切换分区时始终可见。</figcaption></figure>
+    <p>点击后打开「添加工具」面板，入口只有选文件一项。选择刚下载的 <code>.svz</code>（完整包 <code>.zip</code> 同样接受）。选定后，弹窗先列出将要写入的内容：</p>
+    <figure><img src="assets/040-install-svz-zip/04-dialog.png" alt="安装弹窗：显示版本变化、要写入的文件夹与文件清单，底部是开始安装按钮" loading="lazy"><figcaption>版本行需重点确认：左侧为当前版本，右侧为包内版本，其后标注「新版本」或「新工具」。下方为本次写入的文件清单。</figcaption></figure>
+    <p>确认后点击<strong>开始安装</strong>，进度条随写入推进：</p>
+    <figure><img src="assets/040-install-svz-zip/05-progress.png" alt="安装进行中：正在写入 9/17，上方是一条蓝色进度条" loading="lazy"><figcaption>「正在写入 9/17」表示已写入 9 个文件，共 17 个，与进度条数值一致。</figcaption></figure>
+    <p>完成后显示「已安装」。若货架上未立即出现新卡片，刷新页面即可。</p>
     <div class="note note-tip">
-      <p><strong>更新只换这一件工具的文件。</strong>已调好的参数、配色、存下的工作都不受影响，也不需要先卸载旧版。</p>
+      <p>更新只替换该工具有关的文件。已保存的参数、配色与工程文件不受影响，不需要先卸载旧版。</p>
     </div>
   </section>
 
   <section>
-    <h2>更快的一条路：把包直接拖进页面</h2>
-    <p>如果手上不止一个包——比如「下载」文件夹里躺着这次买的、上次没装的、还有新旧两版——不用一个一个选。<strong>把它们一起拖到 Hub 页面上</strong>，松手就是安装。</p>
+    <h2>批量安装：把包拖入页面</h2>
+    <p>有多个包时（例如「下载」目录中同时存在本次购买、上次未装以及新旧两版），无需逐一选择，可将它们一起拖到 Hub 页面上安装。</p>
     <ul>
-      <li><strong>拖文件</strong>：一个或多个 <code>.svz</code> / <code>.zip</code> 都行。</li>
-      <li><strong>拖文件夹</strong>：一整个文件夹拖进来，页面会把里面的包挑出来（工程文件 <code>.scivizproj</code> 也能这样拖，见另一篇）。</li>
-      <li><strong>只确认一次</strong>：多个包会合成一张清单，每个包一行，点一次「安装这 N 个包」就依次装完。</li>
+      <li><strong>拖文件</strong>：一个或多个 <code>.svz</code> / <code>.zip</code> 均可。</li>
+      <li><strong>拖文件夹</strong>：拖入整个文件夹时，页面会从中挑选安装包（工程文件 <code>.scivizproj</code> 也支持拖入）。</li>
+      <li><strong>一次确认</strong>：多个包合并为一张清单，每个包一行，点击一次「安装这 N 个包」依次完成。</li>
     </ul>
-    <figure><img src="assets/040-install-svz-zip/06-batch.png" alt="批量安装弹窗：三个包各占一行，分别标注更新、新工具、跳过" loading="lazy"><figcaption>每行写清楚：工具名、版本变化、这一包要怎么处理。<strong>更新</strong>和<strong>新工具</strong>会被装上，标着<strong>跳过</strong>的不动 —— 比如同一件工具你拖了新旧两版，只装新的那个。</figcaption></figure>
-    <p>跳过的三种常见原因：同批里已经有更高版本、本机已经是这一版、或者这个包比已装的还旧。它们都会在那一行写出来，不需要你逐个比对版本号。</p>
+    <figure><img src="assets/040-install-svz-zip/06-batch.png" alt="批量安装弹窗：三个包各占一行，分别标注更新、新工具、跳过" loading="lazy"><figcaption>每行列出工具名、版本变化与处理方式。<strong>更新</strong>与<strong>新工具</strong>会安装，标为<strong>跳过</strong>的不处理。同一工具的新旧两版同时拖入时，只安装较新的一版。</figcaption></figure>
+    <p>跳过的常见原因有三：同批中已有更高版本、本机已安装该版本、包内版本低于已装版本。原因会直接写在对应行，无需手工比对版本号。</p>
     <div class="note">
-      <p><strong>拖包不需要任何授权。</strong>它只是把文件读进页面；真正写盘仍然用你已经记住的那个安装文件夹，所以不会多弹一次窗口。</p>
+      <p>拖入包不需要额外授权。该操作只读取文件，写入仍使用已指定的安装目录，因此不会再弹出目录选择窗口。</p>
     </div>
   </section>
 
   <section>
-    <h2>那一次选文件夹，一辈子只选一次</h2>
-    <p>第一次点「开始安装」，系统会弹窗让你指定一个文件夹。这不是多此一举：网页没有权限自己往你的磁盘里写，必须由你亲手指一次。</p>
+    <h2>安装目录只需指定一次</h2>
+    <p>首次点「开始安装」时，系统会要求指定一个文件夹。浏览器无权直接向本地磁盘写入，需要用户确认一次。</p>
     <ul>
-      <li><strong>选哪个</strong>：就是刚解压出来的那个文件夹，里面有 index.html。</li>
-      <li><strong>怎么快速找到它</strong>：弹窗里已经把路径印出来了，点「复制路径」；macOS 在系统窗口按 <code>⌘⇧G</code> 粘贴，Windows 点地址栏粘贴。</li>
-      <li><strong>之后</strong>：这次选择会被记住，以后加装工具、装更新都直接写进去，不再问。</li>
+      <li><strong>选哪个</strong>：刚解压出的文件夹，即包含 index.html 的那一层。</li>
+      <li><strong>如何定位</strong>：弹窗中已显示路径，点击「复制路径」；macOS 在系统窗口按 <code>⌘⇧G</code> 粘贴，Windows 在地址栏粘贴。</li>
+      <li><strong>后续</strong>：该选择会被记住，之后的加装与更新直接写入，不再询问。</li>
     </ul>
-    <p>只有三种情况会再问一次：文件夹被移走或改名、你在面板里点了「换个文件夹」、或者清掉了浏览器数据。</p>
+    <p>以下三种情况会重新询问：文件夹被移动或改名、在面板中点击「换个文件夹」、或清除浏览器数据。</p>
   </section>
 
   <section>
-    <h2>三个常见提示，各是什么意思</h2>
+    <h2>常见提示与处理</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>弹窗写的</th><th>意思</th><th>该怎么办</th></tr></thead>
+        <thead><tr><th>提示内容</th><th>含义</th><th>处理方式</th></tr></thead>
         <tbody>
-          <tr><td>已是最新版本，无需安装</td><td>你手上已经是这一版</td><td>不用装，直接用就行</td></tr>
-          <tr><td>包里是 7.0.0，低于已装的 7.2.0，已拒绝</td><td>这个包比你装的还旧</td><td>别装，留着新的那个</td></tr>
-          <tr><td>当前状态不允许安装该包（E-STATE）</td><td>选的文件夹里没有 index.html</td><td>重选，认准有 index.html 的那一个</td></tr>
-          <tr><td>写入失败，已回滚</td><td>磁盘满了，或文件被别的程序占着</td><td>腾出空间、关掉占用程序再试</td></tr>
+          <tr><td>已是最新版本，无需安装</td><td>本机已是该版本</td><td>无需操作，直接使用</td></tr>
+          <tr><td>包里是 7.0.0，低于已装的 7.2.0，已拒绝</td><td>包内版本低于已安装版本</td><td>不安装，保留较新版本</td></tr>
+          <tr><td>当前状态不允许安装该包（E-STATE）</td><td>所选文件夹中没有 index.html</td><td>重新选择包含 index.html 的文件夹</td></tr>
+          <tr><td>写入失败，已回滚</td><td>磁盘空间不足，或文件被其它程序占用</td><td>释放空间、关闭占用程序后重试</td></tr>
         </tbody>
       </table>
     </div>
-    <p>看到「已回滚」不用慌：写盘是整批做的，中途失败会把改过的文件原样还原，不会留下半新半旧的版本。</p>
-  </section>
-
-  <section>
-    <h2>三句话带走</h2>
+    <p>「已回滚」表示写入按整批执行，中途失败会将已改动的文件还原，不会留下新旧混杂的版本。</p>
     <div class="note note-tip">
-      <p><strong>第一次</strong>用完整包 zip：解压，双击 index.html。<strong>以后</strong>加装或更新用 svz：Hub 里点「+ 添加工具」。<strong>选目录只选一次</strong>，认准有 index.html 的那个文件夹。</p>
+      <p>首次安装使用完整包 zip：解压后打开 index.html。后续加装或更新使用 svz：在 Hub 中点击「+ 添加工具」。安装目录只需指定一次，认准包含 index.html 的文件夹。</p>
     </div>
   </section>
 

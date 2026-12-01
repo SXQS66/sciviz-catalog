@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=41;date=2026-12-01;id=041-panel-forge-guide">
-<title>No.041 · 37 号 SCI 拼图工作台：把小图拼成一张能投出去的 Figure</title>
+<title>No.041 · 37 号 SCI 拼图工作台：多面板图的组装与导出</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,103 +271,104 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 工具教程</span>
     </div>
-    <h1>37 号 SCI 拼图工作台：把小图拼成一张能投出去的 Figure</h1>
-    <p class="lede">四张图拼成一张 A4 面板图，间距、编号、字体全得自己盯。37 号把「定画布 → 放图 → 对齐 → 导出」做成一条直线，全程在浏览器本地完成，不用装 R 包。</p>
+    <h1>37 号 SCI 拼图工作台：多面板图的组装与导出</h1>
+    <p class="lede">把已完成的小图拼装为符合期刊要求的多面板图：设定画布与网格、导入 SVG 或位图、合并拆分与绘图框对齐、按目标格式导出。处理全部在浏览器本地完成。</p>
     <div class="chips"><span class="chip">拼图</span><span class="chip">多面板</span><span class="chip">终稿</span><span class="chip">离线</span></div>
   </header>
 
   <div class="body">
 
   <section>
-    <h2>它在流水线里的位置：最后一步</h2>
-    <p>前面每个工具负责出一张<strong>小图</strong>——火山图、富集气泡图、热图、示意图。37 号不画任何数据，它只做一件事：把这些小图按期刊要求拼成一张<strong>多面板 Figure</strong>，带 A / B / C 编号、统一间距、统一字体，然后导出。</p>
-    <figure><img src="assets/041-panel-forge-guide/01-home.png" alt="37 号 SCI 拼图工作台首屏：左侧快速导航，右侧「简介 / 图形准备 / 教程 / 版本」四组折叠说明" loading="lazy"><figcaption>打开就是帮助页。左边是导航，右边四组折叠内容：这是什么、它解决什么问题、你能做什么、典型场景。真正动手在顶部的「开始组图」。</figcaption></figure>
-    <p>三个值得先知道的前提：</p>
+    <h2>工具定位</h2>
+    <p>37 号不生成图表，也不重新计算数据。输入是各绘图工具导出的小图，输出是一张带面板编号、统一间距与统一字体的整图。</p>
+    <figure><img src="assets/041-panel-forge-guide/01-home.png" alt="37 号 SCI 拼图工作台首屏：左侧快速导航，右侧「简介 / 图形准备 / 教程 / 版本」四组折叠说明" loading="lazy"><figcaption>首屏为说明页，分「简介、图形准备、教程、版本」四组折叠内容。进入画布的入口在顶部「开始组图」。</figcaption></figure>
+    <p>使用前需确认三点：</p>
     <ul>
-      <li><strong>小图要自己先做好。</strong>37 号只拼不画，也不重算数据。</li>
-      <li><strong>尽量给小图 SVG。</strong>SVG 进来仍是矢量，字体、线宽、颜色都能在 37 号里继续改；PNG 只能整体缩放。</li>
-      <li><strong>不联网。</strong>文件不离开你的电脑，处理过程全在标签页里跑。</li>
+      <li>小图应先在绘图工具中完成，本工具只处理版式。</li>
+      <li>优先提供 SVG。SVG 保持矢量，字体、线宽与颜色仍可修改；位图只能整体缩放。</li>
+      <li>处理过程不联网，文件不离开本机。</li>
     </ul>
   </section>
 
   <section>
-    <h2>第一步：先把画布和网格定下来</h2>
-    <p>点「开始组图」，得到一块空画布。它的结构分三块：中间是<strong>画布</strong>，左边一竖排是<strong>面板管理</strong>（子面板编辑器 / 合并 / 拆分 / 锁定 / 清空 / 对齐绘图框），右边是<strong>设置区</strong>。</p>
-    <figure><img src="assets/041-panel-forge-guide/02-canvas.png" alt="空画布：顶部工具栏（拖拽 / 编辑 / 选择 / 撤销 / 重做 / 上传 / 导出 / 缩放），左侧面板管理按钮，右侧 Figure Layout 的画布尺寸与网格预设" loading="lazy"><figcaption>空画布默认 2×2、标准 180×240mm。右栏「网格预设」一排就是 1×1、2×2、3×3、4×2、2×4，下面的「行数 / 列数」可以直接填到 6×6。</figcaption></figure>
-    <p>顺序建议是<strong>先定尺寸，再定网格</strong>：</p>
+    <h2>画布尺寸与网格</h2>
+    <p>进入「开始组图」后，界面分为三部分：中间为画布，左侧为面板管理（子面板编辑器、合并、拆分、锁定、清空、对齐绘图框），右侧为设置区。</p>
+    <figure><img src="assets/041-panel-forge-guide/02-canvas.png" alt="空画布：顶部工具栏（拖拽 / 编辑 / 选择 / 撤销 / 重做 / 上传 / 导出 / 缩放），左侧面板管理按钮，右侧 Figure Layout 的画布尺寸与网格预设" loading="lazy"><figcaption>空画布默认为 2×2、标准 180×240mm。右栏「网格预设」为 1×1、2×2、3×3、4×2、2×4，其下「行数 / 列数」可直接设置到 6×6。</figcaption></figure>
+    <p>设置顺序为先尺寸、后网格：</p>
     <ol>
-      <li><strong>期刊预设</strong>：Nature 单栏 89mm、双栏 183mm、整页 247mm，Science、Cell、PNAS 也在列表里。选完宽度会填好，高度按当前比例联动。</li>
-      <li><strong>尺寸预设</strong>：不确定就留「标准（180×240mm）」，够放 4–6 个面板。</li>
-      <li><strong>网格</strong>：想放几张就选几格。之后还能拖面板之间的分隔线，让某个面板宽一点——不用为了一个宽图把整行拆开。</li>
+      <li><strong>期刊预设</strong>：Nature 单栏 89mm、双栏 183mm、整页 247mm，另有 Science、Cell、PNAS 预设。选定后宽度确定，高度按当前比例联动。</li>
+      <li><strong>尺寸预设</strong>：无特殊要求时保留「标准（180×240mm）」。</li>
+      <li><strong>网格</strong>：按面板数量选择 1×1 至 6×6。面板之间的分隔线可拖动，用于单独调整某行的行高或某列的列宽。</li>
     </ol>
     <div class="note note-tip">
-      <p><strong>网格是框，不是内容。</strong>换网格只重排面板框，已经放进去的小图会跟着走（下一步有动图）。只有在把网格缩小到装不下已有小图时，它才会先问你一句，而且这一步可以撤销。</p>
+      <p>网格只决定面板框的位置。更换网格时，已导入的小图随面板保留；仅当缩小网格导致已有小图无处安放时才会请求确认，该操作可撤销。</p>
     </div>
   </section>
 
   <section>
-    <h2>第二步：把小图放进面板</h2>
-    <p>有三个入口，随手用哪个都行：<strong>点空面板</strong>、按工具栏的<strong>上传</strong>（填当前面板）、或者把文件<strong>直接拖到</strong>某个面板上。一次选多个文件时，会按顺序往空面板里填。</p>
-    <figure><img src="assets/041-panel-forge-guide/03-example.png" alt="载入内置示例后的画布：A 面板是一张富集通路气泡图，B 到 D 仍是空面板" loading="lazy"><figcaption>这是工具自带的示例图，只能用来试手。注意顶栏右侧「导出：4252 × 5669 px」——那是 180×240mm 在 600 dpi 下的像素数，随尺寸实时变化。</figcaption></figure>
-    <p>放进去之后按格式区别对待：</p>
+    <h2>导入小图</h2>
+    <p>导入有三个入口：点击空面板、点击工具栏「上传」（填入当前面板）、或将文件拖到目标面板。一次选择多个文件时按顺序填入空面板。</p>
+    <figure><img src="assets/041-panel-forge-guide/03-example.png" alt="载入内置示例后的画布：A 面板是一张富集通路气泡图，B 到 D 仍是空面板" loading="lazy"><figcaption>内置示例图仅用于试用。顶栏「导出：4252 × 5669 px」为 180×240mm 在 600 dpi 下的像素数，随画布尺寸与 dpi 实时变化。</figcaption></figure>
+    <p>不同格式的处理方式与后续可编辑性不同：</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>你给的</th><th>它怎么处理</th><th>还能改什么</th></tr></thead>
+        <thead><tr><th>格式</th><th>处理方式</th><th>可编辑范围</th></tr></thead>
         <tbody>
-          <tr><td>SVG</td><td>原样嵌入，保持矢量</td><td>字体、线宽、颜色、透明度都能改</td></tr>
-          <tr><td>PDF</td><td>只取第 1 页，按约 288 dpi 栅格化</td><td>只能整体缩放，不能改内部元素</td></tr>
-          <tr><td>PNG / JPG / TIFF</td><td>TIFF 转成 PNG 后放入</td><td>同上</td></tr>
+          <tr><td>SVG</td><td>原样嵌入，保持矢量</td><td>字体、线宽、颜色、透明度</td></tr>
+          <tr><td>PDF</td><td>仅取第 1 页，按约 288 dpi 栅格化</td><td>整体缩放</td></tr>
+          <tr><td>PNG / JPG / TIFF</td><td>TIFF 转为 PNG 后放入</td><td>整体缩放</td></tr>
         </tbody>
       </table>
     </div>
-    <p>所以最省事的做法是在上游就导出 SVG：matplotlib 存 <code>.svg</code>、ggplot2 用 <code>ggsave(&quot;fig.svg&quot;)</code>、Illustrator 另存为 SVG，并且<strong>文字要保留为文字</strong>——一旦转成曲线，37 号的全局字体设置就对它无效了。</p>
+    <p>上游导出建议：matplotlib 保存 <code>.svg</code>，ggplot2 使用 <code>ggsave(&quot;fig.svg&quot;)</code>，Illustrator 另存为 SVG，并保留文字为文本。文字转为轮廓后，本工具的全局字体设置对其无效。</p>
   </section>
 
   <section>
-    <h2>第三步：合并、拆分、对齐，让图看起来是「一张」</h2>
-    <p>面板框只是骨架，真正决定成品像不像一张图的是下面几件事：</p>
+    <h2>合并、拆分与对齐</h2>
+    <p>面板框决定骨架，成品是否整齐取决于以下设置：</p>
     <ul>
-      <li><strong>合并</strong>：点面板选中，<code>Shift</code> 加选，框成完整矩形后按左侧「合并」，几格并成一格。合并后再「拆分」能原样拆回去，小图不会丢。</li>
-      <li><strong>对齐绘图框</strong>：左栏最下面那个按钮，一次把所有矢量小图的绘图区对上——这是拼图里最费眼的一步，交给它。</li>
-      <li><strong>编号</strong>：A / B / C、a / b / c、1 / 2 / 3 或无，字号、加粗、颜色对所有编号一起生效。</li>
-      <li><strong>间距</strong>：边距（画布边缘）、内距（面板内部）、面板间距三个滑杆分开调，改的是同一张画布的几何，不会重排内容。</li>
+      <li><strong>合并</strong>：点击面板选中，按住 <code>Shift</code> 加选，构成完整矩形后点击「合并」。合并后可「拆分」还原，小图随之回到原面板。</li>
+      <li><strong>对齐绘图框</strong>：一次对齐所有矢量小图的绘图区，用于消除各小图轴框位置的差异。</li>
+      <li><strong>编号</strong>：可选 A / B / C、a / b / c、1 / 2 / 3 或无；字号、加粗与颜色对所有编号统一生效。</li>
+      <li><strong>间距</strong>：边距（画布边缘）、内距（面板内部）与面板间距分别设置，仅改变几何，不重排内容。</li>
     </ul>
-    <figure><img src="assets/041-panel-forge-guide/06-grid-switch.gif" alt="动图：2×2 载入示例图后依次切到 3×3、4×2，再切回 2×2，A 面板的小图始终留在画布上" loading="lazy"><figcaption>换网格时的小图去向：从 2×2 到 3×3、4×2，再回到 2×2，A 面板那张富集图一直跟着走。想改成四联图还是八联图，不必重来。</figcaption></figure>
+    <figure><img src="assets/041-panel-forge-guide/06-grid-switch.gif" alt="动图：2×2 载入示例图后依次切到 3×3、4×2，再切回 2×2，A 面板的小图始终留在画布上" loading="lazy"><figcaption>相同的示例图在 2×2、3×3、4×2 之间切换后仍保留在 A 面板，网格数量改变不影响已有内容。</figcaption></figure>
     <div class="note">
-      <p><strong>每一步都能后悔。</strong><code>Ctrl+Z</code> 撤销、<code>Ctrl+Shift+Z</code> 重做，网格调整、合并、样式修改都算一步。左下角还会显示「自动已保存」的时间和「恢复」入口，关掉标签页再打开也能接着做。</p>
+      <p>撤销与重做使用 <code>Ctrl+Z</code> 与 <code>Ctrl+Shift+Z</code>，覆盖网格调整、合并与样式修改。左下角显示自动保存时间，可据此恢复上次工程。</p>
     </div>
   </section>
 
   <section>
-    <h2>第四步：导出，选对那一项</h2>
-    <p>顶部「导出」是一个下拉菜单，按用途分了三段：</p>
-    <figure><img src="assets/041-panel-forge-guide/05-export.png" alt="导出菜单展开：PNG 300/600/900/1200 dpi、TIFF 600 dpi、PDF、SVG、复制，以及当前面板导出与一次导出全部" loading="lazy"><figcaption>上半段是整图导出，中间「复制」把 PNG 直接放进剪贴板，下半段是<strong>当前面板</strong>的单独导出，最后一行「一次导出全部」同时给出 PNG、PDF、SVG、TIFF 四份。</figcaption></figure>
+    <h2>导出</h2>
+    <p>「导出」菜单按用途分三段：整图导出、单面板导出与批量导出。</p>
+    <figure><img src="assets/041-panel-forge-guide/05-export.png" alt="导出菜单展开：PNG 300/600/900/1200 dpi、TIFF 600 dpi、PDF、SVG、复制，以及当前面板导出与一次导出全部" loading="lazy"><figcaption>菜单分三段：整图导出（PNG 300 / 600 / 900 / 1200 dpi、TIFF 600 dpi、PDF、SVG、复制）、当前面板导出、一次导出全部。</figcaption></figure>
     <ul>
-      <li><strong>投稿用</strong>：矢量期刊给 PDF 或 SVG——文字仍是文字、字体已嵌入，排版时还能重新检索；要求位图的期刊给 TIFF 600 dpi。</li>
-      <li><strong>看效果</strong>：PNG 300 dpi 就够；需要放大检查细节时用 600 或 900。</li>
-      <li><strong>发给合作者</strong>：按「复制」，到微信、邮件或 PPT 里直接粘贴。</li>
-      <li><strong>只交一格</strong>：同一次拼图里临时需要一个单面板文件时，用「当前面板 → SVG / PNG / TIFF」，不用把整张图裁一遍。</li>
+      <li><strong>投稿</strong>：PDF 或 SVG，文本保持为文本并嵌入字体；期刊要求位图时导出 TIFF 600 dpi。</li>
+      <li><strong>预览</strong>：PNG 300 dpi；检查细节可用 600 或 900。</li>
+      <li><strong>发送给合作者</strong>：使用「复制」，将整图 PNG 放入剪贴板。</li>
+      <li><strong>单面板</strong>：「当前面板 → SVG / PNG / TIFF」，无需裁剪整图。</li>
+      <li><strong>一次导出全部</strong>：同时生成 PNG、PDF、SVG、TIFF。</li>
     </ul>
-    <p>尺寸不用自己换算：改画布宽度时，顶栏的「导出」数字会跟着变；选好 dpi 后导出的像素就是那个数。</p>
+    <p>顶栏显示的导出像素随画布尺寸与 dpi 变化，无需手工换算。</p>
   </section>
 
   <section>
-    <h2>和别的工具接上：其他工具发来的图片</h2>
-    <p>如果 37 号和前面那些工具装在同一个包里，很多图根本不用存盘再上传——上游工具点「发送到拼图」，图就进队列了。位置在画布上方那张卡片：</p>
-    <figure><img src="assets/041-panel-forge-guide/04-settings.png" alt="画布上方的「其他工具发送的图片」卡片：勾选自动填入空面板，暂无待接收图片；右侧是设置区的标题设置与 Figure Layout" loading="lazy"><figcaption>「其他工具发送的图片」默认勾着<strong>自动填入空面板</strong>：来一张图就落一个空格，顺序按发送先后。关掉它，就先选目标面板再手动「接收待处理图片」。</figcaption></figure>
-    <p>两个细节值得记：</p>
+    <h2>与其它工具的数据交接</h2>
+    <p>与上游工具同包安装时，可直接使用「发送到拼图」，无需先保存文件再上传。入口位于画布上方的卡片。</p>
+    <figure><img src="assets/041-panel-forge-guide/04-settings.png" alt="画布上方的「其他工具发送的图片」卡片：勾选自动填入空面板，暂无待接收图片；右侧是设置区的标题设置与 Figure Layout" loading="lazy"><figcaption>「其他工具发送的图片」默认勾选「自动填入空面板」，图片按发送顺序填入空面板。取消勾选后，需先指定目标面板，再点击「接收待处理图片」。</figcaption></figure>
+    <p>两点需注意：</p>
     <ul>
-      <li><strong>队列会等你。</strong>没接收的图一直留在队列里，直到你保存工程，不会因为刷新而消失。</li>
-      <li><strong>先恢复再接收。</strong>如果检测到上次的自动存档，它会先问你要恢复旧工程还是新建——选错了再接收，新图会盖到旧工程上（旧工程仍在，选「恢复」就能回来）。</li>
+      <li>未接收的图片保留在队列中，直到保存工程，刷新页面不会丢失。</li>
+      <li>检测到自动存档时，需先选择恢复旧工程或新建工程，再接收图片。</li>
     </ul>
   </section>
 
   <section>
-    <h2>三句话带走</h2>
+    <h2>操作顺序</h2>
     <div class="note note-tip">
-      <p><strong>先定 180×240mm 和网格</strong>，再放图；<strong>能用 SVG 就别给 PNG</strong>，字体和线宽才改得动；<strong>投稿导 PDF/TIFF 600</strong>，发人看用「复制」。</p>
+      <p>确定画布尺寸与网格 → 导入小图 → 合并、对齐与编号 → 按期刊要求导出。小图优先提供 SVG；投稿导出 PDF 或 TIFF 600 dpi。</p>
     </div>
-    <p>装包与更新见<a href="040-install-svz-zip.html">No.040</a>；这一篇只讲拼图本身。做完第一张图之后，你大概会固定下来三个动作：换网格、对绘图框、导出 PDF。</p>
+    <p>安装与更新见<a href="040-install-svz-zip.html">No.040</a>。</p>
   </section>
 
   </div>

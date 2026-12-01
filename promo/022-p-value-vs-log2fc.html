@@ -272,13 +272,13 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span>SciViz Kit · 推文与教程</span>
     </div>
     <h1>差异分析：p 值 vs log₂FC</h1>
-    <p class="lede">统计显著不等于生物学重要；双重阈值怎么定，火山图四个角分别是什么。</p>
+    <p class="lede">统计显著与生物学幅度的区别、双重阈值的设定方式，以及 FDR 与其余佐证指标的作用。</p>
     <div class="chips"><span class="chip">p值</span><span class="chip">log₂FC</span><span class="chip">差异分析</span><span class="chip">火山图</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>p 值与 log₂FC：不是二选一，而是各司其职</h2>
+    <h2>p 值与 log₂FC 的分工</h2>
     <p>差异分析输出两张表：p 值衡量「变化是否可靠」（统计显著性），log₂FC 衡量「变化有多大」（生物学幅度）。无论用 DESeq2<sup>1</sup> 还是 limma<sup>2</sup>，两者经常不一致——p 值显著但 log₂FC 很小（样本大、方差小），或 log₂FC 很大但不显著（重复少、方差大）。正确做法是<em>同时设定两个阈值，再结合 FDR 一起看</em>，而不是二选一。</p>
   </section>
 
@@ -298,7 +298,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
     <div class="note note-warn"><p><strong>常见误读：</strong>变化幅度大，不代表差异真实稳定。log₂FC 大 ≠ 差异可靠。</p></div>
   </section>
   <section>
-    <h2>两种「不一致」的典型场景</h2>
+    <h2>两类不一致的典型场景</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -321,7 +321,7 @@ p 值负责可靠性，log₂FC 负责幅度
     <p>经过双重阈值筛选的基因兼具统计稳定性与可观的变化幅度，通常更适合作为 qPCR / WB 验证、预后模型或标志物构建的候选。但这仍是<em>初筛</em>——严格程度取决于阈值选择，且 p &lt; 0.05 的原始阈值并未处理多重检验问题。</p>
   </section>
   <section>
-    <h2>FDR：多重检验的防火墙</h2>
+    <h2>FDR：多重检验的校正</h2>
     <p>一次差异分析要同时检验上万个基因。若按 p &lt; 0.05 的原始阈值，意味着约 5% 的假阳性率——上万个检验会产生数百个「碰巧显著」的基因。FDR 校正（如 Benjamini–Hochberg 方法<sup>3</sup>）控制的是<em>被判为显著的基因中假阳性的期望比例</em>，其结果即常说的 <code>adj.p.value</code>。</p>
     <ul>
       <li>p 值显著但 FDR 不显著 → 谨慎对待，不宜直接写入核心结论；</li>
@@ -330,8 +330,8 @@ p 值负责可靠性，log₂FC 负责幅度
   </section>
 
   <section>
-    <h2>不止这两个指标：多维度佐证</h2>
-    <p>能落地的核心基因，通常还要经过更进一步的层层核验：</p>
+    <h2>其余佐证指标</h2>
+    <p>可用于后续实验的核心基因，通常还需经过下列核验：</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -346,7 +346,7 @@ p 值负责可靠性，log₂FC 负责幅度
         </tbody>
       </table>
     </div>
-    <p>差异分析给出的只是<em>候选名单</em>：统计显著、变化可观、FDR 过关、外部验证与功能关联层层筛下来，剩下的才是值得投入实验资源的核心基因。</p>
+    <p>差异分析的输出只是<em>候选名单</em>。统计显著、变化可观、FDR 达标、外部验证与功能关联逐项通过后，剩下的才值得投入实验资源。</p>
   </section>
   <section>
     <h2>核心原则</h2>
@@ -357,7 +357,7 @@ p 值负责可靠性，log₂FC 负责幅度
       <li>表达分布与外部验证筛选可落地基因</li>
     </ul>
     <div class="note note-tip">
-      <p><strong>动手分析前，先问自己：</strong>我是在看 p 值、log₂FC，还是在找真正的核心基因？只盯单一指标、p 值显著就直接写结论、log₂FC 大就当关键基因、忽略 FDR 与外部验证——这些都是要避开的误区。</p>
+      <p><strong>筛选前需明确：</strong>当前的判断依据是 p 值、log₂FC，还是完整的核心基因标准。只依赖单一指标、仅凭 p 值下结论、把大幅变化直接当作关键基因、忽略 FDR 与外部验证，都是需要避免的做法。</p>
     </div>
   </section>
 

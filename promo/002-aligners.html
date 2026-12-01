@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=2;date=2025-12-12;id=002-aligners">
-<title>No.002 · 比对软件三强：STAR · HISAT2 · Bowtie2 怎么选</title>
+<title>No.002 · RNA-seq 比对软件选型：STAR、HISAT2 与 Bowtie2</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,15 +271,15 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>比对软件三强：STAR · HISAT2 · Bowtie2 怎么选</h1>
-    <p class="lede">后缀数组还是 FM 索引？为什么 Bowtie2 不能拿来跑常规 RNA-seq？三款比对软件的原理、命令与选型对照。</p>
+    <h1>RNA-seq 比对软件选型：STAR、HISAT2 与 Bowtie2</h1>
+    <p class="lede">三款比对软件的索引原理、剪接比对能力、内存需求与常用命令，以及 Bowtie2 不适用于常规 RNA-seq 的原因。</p>
     <div class="chips"><span class="chip">STAR</span><span class="chip">HISAT2</span><span class="chip">Bowtie2</span><span class="chip">比对</span><span class="chip">RNA-seq</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>为什么会有「能不能比对 RNA-seq」的区别</h2>
-    <p>比对软件的核心任务一样：把一段几十到几百 bp 的 read 放回参考基因组的正确位置。区别出在<strong>剪接比对（spliced alignment）</strong>：mRNA 成熟时内含子被剪掉，RNA-seq 的 read 跨越剪接点后，在基因组上会被切成两段、中间隔着几万到几十万 bp——比对软件必须主动允许「大缺口、且缺口边界符合 GT-AG 规则」的比对方式。能否处理这种缺口，直接把常用软件分成两派：</p>
+    <h2>剪接比对：RNA-seq 与 DNA-seq 的分界</h2>
+    <p>比对软件的核心任务相同：将一段几十到几百 bp 的 read 定位到参考基因组的正确位置。区别在于<strong>剪接比对（spliced alignment）</strong>：mRNA 成熟时内含子被切除，跨剪接点的 read 在基因组上被分为两段，中间相隔几万到几十万 bp，软件需允许「大缺口且边界符合 GT-AG 规则」的比对。能否处理这类缺口，将常用软件分为两派：</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>软件</th><th>索引原理</th><th>剪接比对</th><th>人类基因组内存</th><th>典型用途</th></tr></thead>
@@ -291,11 +291,11 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>一句话选型：<strong>常规 bulk RNA-seq 用 STAR 或 HISAT2</strong>（内存够选 STAR，内存紧张选 HISAT2）；小 RNA（18–30 bp，不跨内含子）用 Bowtie2；DNA 测序用 BWA-MEM。三者输出的都是 SAM/BAM，<em>下游定量与质控流程完全通用</em>（参见 No.001）。</p>
+    <p>选型规则：常规 bulk RNA-seq 用 STAR 或 HISAT2（内存充足选 STAR，受限选 HISAT2）；小 RNA（18–30 bp，不跨内含子）用 Bowtie2；DNA 测序用 BWA-MEM。三者输出均为 SAM/BAM，<em>下游定量与质控流程通用</em>（参见 No.001）。</p>
   </section>
 
   <section>
-    <h2>STAR：速度换内存的「全能型」</h2>
+    <h2>STAR：后缀数组与两遍法</h2>
     <p>STAR<sup>1</sup>用非压缩后缀数组（uncompressed suffix array）做种子定位，以「最大可映射前缀（MMP）」逐段扩展，换来极快的搜索速度与高唯一比对率（人类样本常见 75–90%），且能<strong>发现未知剪接点</strong>——这也是它成为 ENCODE 官方流水线比对软件的原因。代价是建索引与比对都需要大内存（人类基因组约 30 GB），建议在 64 GB 内存机器或 HPC 上运行。完整命令在 No.001 已给过，这里补一个进阶选项：</p>
     <pre><code><span class="c"># 常规比对（详见 No.001）</span>
 STAR --runThreadN 12 --genomeDir star_index \
@@ -316,7 +316,7 @@ STAR --twopassMode Basic --runThreadN 12 --genomeDir star_index \
   </section>
 
   <section>
-    <h2>HISAT2：内存友好、图索引的「轻骑兵」</h2>
+    <h2>HISAT2：层次化索引与图基因组</h2>
     <p>HISAT2<sup>2</sup>用一组「全局 FM 索引 + 大量局部小索引」的层次化设计，把人类基因组索引内存压到 8 GB 左右，普通工作站就能跑；其图基因组设计还能区分常见 SNP 位点，减少个人参考序列造成的错配。比对的 read 会被送到 StringTie 等组装器时，记得加 <code>--dta</code>：</p>
     <pre><code><span class="c"># 建索引：把 GTF 里的剪接点/外显子喂给 hisat2-build</span>
 extract_splice_sites.py gencode.vM36.annotation.gtf &gt; ss.txt   <span class="c"># 脚本随 HISAT2 一并安装</span>
@@ -332,11 +332,11 @@ hisat2 -p 12 -x hisat2_index/genome \
 <span class="c"># 输出是 SAM，转 BAM 并排序索引</span>
 samtools sort -@ 8 -o SRR.bam SRR.sam
 samtools index SRR.bam</code></pre>
-    <div class="note note-tip"><p><strong>省事路线：</strong>HISAT2 官网（<a href="https://daehwankimlab.github.io/hisat2/" target="_blank" rel="noopener">daehwankimlab.github.io/hisat2</a>）提供人类等常用物种的<em>预建索引</em>直接下载，跳过建索引步骤；预建索引与自建索引要锁定同一版本，别混用。HISAT2 自身不输出链型自检报告（那是 Salmon 的 <code>aux_info/lib_format_counts.json</code>），判断链型仍建议看 STAR 的 ReadsPerGene 列或 RSeQC。</p></div>
+    <div class="note note-tip"><p><strong>预建索引：</strong>HISAT2 官网（<a href="https://daehwankimlab.github.io/hisat2/" target="_blank" rel="noopener">daehwankimlab.github.io/hisat2</a>）提供人类等常用物种的预建索引，可直接下载，免去建索引步骤；预建索引与自建索引需锁定同一版本，不可混用。HISAT2 本身不输出链型自检报告（那是 Salmon 的 <code>aux_info/lib_format_counts.json</code>），链型判断建议使用 STAR 的 ReadsPerGene 列或 RSeQC。</p></div>
   </section>
 
   <section>
-    <h2>Bowtie2：短 reads 的「精准手」，但别碰常规 RNA-seq</h2>
+    <h2>Bowtie2：短 reads 与无内含子场景</h2>
     <p>Bowtie2<sup>3</sup>基于 BWT 的 FM 索引，内存小、对短 reads（尤其 ≤ 100 bp 的无内含子场景）又快又准，支持 end-to-end 与 local 两种模式、错配与小的 indel，四档预设灵敏度从 <code>--very-fast</code> 到 <code>--very-sensitive</code>（默认 <code>--sensitive</code>）：</p>
     <pre><code><span class="c"># 建索引（注意：它的索引与 STAR/HISAT2 互不通用）</span>
 bowtie2-build Genome.fa bt2_index/genome
@@ -349,11 +349,11 @@ bowtie2 -p 12 -x bt2_index/genome \
 <span class="c"># DNA / ChIP-seq 双端比对，更高灵敏度，直接管道进 samtools</span>
 bowtie2 --very-sensitive -p 12 -x bt2_index/genome \
   -1 R1.fq.gz -2 R2.fq.gz | samtools sort -@ 8 -o out.bam</code></pre>
-    <div class="note note-warn"><p><strong>红线：</strong>Bowtie2 不做剪接比对——常规 RNA-seq 的 read 跨内含子时整条 read 比不上，会出现「比对率只有 50–60% 且大量 reads 落在错误位置」的假象。小 RNA（miRNA/siRNA，18–30 bp，读段内基本无内含子）才是它的主场。如果你的 FASTQ 是 100 bp 以上 mRNA 测序，请回到 STAR / HISAT2。</p></div>
+    <div class="note note-warn"><p><strong>适用范围：</strong>Bowtie2 不支持剪接比对。常规 RNA-seq 的 read 跨内含子时无法整条比对，会出现比对率只有 50–60% 且大量 reads 定位错误的现象。小 RNA（miRNA/siRNA，18–30 bp，读段内不含内含子）才是适用场景。若 FASTQ 为 100 bp 以上的 mRNA 测序数据，应使用 STAR 或 HISAT2。</p></div>
   </section>
 
   <section>
-    <h2>三家命令速查与共同下游</h2>
+    <h2>命令速查与下游衔接</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>操作</th><th>STAR</th><th>HISAT2</th><th>Bowtie2</th></tr></thead>
@@ -366,8 +366,8 @@ bowtie2 --very-sensitive -p 12 -x bt2_index/genome \
         </tbody>
       </table>
     </div>
-    <p>无论选谁，下游都一样：<code>samtools index<sup>5</sup></code> 建 BAM 索引 → <code>featureCounts</code> 定量 → Count 矩阵交给 DESeq2（整套命令见 No.001）。链特异性参数对照也列在上表——<em>TruSeq 反向链数据对应 STAR 第 4 列 / HISAT2 RF / featureCounts <code>-s 2</code></em>。</p>
-    <div class="note note-warn"><p><strong>一项目一软件：</strong>不同比对软件的 counts 结果存在系统性差异，同一项目的所有样本必须用同一软件、同一索引版本、同一参数跑完。换软件 = 重跑全部分析，并在方法学里写明版本。</p></div>
+    <p>无论使用哪一款，下游步骤相同：<code>samtools index<sup>5</sup></code> 建 BAM 索引 → <code>featureCounts</code> 定量 → Count 矩阵交给 DESeq2（整套命令见 No.001）。链特异性参数对照见上表：<em>TruSeq 反向链数据对应 STAR 第 4 列 / HISAT2 RF / featureCounts <code>-s 2</code></em>。</p>
+    <div class="note note-warn"><p><strong>同一项目使用同一软件：</strong>不同比对软件的 counts 存在系统性差异，同一项目的所有样本必须使用同一软件、同一索引版本与同一参数。更换软件需要重跑全部分析，并在方法学中写明版本。</p></div>
   </section>
 
   <section>

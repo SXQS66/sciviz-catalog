@@ -278,8 +278,8 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
 
   <div class="body">
   <section>
-    <h2>从 Count 矩阵到差异表：全流程一览</h2>
-    <p>上游产出 Count 矩阵后，差异分析只差四步：建对象 → 建模 → 提取结果 → 校正幅度。DESeq2<sup>1</sup>基于负二项分布对原始 Count 直接建模，内置样本内离散度估计与 BH 多重校正，是 bulk RNA-seq 差异分析的事实标准。本文承接 No.001 的输出，把每一步代码与参数含义讲透。</p>
+    <h2>差异分析的四个步骤</h2>
+    <p>上游产出 Count 矩阵后，差异分析分为四步：建对象 → 建模 → 提取结果 → 校正幅度。DESeq2<sup>1</sup>基于负二项分布对原始 Count 建模，内置样本内离散度估计与 BH 多重校正，是 bulk RNA-seq 差异分析的常用方案。本文承接 No.001 的输出，说明各步骤的代码与参数含义。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>步骤</th><th>函数</th><th>作用</th></tr></thead>
@@ -316,17 +316,17 @@ dds &lt;- DESeqDataSetFromMatrix(countData = mat,
   </section>
 
   <section>
-    <h2>预过滤：不是所有基因都值得检验</h2>
-    <p>几万个基因同时检验会稀释多重校正的预算——低表达基因贡献的几乎全是噪声。标准做法是先剔除「几乎所有样本里都数不到几个 reads」的基因：</p>
+    <h2>预过滤：剔除低表达基因</h2>
+    <p>对全部基因同时检验会消耗多重校正的检验力，低表达基因贡献的主要是噪声。标准做法是剔除在几乎所有样本中都只有极少 reads 的基因：</p>
     <pre><code><span class="c">## 至少 3 个样本中 count ≥ 10 才保留</span>
 keep &lt;- rowSums(counts(dds) &gt;= 10) &gt;= 3
 dds  &lt;- dds[keep, ]
 nrow(dds)   <span class="c"># 记录过滤前后基因数，写进方法学</span></code></pre>
-    <p>过滤标准不是铁律（有的流程用 CPM ≥ 1），但要在同一项目的所有分析中保持一致，并如实报告。</p>
+    <p>过滤阈值并非固定（也有流程采用 CPM ≥ 1），但同一项目的所有分析需保持一致，并在方法部分如实报告。</p>
   </section>
 
   <section>
-    <h2>三步主流程与结果列解读</h2>
+    <h2>建模、提取结果与列解读</h2>
     <pre><code>dds &lt;- DESeq(dds)                          <span class="c"># 尺寸因子 → 离散度 → 拟合检验</span>
 res &lt;- results(dds, contrast = c(<span class="s">"condition"</span>, <span class="s">"tumor"</span>, <span class="s">"normal"</span>))
 res &lt;- res[order(res$padj), ]              <span class="c"># 按 FDR 从小到大排序</span>
@@ -343,7 +343,7 @@ summary(res)                               <span class="c"># 一屏总览：上�
         </tbody>
       </table>
     </div>
-    <p>低表达基因的 log₂FC 方差天然巨大——同样 4 倍变化，baseMean=10 的基因远不如 baseMean=2000 的可信。<code>lfcShrink</code> 配合 apeglm<sup>2</sup>把这些夸张幅度拉回合理区间，让火山图与排序更稳健：</p>
+    <p>低表达基因的 log₂FC 方差较大：同样是 4 倍变化，baseMean=10 的基因可信度远低于 baseMean=2000 的基因。<code>lfcShrink</code> 配合 apeglm<sup>2</sup>将过度估计的幅度收缩到合理区间，使火山图与排序更稳健：</p>
     <pre><code>resultsNames(dds)   <span class="c"># 查看 coef 名称，如 "condition_tumor_vs_normal"</span>
 resShrink &lt;- lfcShrink(dds, coef = <span class="s">"condition_tumor_vs_normal"</span>,
                        type = <span class="s">"apeglm"</span>)</code></pre>
@@ -353,7 +353,7 @@ resShrink &lt;- lfcShrink(dds, coef = <span class="s">"condition_tumor_vs_normal
 
   <section>
     <h2>多组比较与似然比检验</h2>
-    <p>三组以上（如 normal / early / late）逐对做 contrast 即可，无需重新建模；想知道「三组之间有没有任何差异」则用似然比检验（LRT），比较完整模型与删去分组项的简化模型：</p>
+    <p>三组以上（如 normal / early / late）只需逐对设置 contrast，无需重新建模；若需判断「三组间是否存在任何差异」，则用似然比检验（LRT），比较完整模型与删去分组项的简化模型：</p>
     <pre><code><span class="c">## 任意两组：换 contrast 即可，dds 不用重跑</span>
 res_e_n &lt;- results(dds, contrast = c(<span class="s">"stage"</span>, <span class="s">"early"</span>, <span class="s">"normal"</span>))
 res_l_e &lt;- results(dds, contrast = c(<span class="s">"stage"</span>, <span class="s">"late"</span>,  <span class="s">"early"</span>))
@@ -361,10 +361,10 @@ res_l_e &lt;- results(dds, contrast = c(<span class="s">"stage"</span>, <span cl
 <span class="c">## LRT：是否有「任何」组间差异（适合后续聚类/亚型分析）</span>
 dds_lrt &lt;- DESeq(dds, test = <span class="s">"LRT"</span>, reduced = ~ batch)
 res_lrt &lt;- results(dds_lrt)</code></pre>
-    <p>最后导出结果表，交给可视化的富集分析：</p>
+    <p>最后导出结果表，供可视化与富集分析使用：</p>
     <pre><code>write.csv(as.data.frame(resShrink), <span class="s">"DE_tumor_vs_normal.csv"</span>)</code></pre>
     <div class="note note-tip">
-      <p><strong>解读三原则：</strong>① 筛选以 <code>padj</code> 为准，<code>|log₂FC| &gt; 1</code> 只是常用的幅度参考，阈值该由研究问题定；② 不显著 ≠ 无差异，可能只是功效不够（样本量、离散度）；③ DESeq2 / edgeR<sup>3</sup> / limma-voom<sup>4</sup>结果高度一致<sup>5</sup>，但<em>不要在同一项目里混用</em>。指标含义的更多陷阱见 No.022。</p>
+      <p><strong>解读要点：</strong>① 筛选以 <code>padj</code> 为准，<code>|log₂FC| &gt; 1</code> 只是常用的幅度参考，阈值应由研究问题确定；② 未达显著不等于无差异，也可能只是检验力不足（样本量、离散度）；③ DESeq2 / edgeR<sup>3</sup> / limma-voom<sup>4</sup> 结果高度一致<sup>5</sup>，但<em>不要在同一项目内混用</em>。指标含义的更多陷阱见 No.022。</p>
     </div>
   </section>
 

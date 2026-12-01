@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=37;date=2026-10-27;id=037-wgcna-essentials">
-<title>No.037 · WGCNA 完整实战：从软阈值到模块-性状解读</title>
+<title>No.037 · WGCNA 分析流程：软阈值、模块划分与表型关联</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,41 +271,41 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>WGCNA 完整实战：从软阈值到模块-性状解读</h1>
-    <p class="lede">一篇讲完共表达网络：软阈值怎么定、模块怎么验、模块-性状热图怎么读、hub gene 怎么筛——附可复现 R 代码与全流程图解。</p>
+    <h1>WGCNA 分析流程：软阈值、模块划分与表型关联</h1>
+    <p class="lede">共表达网络的完整流程：软阈值的确定、模块质量的检查、模块–性状热图的解读与 hub 基因的筛选，附可复现的 R 代码。</p>
     <div class="chips"><span class="chip">WGCNA</span><span class="chip">共表达模块</span><span class="chip">软阈值</span><span class="chip">hub gene</span><span class="chip">R</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>WGCNA：从单基因到共表达模块</h2>
-    <p>WGCNA（Weighted Gene Co-expression Network Analysis）<sup>1,2</sup>回答的是另一类问题：「哪些基因在样本中一起变化，并且和表型相关」。它不看单个基因的组间差异，而是把表达相关的基因组织成模块，再用模块特征向量（eigengene）与临床表型做关联。</p>
+    <h2>WGCNA 与差异分析的分工</h2>
+    <p>WGCNA（Weighted Gene Co-expression Network Analysis）<sup>1,2</sup>关注的是哪些基因在样本间同步变化并与表型相关。它不对单个基因做组间比较，而是把表达相关的基因组织为模块，再用模块特征向量（eigengene）与临床表型做关联。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>维度</th><th>差异分析</th><th>WGCNA</th></tr></thead>
         <tbody>
-          <tr><td>核心问题</td><td>哪些基因在两组间显著变化？</td><td>哪些基因呈现相似表达模式？</td></tr>
+          <tr><td>核心问题</td><td>哪些基因在两组间显著变化</td><td>哪些基因呈现相似的表达模式</td></tr>
           <tr><td>分析对象</td><td>单个基因</td><td>基因模块（共表达群组）</td></tr>
           <tr><td>主要依据</td><td>组间均值差异</td><td>基因之间的相关性</td></tr>
           <tr><td>输出结果</td><td>上调 / 下调差异基因</td><td>共表达模块、模块‑表型相关、hub genes</td></tr>
         </tbody>
       </table>
     </div>
-    <p>两者是互补关系，不是替代关系：差异分析提供「候选点」，WGCNA 提供「网络结构」和「表型关联」。单基因差异 + 共表达模块，才能拼出更完整的机制线索。</p>
+    <p>两者互补而非替代：差异分析提供候选基因，WGCNA 提供网络结构与表型关联，合并使用才能形成完整的机制线索。</p>
   </section>
 
   <section>
-    <h2>三步流程与核心价值</h2>
+    <h2>三步流程与主要用途</h2>
     <ul>
       <li><strong>第一步 · 计算相似性：</strong>计算基因间表达相关性，选择软阈值（power）强化强相关，构建加权共表达网络；</li>
       <li><strong>第二步 · 聚类成模块：</strong>基于拓扑重叠聚类，识别共表达模块（蓝色、棕色模块等），每个模块代表一群协同变化的基因；</li>
       <li><strong>第三步 · 关联表型：</strong>计算模块特征向量（eigengene），与临床表型做相关分析，筛选关键模块与 hub genes。</li>
     </ul>
-    <p>三个核心价值：① 整理零散基因——差异分析常得到几百到几千个基因，WGCNA 把它们组织成有结构的模块；② 连接临床表型——可关联年龄、分期、生存等连续变量，形成比「某基因上调」更完整的机制解释；③ 筛选 hub genes——模块内连接度最高的核心基因，常用策略 <code>DEG ∩ 关键模块 ∩ hub genes</code>，让候选基因证据更强。</p>
+    <p>三项主要用途：① 组织零散基因：差异分析常得到几百到几千个基因，WGCNA 将其整理为有结构的模块；② 关联临床表型：可对应年龄、分期、生存等连续变量，形成比单个基因变化更完整的机制解释；③ 筛选 hub 基因：模块内连接度最高的核心基因，常用策略为 <code>DEG ∩ 关键模块 ∩ hub genes</code>，使候选基因的证据更充分。</p>
   </section>
 
   <section>
-    <h2>R 示例代码：一条最小可用流水线</h2>
+    <h2>R 示例：最小可运行流程</h2>
     <pre><code><span class="k">library</span>(WGCNA)
 options(stringsAsFactors = <span class="k">FALSE</span>)
 enableWGCNAThreads()
@@ -331,101 +331,101 @@ moduleColors &lt;- labels2colors(net$colors)
 MEs &lt;- orderMEs(moduleEigengenes(datExpr, moduleColors)$eigengenes)
 moduleTraitCor &lt;- cor(MEs, traits, use = <span class="s">"pairwise.complete.obs"</span>)
 moduleTraitP  &lt;- corPvalueStudent(moduleTraitCor, nrow(datExpr))</code></pre>
-    <p>软阈值是 WGCNA 第一个真正的决策点，不该拍脑袋定。看两张曲线：<strong>无标度拓扑拟合 R²</strong> 随 power 上升逼近 1（虚线为 0.9 参考线），而<strong>平均连接度</strong>随 power 衰减——power 太小网络完全连接、模块无意义；power 太大连接度趋零、只剩孤立点。经验法则是取 <em>R² 首次接近 0.9 且连接度仍可接受的最小 power</em>（本例 power = 9）。无标度网络假设出自 Zhang &amp; Horvath 的原始框架<sup>2</sup>。</p>
+    <p>软阈值是 WGCNA 的第一个实质性决策点，应由拟合结果确定而不是经验预设。看两张曲线：<strong>无标度拓扑拟合 R²</strong> 随 power 上升逼近 1（虚线为 0.9 参考线），而<strong>平均连接度</strong>随 power 衰减：power 过小时网络近乎全连接、模块失去意义，power 过大时连接度趋零、仅剩孤立点。经验上是取 <em>R² 首次接近 0.9 且连接度仍可接受的最小 power</em>（本例 power = 9）。无标度网络假设出自 Zhang &amp; Horvath 的原始框架<sup>2</sup>。</p>
     <figure><img src="assets/037-wgcna-essentials/soft_threshold.svg" alt="软阈值选择：无标度拓扑拟合与平均连接度" loading="lazy"><figcaption>软阈值选择（模拟数据 · WGCNA pickSoftThreshold 真实输出）。A：无标度拓扑拟合 R² 随 power 变化，虚线为 0.9 参考线；B：平均连接度随 power 衰减。取 R² 接近 0.9 且连接度仍可接受的最小 power（本例 power = 9）。</figcaption></figure>
   </section>
 
   <section>
-    <h2>模块划分质量：先看地基，再看热图</h2>
-    <p>基因聚类树与模块颜色带是 WGCNA 的「地基」。上方为基因层次聚类树，下方色带是 <code>blockwiseModules</code> 的模块划分结果——每个颜色一个模块（turquoise、blue、brown……），<code>grey</code> 表示未分配基因。</p>
-    <figure><img src="assets/037-wgcna-essentials/gene_dendro_modules.svg" alt="基因层次聚类树与模块颜色带" loading="lazy"><figcaption>基因层次聚类树与模块颜色带（模拟数据 · blockwiseModules 真实输出，power = 9，minModuleSize = 30）。清晰分支 + 独立色带 = 模块划分健康；grey 段为未分配基因，占比过大说明参数或数据质量有问题。</figcaption></figure>
-    <h3>健康的模块划分长什么样</h3>
+    <h2>模块划分质量检查</h2>
+    <p>基因聚类树与模块颜色带是后续分析的基础。上方为基因层次聚类树，下方色带是 <code>blockwiseModules</code> 的模块划分结果：每个颜色对应一个模块（turquoise、blue、brown 等），<code>grey</code> 表示未分配基因。</p>
+    <figure><img src="assets/037-wgcna-essentials/gene_dendro_modules.svg" alt="基因层次聚类树与模块颜色带" loading="lazy"><figcaption>基因层次聚类树与模块颜色带（模拟数据 · blockwiseModules 真实输出，power = 9，minModuleSize = 30）。清晰分支与独立色带表示划分合理；grey 段为未分配基因，占比过大时需检查参数与数据质量。</figcaption></figure>
+    <h3>模块划分正常的标志</h3>
     <ul>
-      <li>分支清晰、色带成块——每个模块对应树上一段独立分支；</li>
+      <li>分支清晰、色带成块：每个模块对应树上一段独立分支；</li>
       <li>模块大小适中（几十到几百个基因，本文 <code>minModuleSize = 30</code>）；</li>
       <li>grey 占比有限。</li>
     </ul>
-    <h3>需要警惕的信号</h3>
+    <h3>需要警惕的情况</h3>
     <ul>
-      <li>只有一两个大色块 → 模块划分太粗；</li>
-      <li>颜色特别碎 → 参数过于敏感；</li>
-      <li>grey 模块过大 → 大量基因未被归入明确模块。</li>
+      <li>只有一两个大色块：模块划分过粗；</li>
+      <li>颜色过于零碎：参数对数据过于敏感；</li>
+      <li>grey 模块过大：大量基因未能归入明确模块。</li>
     </ul>
     <div class="note note-warn">
-      <p><strong>地基不牢，热图再红也没有意义。</strong>模块分得不稳，后面相关性再漂亮也站不住脚——先修划分，再谈关联。</p>
+      <p><strong>模块划分不稳定时，后续相关性结果也不可靠。</strong>应先修正划分，再讨论关联；热图的颜色深浅不能代替这一步。</p>
     </div>
   </section>
 
   <section>
-    <h2>模块-性状热图怎么读</h2>
-    <p>拿到热图之前，先看<em>样本-性状结构</em>：样本聚类树 + 性状色带。性状值沿树平滑渐变（下图），说明样本结构与表型一致；若个别样本孤立在树上、或色带出现断裂，先排查离群样本再往下做。</p>
-    <figure><img src="assets/037-wgcna-essentials/sample_dendro_trait.svg" alt="样本层次聚类树与性状色带" loading="lazy"><figcaption>样本层次聚类树与性状色带（模拟数据，n = 30）。色带从蓝到朱红表示性状值从低到高——性状沿聚类树平滑渐变说明样本结构合理；若个别样本孤立或色带断裂，先排查离群样本。</figcaption></figure>
-    <p>模块-性状热图每行 = 一个模块特征向量（MEturquoise、MEblue……），每列 = 一个表型性状。每个格子两层信息：<strong>上方数字是 Pearson 相关系数 r</strong>（方向 + 强度），<strong>括号内是 p 值</strong>（统计显著性）；色标为发散设计、以 0 为中心——朱红 = 正相关（模块↑ → 表型↑），蓝 = 负相关。</p>
-    <figure><img src="assets/037-wgcna-essentials/module_trait_heatmap.svg" alt="模块-性状相关热图" loading="lazy"><figcaption>模块-性状相关热图（模拟数据 · 真实 WGCNA 输出）。每格为模块特征向量与性状的 Pearson r 及 p 值，发散色标以 0 为中心。turquoise 模块 r = 0.93（p = 2e-13）——「相关 + 显著 + 主题匹配」三者齐备的候选模块。</figcaption></figure>
-    <h3>颜色只是提示，不能替你下结论</h3>
+    <h2>模块–性状热图的解读</h2>
+    <p>查看热图之前，先检查<em>样本–性状结构</em>：样本聚类树与性状色带。性状值沿树平滑渐变（下图）时，样本结构与表型一致；若个别样本孤立在树上，或色带出现断裂，应先排查离群样本。</p>
+    <figure><img src="assets/037-wgcna-essentials/sample_dendro_trait.svg" alt="样本层次聚类树与性状色带" loading="lazy"><figcaption>样本层次聚类树与性状色带（模拟数据，n = 30）。色带从蓝到朱红表示性状值从低到高：性状沿聚类树平滑渐变说明样本结构合理；若个别样本孤立或色带断裂，应先排查离群样本。</figcaption></figure>
+    <p>模块–性状热图每行是一个模块特征向量（MEturquoise、MEblue 等），每列是一个表型性状。每个格子包含两层信息：<strong>上方数字为 Pearson 相关系数 r</strong>（方向与强度），<strong>括号内为 p 值</strong>（统计显著性）；色标以 0 为中心发散：朱红为正相关（模块升高时表型升高），蓝为负相关。</p>
+    <figure><img src="assets/037-wgcna-essentials/module_trait_heatmap.svg" alt="模块-性状相关热图" loading="lazy"><figcaption>模块–性状相关热图（模拟数据 · 真实 WGCNA 输出）。每格为模块特征向量与性状的 Pearson r 及 p 值，色标以 0 为中心。turquoise 模块 r = 0.93（p = 2e-13），相关性与显著性均达标，且与主题匹配，属于候选模块。</figcaption></figure>
+    <h3>颜色仅作提示</h3>
     <ul>
-      <li>最常见误区：只盯最红的格子、把热图当「颜色深浅图」读、看到颜色深就下结论而忽略 p 值；</li>
-      <li>正确做法：<strong>r + p + 研究背景</strong>三者结合。</li>
+      <li>常见错误：只关注颜色最深的格子而忽略 p 值；</li>
+      <li>正确做法：<strong>r、p 与研究背景</strong>三者结合。</li>
     </ul>
-    <h3>三看筛选法</h3>
+    <h3>三条筛选标准</h3>
     <ul>
-      <li><strong>① 看相关性强度：</strong>|r| ≥ 0.4–0.5 才值得关注，且 p 值显著——颜色深但 p 值不显著的格子不靠谱；</li>
-      <li><strong>② 看与研究主题的匹配度：</strong>代谢研究关注体重/血糖/胰岛素，心血管研究关注钙化/动脉病变——与主题无关的性状，颜色再深也不适合做主线；</li>
-      <li><strong>③ 看与多个表型的一致性：</strong>某模块同时与体重、脂肪、血糖正相关，更像一个「代谢状态模块」——比单独一个格子更有说服力。</li>
+      <li><strong>① 相关性强度：</strong>|r| ≥ 0.4–0.5 且 p 值显著才值得关注；颜色深但 p 值不显著时不足以支持结论；</li>
+      <li><strong>② 与研究主题的匹配度：</strong>代谢研究关注体重、血糖、胰岛素，心血管研究关注钙化与动脉病变；与主题无关的性状，颜色再深也不宜作为主线；</li>
+      <li><strong>③ 与多个表型的一致性：</strong>某模块同时与体重、脂肪、血糖正相关，可视为一个代谢状态模块，比单个格子更有说服力。</li>
     </ul>
-    <p>性状之间也会相关，别把表型割裂开：模块与某个性状相关，不代表只和它有关。选模块 = 找<em>与研究主线最贴近</em>的模块，而不是颜色最深的模块。</p>
+    <p>性状之间也存在相关，模块与某一性状相关并不意味着只与它相关。选择模块的依据是与研究主线的贴近程度，而不是颜色深浅。</p>
   </section>
 
   <section>
-    <h2>从热图到关键模块：六步筛选法</h2>
+    <h2>关键模块的六步筛选</h2>
     <ol>
       <li><strong>看相关性：</strong>与核心性状的 r 和 p 值；</li>
       <li><strong>看一致性：</strong>是否与多个相关表型方向一致；</li>
-      <li><strong>看模块大小：</strong>太小不稳定，太大太混杂（基因数 ≥ 30 起步）；</li>
-      <li><strong>GO/KEGG 富集：</strong>模块基因指向什么功能？（参见 No.005、No.036）；</li>
-      <li><strong>筛 hub gene：</strong>结合 MM 与 GS 双指标（见下节）；</li>
+      <li><strong>看模块大小：</strong>过小不稳定，过大过于混杂（基因数从 30 起步）；</li>
+      <li><strong>GO/KEGG 富集：</strong>模块基因对应的功能（参见 No.005、No.036）；</li>
+      <li><strong>筛 hub 基因：</strong>结合 MM 与 GS 两个指标（见下节）；</li>
       <li><strong>外部验证：</strong>跨数据集或实验验证。</li>
     </ol>
-    <p>优先级：与目标表型显著关联 + 基因数达标 &gt; 多表型一致 + 功能富集有意义；跳过 grey 模块与 p 值不显著的小模块。不是所有模块都要做富集，聚焦核心即可。关键模块不是热图上直接「点名」的，而是一步步筛出来的。</p>
+    <p>优先顺序：与目标表型显著关联且基因数达标，优于多表型一致与功能富集有意义；grey 模块与 p 值不显著的小模块可跳过。不必对所有模块做富集，聚焦核心即可。关键模块来自逐步筛选，而非热图上颜色最深的格子。</p>
   </section>
 
   <section>
-    <h2>hub gene 交叉验证：MM × GS 双高</h2>
-    <p>模块内连接度 kWithin（module membership，MM）衡量基因在模块中的「中心程度」，基因显著性（gene significance，GS = |r(基因, 性状)|）衡量它与表型的关联。真实模块的典型特征是 <em>MM 与 GS 呈饱和曲线关系</em>——连接度高的基因往往也与表型更相关。候选 hub 取双高基因（如 kWithin 前 10% 且 GS 高）。</p>
+    <h2>hub 基因筛选：MM 与 GS 双高</h2>
+    <p>模块内连接度 kWithin（module membership，MM）衡量基因在模块中的中心程度，基因显著性（gene significance，GS = |r(基因, 性状)|）衡量其与表型的关联。真实模块的典型特征是 <em>MM 与 GS 呈饱和曲线关系</em>：连接度高的基因往往也与表型更相关。候选 hub 取双高基因（如 kWithin 前 10% 且 GS 较高）。</p>
     <figure><img src="assets/037-wgcna-essentials/hub_gene_mm_gs.svg" alt="hub 基因筛选：模块内连接度与基因显著性散点" loading="lazy"><figcaption>hub 基因筛选散点：模块内连接度 kWithin（MM）vs 基因显著性 |r|（GS）（模拟数据 · turquoise 模块，n = 300）。MM–GS 饱和曲线是真实模块的典型特征；候选 hub = 双高基因（朱红，kWithin 前 10%）。</figcaption></figure>
     <div class="note">
-      <p><strong>注意：</strong>hub gene 对样本量极其敏感——模块本身不稳定，hub 必然漂移。同一数据换个软阈值、删一个异常样本、重选高变基因，Top hub 名单就可能全变。hub 也不一定是「核心机制基因」，需结合差异分析、富集与实验验证。</p>
+      <p><strong>注意：</strong>hub 基因对样本量高度敏感，模块本身不稳定时 hub 必然漂移。同一数据更换软阈值、删除一个异常样本或重选高变基因，Top hub 名单都可能改变。hub 也不一定是核心机制基因，需结合差异分析、富集与实验验证。</p>
     </div>
   </section>
 
   <section>
-    <h2>样本量：最容易被忽略的硬门槛</h2>
-    <p>代码能跑出结果 ≠ 结果可信。WGCNA 官方 FAQ 建议至少 15 个样本，最好 20 个以上<sup>1</sup>。十几二十个样本硬跑 WGCNA，常常能得到 r = 0.9 的漂亮模块–表型相关热图——但参数一变（换个软阈值、去掉一个样本）模块就消失了。<em>样本越少，模块越「漂亮」，也越不可信</em>：小样本下拓扑重叠的估计方差极大，模块结构很大程度上是统计假象。</p>
+    <h2>样本量的下限</h2>
+    <p>代码能跑出结果，并不代表结果可信。WGCNA 官方 FAQ 建议至少 15 个样本，最好 20 个以上<sup>1</sup>。样本数为十几到二十时，仍可能得到 r = 0.9 的模块–表型相关热图，但参数一变（更换软阈值、删除一个样本）模块即消失。<em>样本越少，模块结果越容易虚高，也越不可信</em>：小样本下拓扑重叠的估计方差极大，模块结构在很大程度上是统计假象。</p>
     <div class="note note-warn">
-      <p><strong>相关性虚高的典型现象：</strong>n = 12 时模块与表型 r = 0.85；删掉 1 个离群样本 → r 跌到 0.4；换一种缺失值处理方法 → 最相关模块变了。单个高表达样本就能拉高整个相关系数——高相关 ≠ 信号强，大概率是统计假象。</p>
+      <p><strong>相关性虚高的典型表现：</strong>n = 12 时模块与表型的 r = 0.85；删除一个离群样本后 r 跌至 0.4；更换缺失值处理方法后最相关模块发生改变。单个高表达样本即可抬高整个相关系数，高相关并不等于信号强。</p>
     </div>
   </section>
 
   <section>
-    <h2>两个常见操作错误与稳定性检验</h2>
+    <h2>两项操作约束与稳定性检验</h2>
     <ul>
-      <li><strong>别拿差异基因跑 WGCNA：</strong>先筛 DEG 再跑 WGCNA = 自欺欺人——人为预设了组间差异，后续「模块与疾病高度相关」只是前期筛选带来的人为偏差。正确做法是用低表达过滤后的大部分基因（或一定数量的高变基因），从全局共表达网络中<em>无偏</em>挖掘模块；</li>
-      <li><strong>别跳过稳定性测试：</strong>删除一个样本重新分析——关键模块还在吗？更换合理范围内的软阈值——模块划分大幅变化吗？调整高变基因数量——候选模块与 hub 稳定吗？有独立队列时做<em>模块保留性分析</em>（module preservation）<sup>3</sup>——模块的 Zsummary 强度直接回答「这个模块在另一套数据里还在吗」。</li>
+      <li><strong>不宜用差异基因作为输入：</strong>先筛 DEG 再跑 WGCNA，等于预先设定了组间差异，后续「模块与疾病高度相关」只是前期筛选引入的偏差。正确做法是使用低表达过滤后的基因（或一定数量的高变基因），在全基因组共表达网络中无偏地挖掘模块；</li>
+      <li><strong>不可跳过稳定性检验：</strong>删除一个样本后重新分析，关键模块是否仍存在；在合理范围内更换软阈值，模块划分是否大幅变化；调整高变基因数量，模块与 hub 是否稳定。若有独立队列，可做<em>模块保留性分析</em>（module preservation）<sup>3</sup>，其 Zsummary 直接反映模块在另一套数据中的可重复性。</li>
     </ul>
-    <p>稍微改参数结果就变 → 稳定性有限；关键模块、功能方向、候选基因在不同设置下仍相近 → 结果才值得继续往下做。</p>
+    <p>参数稍作调整结果即变化，说明稳定性有限；若关键模块、功能方向与候选基因在不同设置下保持一致，结果才值得继续推进。</p>
   </section>
 
   <section>
-    <h2>常见误区澄清</h2>
+    <h2>常见误解</h2>
     <ul>
-      <li>「WGCNA 和差异分析是重复的」→ 两者互补，不是替代；</li>
-      <li>「hub gene 一定是核心机制基因」→ 需结合差异分析、富集、验证等证据；</li>
-      <li>「模块与表型相关 = 因果关系」→ 相关 ≠ 因果，WGCNA 发现关联，验证靠实验；</li>
-      <li>「模块颜色有生物学意义」→ 颜色只是标签，基因内容才是关键；</li>
-      <li>「样本少也能做 WGCNA」→ 样本量不足时结果不稳定，宁可不做。</li>
+      <li>WGCNA 与差异分析并不重复，两者互补；</li>
+      <li>hub 基因不一定是核心机制基因，需结合差异分析、富集与实验验证；</li>
+      <li>模块与表型相关不等于因果关系，WGCNA 只能发现关联，验证依靠实验；</li>
+      <li>模块颜色没有生物学意义，只是标签，基因内容才是关键；</li>
+      <li>样本量不足时 WGCNA 结果不稳定，宁可不做。</li>
     </ul>
     <div class="note note-tip">
-      <p><strong>一句话总结：</strong>WGCNA 真正有价值的，是找到能够<em>重复出现</em>的共表达结构，并把复杂的表达矩阵讲成一个有结构的生物学故事。软阈值有依据 → 模块分得稳 → 热图 r+p+背景三看 → hub 双高 → 跨数据集保留——每一步都经得起扰动，结论才站得住。</p>
+      <p><strong>小结：</strong>WGCNA 的价值在于识别可重复的共表达结构，并把表达矩阵整理为有层级的生物学解释。软阈值有依据、模块划分稳定、热图结合 r 与 p 值及研究背景、hub 双高、跨数据集保留，各环节经得起扰动，结论才成立。</p>
     </div>
   </section>
 

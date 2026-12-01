@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=20;date=2026-07-11;id=020-gene-id-intro">
-<title>No.020 · 基因 ID，你真的分清了吗</title>
+<title>No.020 · 基因 ID 的四种类型与转换方法</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,19 +271,19 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>基因 ID，你真的分清了吗</h1>
-    <p class="lede">Ensembl / Entrez / Symbol / RefSeq 互转时的坑：版本号、别名、大小写。</p>
+    <h1>基因 ID 的四种类型与转换方法</h1>
+    <p class="lede">Ensembl、Entrez、Symbol、RefSeq 之间的转换，以及版本号、别名与大小写造成的常见错误。</p>
     <div class="chips"><span class="chip">基因ID</span><span class="chip">Ensembl</span><span class="chip">Entrez</span><span class="chip">ID转换</span></div>
   </header>
 
   <div class="body">  <section>
-    <h2>TP53、ENSG00000141510、204016_at——是同一个基因吗？</h2>
-    <p>是。打开表达矩阵，第一列那些奇奇怪怪的 ID 常让人犯嘀咕：为什么有的像名字，有的像编号？它们来自不同命名体系——官方基因符号<sup>1</sup>、Ensembl ID<sup>2</sup>、Entrez 数字 ID、芯片探针——对应不同数据库与适用场景。下面这些翻车现场，多半不是方法选错了，而是第一步的基因 ID 没弄清楚：</p>
+    <h2>TP53、ENSG00000141510 与 204016_at 的对应关系</h2>
+    <p>三者指向同一个基因。表达矩阵的第一列常混用不同体系的 ID：有的是基因符号，有的是编号。它们分别来自官方基因符号<sup>1</sup>、Ensembl ID<sup>2</sup>、Entrez 数字 ID 与芯片探针，对应不同的数据库与使用场景。下面几种常见故障，多数不是方法选错，而是第一步的基因 ID 没有确认：</p>
     <ul>
-      <li>差异分析能跑，一到富集分析就报错？</li>
-      <li>ENSEMBL 转 SYMBOL 后，基因数突然少了一大截？</li>
-      <li>同一个基因在矩阵里出现好几行，该信哪个？</li>
-      <li>跨队列验证时，关键基因怎么也找不到？</li>
+      <li>差异分析可以运行，富集分析却报错；</li>
+      <li>ENSEMBL 转 SYMBOL 后，基因数明显减少；</li>
+      <li>同一个基因在矩阵中出现多行；</li>
+      <li>跨队列验证时，关键基因检索不到。</li>
     </ul>
   </section>
 
@@ -300,7 +300,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>补充身份体系：RefSeq 参考序列（<code>NM_001126112</code>）锚定转录本；HGNC 与 MGI 分别是人类和小鼠命名的官方权威。核心原则一句话：<em>让分析矩阵的每一行代表一个唯一基因</em>。</p>
+    <p>补充身份体系：RefSeq 参考序列（<code>NM_001126112</code>）锚定转录本；HGNC 与 MGI 分别是人类和小鼠命名的官方权威。核心要求是让分析矩阵的每一行代表一个唯一基因。</p>
   </section>
 
   <section>
@@ -316,7 +316,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
 
   <section>
-    <h2>ENSEMBL：给机器用的稳定主键</h2>
+    <h2>ENSEMBL：以稳定编号作为主键</h2>
     <p>RNA-seq 原始定量结果（featureCounts / Salmon）、TCGA / GEO 的多组学矩阵、GTF 注释文件——这些「机器友好」的数据源几乎都以 ENSEMBL 为主键。ID 前缀自带物种信息：</p>
     <div class="table-wrap">
       <table>
@@ -328,11 +328,11 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       </table>
     </div>
     <p>标准处理流程：RNA-seq 原始矩阵以 ENSEMBL 做所有分析 → 展示时转 SYMBOL → 富集时转 ENTREZID。注意两点：新版 Ensembl ID 带<em>版本号后缀</em>（<code>.15</code> 这类），转换前先去掉；植物等其他物种前缀不同，需查阅对应数据库。</p>
-    <div class="note note-warn"><p><strong>关键提醒：</strong>ENSEMBL → SYMBOL 并非 100% 成功。转换后务必统计丢失比例，并检查多对一（多个 ENSEMBL 映射到同一个 SYMBOL）的情况。</p></div>
+    <div class="note note-warn"><p><strong>说明：</strong>ENSEMBL → SYMBOL 并非 100% 成功。转换后应统计丢失比例，并检查多对一（多个 ENSEMBL 映射到同一个 SYMBOL）的情况。</p></div>
   </section>
 
   <section>
-    <h2>ENTREZID：富集分析的通用钥匙</h2>
+    <h2>ENTREZID：富集分析使用的数字编号</h2>
     <p>NCBI 的全局数字编号（人类 TP53 = <code>7157</code>，EGFR = <code>1956</code>）。GO、KEGG、GSEA 等 富集工具<sup>3</sup>都认它，但它必须配合<em>正确物种的注释包</em>使用。高频错误一览：</p>
     <div class="table-wrap">
       <table>
@@ -344,11 +344,11 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <div class="note note-tip"><p><strong>操作前三问：</strong>① 我的输入基因是什么 ID 类型？② 目标函数要求什么类型？③ 我加载的物种注释包对不对？三个问题没弄清，富集结果为空或错误是常有的事。</p></div>
+    <div class="note note-tip"><p><strong>转换前需确认三点：</strong>① 输入基因属于哪种 ID 类型；② 目标函数要求哪种类型；③ 加载的物种注释包是否正确。这三点未确认时，富集结果为空或错误是常见情况。</p></div>
   </section>
 
   <section>
-    <h2>Probe：芯片数据的「探针」不是基因</h2>
+    <h2>Probe：芯片探针与基因的对应</h2>
     <p>GEO 上的芯片数据用探针编号（如 Affymetrix 的 <code>204016_at</code>）。探针是检测工具，不等同于基因：一个基因可能对应多个探针，不同探针的信号值还可能不一致。标准做法是先获取芯片平台对应的 GPL 注释文件，把 Probe ID 映射为 SYMBOL / ENTREZID，再按需合并重复基因：</p>
     <div class="table-wrap">
       <table>
@@ -370,7 +370,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
 M     = 成功匹配数          匹配率 = M / N
 N − M = 未匹配 ID（版本差异 / 无注释 / 物种用错）
 U     = 去重后唯一基因数     重复度 = M − U</code></pre>
-    <p>基因数量减少的常见原因：部分 ID 无法匹配（数据库版本或注释来源不同）、多个源 ID 映射到同一个 SYMBOL、探针没有对应基因注释、旧基因名未更新或物种数据库用错。记录这四个数字，排查问题时一目了然。</p>
+    <p>基因数量减少的常见原因：部分 ID 无法匹配（数据库版本或注释来源不同）、多个源 ID 映射到同一个 SYMBOL、探针没有对应基因注释、旧基因名未更新或物种数据库用错。记录这四个数字，排查时可以直接定位问题。</p>
     <div class="note note-warn"><p><strong>重要提醒：</strong>代码能够运行结束，并不代表 ID 转换是正确的。富集分析返回空结果或只剩极少数基因，通常不是生物学上真的没有富集，而是 ID 类型或物种不匹配。</p></div>
   </section>
 
@@ -388,8 +388,8 @@ U     = 去重后唯一基因数     重复度 = M − U</code></pre>
       </table>
     </div>
     <div class="note note-tip">
-      <p><strong>核心原则：</strong>① 每次转换后检查匹配率与重复情况；② 不同分析步骤可灵活使用不同 ID；③ 跨队列整合时，ID 统一是首要前提。可靠的转录组分析 = 高质量数据 + 正确工具 + 清晰的 ID。</p>
-      <p>动手分析前，先问自己：表达矩阵的第一列，到底是什么 ID？</p>
+      <p><strong>核心原则：</strong>① 每次转换后检查匹配率与重复情况；② 不同分析步骤可使用不同 ID；③ 跨队列整合时，ID 统一是首要前提。可靠的转录组分析需要高质量数据、合适的工具与明确的 ID 体系。</p>
+      <p>分析开始前，先确认表达矩阵第一列使用的是什么 ID。</p>
     </div>
   </section>
 

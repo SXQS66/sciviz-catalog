@@ -272,13 +272,13 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span>SciViz Kit · 推文与教程</span>
     </div>
     <h1>生信常用数据库全景</h1>
-    <p class="lede">从通用（NCBI<sup>1</sup> / Ensembl<sup>3</sup> / UniProt<sup>2</sup>）到特异（GEO / TCGA / 单细胞）一张图定位。</p>
+    <p class="lede">从通用注释库（NCBI、Ensembl、UniProt）到专题数据集（GEO、TCGA）的分类定位。</p>
     <div class="chips"><span class="chip">数据库</span><span class="chip">NCBI</span><span class="chip">Ensembl</span><span class="chip">GEO</span></div>
   </header>
 
   <div class="body">  <section>
-    <h2>全景：七类数据库各管一段</h2>
-    <p>做分析像查字典：先知道去哪个库查，再知道怎么问。下面这张总表按「通用基础 → 功能富集 → 互作网络 → 调控与疾病 → 临床转化」的主线，把 30 个常用数据库的分工一次理清；后面每节给出该类数据库的对照明细与选型提示。</p>
+    <h2>七类数据库的分工</h2>
+    <p>分析的起点是确定去哪个库、用什么标识符。下面这张总表按「通用基础 → 功能富集 → 互作网络 → 调控与疾病 → 临床转化」的主线，把 30 个常用数据库的分工一次理清；后面每节给出该类数据库的对照明细与选型提示。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>类别</th><th>代表数据库</th><th>解决的问题</th></tr></thead>
@@ -410,15 +410,15 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
 
   <section>
-    <h2>使用要诀</h2>
+    <h2>选型与使用要点</h2>
     <ul>
-      <li><strong>从基因注释出发，夯实基础</strong>——先在 NCBI / Ensembl 把基因身份钉死，再谈下游；</li>
-      <li><strong>用公共表达数据验证假设</strong>——GEO 找独立队列，GTEx 找正常对照；</li>
-      <li><strong>功能富集把基因列表变成生物学意义</strong>，互作网络揭示分子调控关系；</li>
+      <li><strong>从基因注释出发：</strong>先在 NCBI 或 Ensembl 确认基因身份，再进入下游分析；</li>
+      <li><strong>用公共表达数据验证假设：</strong>GEO 找独立队列，GTEx 找正常对照；</li>
+      <li><strong>功能富集把基因列表转成生物学意义</strong>，互作网络揭示分子调控关系；</li>
       <li><strong>进阶：</strong>多数据库交叉验证（多库相互佐证）、多组学整合（表达 + 突变 + 甲基化 + 临床）、关注非编码 RNA 调控网络、结合免疫浸润与预后。</li>
     </ul>
     <div class="note note-tip">
-      <p><strong>一句话总结：</strong>生信分析 = 数据 + 工具 + 生物学问题，缺一不可。数据库负责前两样，第三样永远由你来提。</p>
+      <p><strong>说明：</strong>生信分析由数据、工具与生物学问题三部分组成。数据库提供前两项，问题需要研究者自己提出。</p>
     </div>
   </section>
 

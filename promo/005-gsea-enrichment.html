@@ -272,14 +272,14 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span>SciViz Kit · 推文与教程</span>
     </div>
     <h1>富集分析实战：ORA 与 GSEA 双引擎</h1>
-    <p class="lede">从差异表到富集结果：rank 列表怎么排、背景怎么设、NES 与 leading edge 怎么读，clusterProfiler + fgsea 全套代码。</p>
+    <p class="lede">从差异表到富集结果：rank 列表的排序、背景集的设定、NES 与 leading edge 的解读，附 clusterProfiler 与 fgsea 代码。</p>
     <div class="chips"><span class="chip">富集</span><span class="chip">GSEA</span><span class="chip">ORA</span><span class="chip">fgsea</span></div>
   </header>
 
   <div class="body">
   <section>
     <h2>ORA 与 GSEA：两种富集，两种输入</h2>
-    <p>拿到差异表后，功能富集把「一列基因名」翻译成「生物学故事」。两大引擎的输入方式完全不同，也就决定了各自的适用面：</p>
+    <p>得到差异表后，功能富集将差异基因列表映射到通路与生物学过程。两类方法的输入不同，适用范围也不同：</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>维度</th><th>ORA（超几何检验）</th><th>GSEA（基因集富集）</th></tr></thead>
@@ -292,12 +292,12 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>两者互补而非替代：先 ORA 找「主打通路」，再用 GSEA 检查「温和但一致的趋势」，可变剪接与方向性话题见 No.016 / 010。</p>
+    <p>两者互补而非替代：先用 ORA 确定主打通路，再用 GSEA 检查幅度较小但方向一致的趋势；可变剪接与方向性问题见 No.016 / 010。</p>
   </section>
 
   <section>
-    <h2>准备：把差异表变成 rank 列表</h2>
-    <p>GSEA 的输入是「全部基因、按统计量排序」——排序依据用 DESeq2 的 <code>stat</code>（同时编码方向与显著性），<em>不要</em>先按 padj 卡阈值再排序：</p>
+    <h2>生成 rank 列表</h2>
+    <p>GSEA 的输入为全部基因按统计量排序的列表。排序依据使用 DESeq2 的 <code>stat</code>（同时包含方向与显著性），<em>不要</em>先按 padj 卡阈值再排序：</p>
     <pre><code>library(clusterProfiler); library(org.Mm.eg.db); library(fgsea); library(msigdbr)
 
 res_df &lt;- as.data.frame(resShrink)
@@ -348,7 +348,7 @@ plotGseaTable(pathways[head(fg$pathway, 8)], stats, fg, gseaParam = 1)</code></p
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>列</th><th>含义</th><th>怎么读</th></tr></thead>
+        <thead><tr><th>列</th><th>含义</th><th>解读</th></tr></thead>
         <tbody>
           <tr><td>ES / NES</td><td>富集分数 / 归一化富集分数</td><td>NES &gt; 0 通路整体上调，&lt; 0 整体下调；|NES| 越大信号越强</td></tr>
           <tr><td>padj</td><td>跨通路 BH 校正后的 FDR</td><td>与 ORA 一样以 padj 为准，别只看原始 p</td></tr>
@@ -359,9 +359,9 @@ plotGseaTable(pathways[head(fg$pathway, 8)], stats, fg, gseaParam = 1)</code></p
   </section>
 
   <section>
-    <h2>结果整合：从表格到故事</h2>
+    <h2>结果整合</h2>
     <div class="note note-tip">
-      <p><strong>写作套路：</strong>ORA 与 GSEA 的交集往往是「最硬」的主打通路；GSEA 的 leading edge 基因与 ORA 的显著基因重叠部分，就是机制讨论的核心角色。可视化（气泡图、pathview 叠加）见 No.034；解读时对每条通路先问「方向对不对」（No.016）、再问「贡献基因是谁」（No.036 策略二）。</p>
+      <p><strong>整合方式：</strong>ORA 与 GSEA 同时支持的通路通常证据最充分；GSEA 的 leading edge 基因与 ORA 显著基因的重叠部分，是机制讨论的主要对象。可视化（气泡图、pathview 叠加）见 No.034；解读时先判断通路方向（No.016），再确定贡献基因（No.036 策略二）。</p>
     </div>
   </section>
 

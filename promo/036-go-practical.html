@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=36;date=2026-10-26;id=036-go-practical">
-<title>No.036 · GO 富集实战手册：从跑通到读懂</title>
+<title>No.036 · GO 富集分析：流程、常见误区与结果解读</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,21 +271,21 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>GO 富集实战手册：从跑通到读懂</h1>
-    <p class="lede">R 与 Python 两套完整代码、五个高频误区，以及把条目列表写成生物学故事的三步改写法。</p>
+    <h1>GO 富集分析：流程、常见误区与结果解读</h1>
+    <p class="lede">R 与 Python 两套代码、五个常见误区，以及从条目列表形成结论的解读方法。</p>
     <div class="chips"><span class="chip">GO富集</span><span class="chip">clusterProfiler</span><span class="chip">gseapy</span><span class="chip">解读</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>五分钟回顾：GO 是什么</h2>
-    <p>GO（Gene Ontology）<sup>4</sup>从三个维度系统注释基因功能：BP（生物过程，如细胞凋亡、免疫应答）、CC（细胞组分，如线粒体、核糖体）、MF（分子功能，如 ATP 酶活性、DNA 结合）。一句话：GO 告诉我们基因「在哪儿、做什么、怎么工作」。本文从一份差异分析结果出发，把 GO 富集完整跑通，再解决「结果一堆却句句空话」的解读难题。</p>
-    <h3>标准分析流程（0 基础友好版）</h3>
+    <h2>GO 的三个维度</h2>
+    <p>GO（Gene Ontology）<sup>4</sup>从三个维度注释基因功能：BP（生物过程，如细胞凋亡、免疫应答）、CC（细胞组分，如线粒体、核糖体）、MF（分子功能，如 ATP 酶活性、DNA 结合）。三个维度分别描述基因产物的亚细胞定位、参与的生物过程与分子活性。本文从一份差异分析结果出发，走完 GO 富集的完整流程，再说明结果解读的方法。</p>
+    <h3>标准分析流程</h3>
     <ul>
       <li>读取差异分析结果：从 <code>DE_results.csv</code> 开始；</li>
       <li>筛选差异基因：|log₂FC| ≥ 1 且 FDR &lt; 0.05；</li>
       <li>基因 ID 转换：转成 ENTREZID / ENSEMBL（不要直接用 Symbol）；</li>
-      <li>设定背景基因：必须用「本次测序检测到的所有基因」；</li>
+      <li>设定背景基因：使用本次测序检测到的全部基因；</li>
       <li>GO 富集分析：超几何检验 + BH 校正；</li>
       <li>结果解读与报告：围绕科学问题聚焦关键条目。</li>
     </ul>
@@ -365,16 +365,16 @@ plt.savefig(<span class="s">"GO_BP_bar.png"</span>, dpi=300)</code></pre>
   </section>
 
   <section>
-    <h2>避坑指南：五个高频误区</h2>
+    <h2>五个常见误区</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>误区</th><th>正确做法</th></tr></thead>
         <tbody>
-          <tr><td>❌ 直接用 Gene Symbol 富集</td><td>✅ 先转 ENTREZID / ENSEMBL，避免匹配错误与符号歧义</td></tr>
-          <tr><td>❌ 背景基因设为全基因组</td><td>✅ 用本次实验检测到的基因集作背景，否则 p 值系统性偏小</td></tr>
-          <tr><td>❌ 仅凭 p-value 判断</td><td>✅ 看 FDR（q-value）&lt; 0.05，多重校正后更稳健</td></tr>
-          <tr><td>❌ 只做 BP，忽略 CC / MF</td><td>✅ 三个维度结合，功能注释更完整</td></tr>
-          <tr><td>❌ 罗列全部显著条目</td><td>✅ 优先选与研究最相关的 3–5 条并引文献支持</td></tr>
+          <tr><td>直接用 Gene Symbol 富集</td><td>先转 ENTREZID / ENSEMBL，避免匹配错误与符号歧义</td></tr>
+          <tr><td>背景基因设为全基因组</td><td>用本次实验检测到的基因集作背景，否则 p 值系统性偏小</td></tr>
+          <tr><td>仅凭 p-value 判断</td><td>看 FDR（q-value）&lt; 0.05，多重校正后更稳健</td></tr>
+          <tr><td>只做 BP，忽略 CC / MF</td><td>三个维度结合，功能注释更完整</td></tr>
+          <tr><td>罗列全部显著条目</td><td>优先选与研究最相关的 3–5 条并引文献支持</td></tr>
         </tbody>
       </table>
     </div>
@@ -382,31 +382,31 @@ plt.savefig(<span class="s">"GO_BP_bar.png"</span>, dpi=300)</code></pre>
   </section>
 
   <section>
-    <h2>解读策略一：删泛词 + 合并模块</h2>
-    <p>富集结果一堆显著条目，写进论文却句句空话——不是数据不行，是解读停留在「翻译条目」阶段。第一步先剔除 GO 顶层宽泛条目：<code>biological process</code>、<code>cellular process</code>、<code>response to stimulus</code>、<code>regulation of signaling</code> 这类大词没有信息量，只能当背景，不适合当重点结果。第二步把相似条目合并成功能模块：</p>
+    <h2>解读方法一：去除宽泛条目并合并模块</h2>
+    <p>富集结果常常包含一长串显著条目，写进论文却缺少实质内容，原因多在解读仍停留在逐条翻译。第一步是剔除 GO 顶层宽泛条目：<code>biological process</code>、<code>cellular process</code>、<code>response to stimulus</code>、<code>regulation of signaling</code> 这类条目不提供具体信息，只宜作为背景，不宜作为主要结果。第二步是把相似条目合并为功能模块：</p>
     <div class="note">
-      <p><strong>合并示例：</strong>「白细胞迁移 + 中性粒细胞活化 + 细胞因子信号 + 炎症应答」→ 一句话：<em>炎症反应和免疫细胞募集增强</em>。合并后写出来的是一句话，不是一个列表。</p>
+      <p><strong>合并示例：</strong>「白细胞迁移 + 中性粒细胞活化 + 细胞因子信号 + 炎症应答」可归为一句：<em>炎症反应与免疫细胞募集增强</em>。合并后得到的是结论式表述，而非条目清单。</p>
     </div>
   </section>
 
   <section>
-    <h2>解读策略二：结合研究问题 + 关注核心基因</h2>
-    <p>同一条目，不同课题写法不同：肿瘤转移研究往侵袭、微环境重塑上收；免疫疾病往免疫激活、炎症放大上收。不要只问「这个条目什么意思」，要问「它能不能解释我的疾病现象」。</p>
-    <p>同时记住：条目显著 ≠ 它就是核心机制，价值取决于富集背后的驱动基因。判断依据是条目里有没有 <code>IL1B、TNF、CCL2、CXCL8</code> 这类关键基因——如果贡献基因很散，或后续不打算讲，就不适合当主线。<em>条目是外壳，核心基因是灵魂</em>。</p>
+    <h2>解读方法二：结合研究问题与核心基因</h2>
+    <p>同一条目在不同课题中的写法不同：肿瘤转移研究重点在侵袭与微环境重塑，免疫疾病研究重点在免疫激活与炎症放大。判断标准是该条目能否解释所研究的表型，而非条目本身是否常见。</p>
+    <p>其次需要区分条目显著性与核心机制：条目的价值取决于富集背后的驱动基因。判断依据是条目中是否包含 <code>IL1B、TNF、CCL2、CXCL8</code> 这类关键基因；若贡献基因为数众多且分散，或后续不打算展开，则不宜作为主线。<em>条目只是框架，驱动基因才决定结论的价值</em>。</p>
   </section>
 
   <section>
-    <h2>解读策略三：上下调分开 + 搭配 KEGG / GSEA</h2>
-    <p>上调与下调基因的生物学方向不同：混在一起富集，往往只剩「免疫和代谢调控」式的泛条目；分开解读则双向逻辑清晰——例如上调集中在免疫激活、炎症应答、细胞迁移，下调集中在氧化磷酸化、脂质代谢、稳态调控，结论就能写成「疾病伴随免疫激活与代谢受损的双重改变」。</p>
-    <p>搭配使用：GO 给宽泛方向，KEGG 给具体通路（GO 提示免疫异常 → KEGG 落地为 TNF、IL-17、NF-κB），GSEA 从全局验证功能趋势。GO 负责「做什么」，KEGG 负责「怎么实现」（可视化见 No.034）。</p>
+    <h2>解读方法三：按方向拆分并结合 KEGG 与 GSEA</h2>
+    <p>上调与下调基因的生物学方向不同：混合富集往往只剩免疫与代谢调控这类宽泛条目；分开解读则两个方向各自清楚。例如上调基因集中在免疫激活、炎症应答与细胞迁移，下调基因集中在氧化磷酸化、脂质代谢与稳态调控，结论可以写成疾病伴随免疫激活与代谢受损的双重改变。</p>
+    <p>三个工具的分工：GO 给出宽泛方向，KEGG 落到具体通路（GO 提示免疫异常 → KEGG 定位到 TNF、IL-17、NF-κB），GSEA 从全局验证功能趋势（可视化见 No.034）。</p>
   </section>
 
   <section>
-    <h2>解读策略四：讨论部分的正确写法</h2>
+    <h2>讨论部分的写法</h2>
     <div class="note note-warn">
-      <p><strong>句式对照：</strong>错误——「本研究证明该基因通过炎症通路发挥作用」；正确——「富集结果<em>提示</em>这些差异基因可能与炎症反应相关，为后续机制验证提供了方向」。GO 仅基于注释做功能富集，只能提示相关性和趋势，不能证明因果关系。</p>
+      <p><strong>句式对照：</strong>不宜写「本研究证明该基因通过炎症通路发挥作用」；宜写「富集结果<em>提示</em>这些差异基因可能与炎症反应相关，为后续机制验证提供了方向」。GO 仅基于注释做功能富集，只能提示相关性与趋势，不能证明因果关系。</p>
     </div>
-    <p>GO 的价值不在于列出多少个显著条目，而在于帮你讲清楚这批差异基因整体在改变什么功能、指向什么机制。下次打开 GO 表格，先问自己：我是在翻译条目，还是在讲一个生物学故事？</p>
+    <p>GO 的价值不在显著条目的数量，而在于说明这批差异基因整体改变了哪些功能、指向何种机制。查看 GO 结果表时，需要区分自己是在逐条翻译条目，还是在形成一个可检验的生物学结论。</p>
   </section>
 
   <section>

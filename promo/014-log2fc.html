@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=14;date=2026-05-31;id=014-log2fc">
-<title>No.014 · Log₂ Fold Change 到底怎么算</title>
+<title>No.014 · Log₂ Fold Change 的计算与解释</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,24 +271,24 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>Log₂ Fold Change 到底怎么算</h1>
-    <p class="lede">从原始 counts 到 log₂FC：加不加伪计数、要不要标准化、符号怎么解释。</p>
+    <h1>Log₂ Fold Change 的计算与解释</h1>
+    <p class="lede">从原始 counts 到 log₂FC 的换算：是否加伪计数、是否需要标准化，以及符号与阈值的解释。</p>
     <div class="chips"><span class="chip">log₂FC</span><span class="chip">差异分析</span><span class="chip">标准化</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>为什么 Fold Change 需要「对数化」处理？</h2>
-    <p>在转录组等组学分析中，基因表达差异通常以 <em>Fold Change（FC，倍数变化）</em>表示：处理组与对照组的表达量之比。FC = 2 表示上调 2 倍，FC = 0.5 表示下调 2 倍——两者的<strong>生物学幅度相同</strong>，数值却一高一低。以「无变化 = 1」为中点，上调与下调落在不对称的两侧，直接用原始 FC 做筛选、排序或画图，都会系统性地高估上调信号。</p>
+    <h2>Fold Change 的尺度问题</h2>
+    <p>在转录组等组学分析中，基因表达差异通常以 <em>Fold Change（FC，倍数变化）</em>表示：处理组与对照组的表达量之比。FC = 2 表示上调 2 倍，FC = 0.5 表示下调 2 倍，两者的<strong>生物学幅度相同</strong>，数值却相差 4 倍。以「无变化 = 1」为中点，上调与下调落在不对称的两侧；直接用原始 FC 做筛选、排序或画图，会系统性地高估上调信号。</p>
     <blockquote>
       <p>log₂(FC) = log₂(实验组 / 对照组)</p>
-      <p>对数变换把「以 1 为中心的乘法尺度」改写成「以 0 为中心的加法尺度」：上调 2 倍 → log₂FC = +1，下调 2 倍 → log₂FC = −1，上下调在同一坐标系里完全对称。</p>
+      <p>对数变换把「以 1 为中心的乘法尺度」改写成「以 0 为中心的加法尺度」：上调 2 倍 → log₂FC = +1，下调 2 倍 → log₂FC = −1，上下调在同一坐标系里对称。</p>
     </blockquote>
   </section>
 
   <section>
-    <h2>FC 原始尺度：不对称的鸿沟</h2>
-    <p>用一个最小例子看清楚问题。A、B 两个基因的生物学变化幅度完全相同（都是 2 倍），但原始 FC 的数值距离相差很远：</p>
+    <h2>FC 原始尺度的不对称</h2>
+    <p>用一个最小例子说明。A、B 两个基因的生物学变化幅度相同（都是 2 倍），原始 FC 的数值距离却相差很远：</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>基因</th><th>对照组</th><th>实验组</th><th>FC</th><th>log₂FC</th><th>生物学幅度</th></tr></thead>
@@ -298,14 +298,14 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       </tbody>
     </table>
     </div>
-    <p>在原始 FC 柱状图上，A 的柱子（2.0）是 B（0.5）的 4 倍高——视觉上「上调看起来远比下调剧烈」，而事实并非如此。这就是差异分析必须先做 log₂ 变换的第一个理由：<strong>可视化诚实</strong>。</p>
+    <p>在原始 FC 柱状图上，A 的柱高（2.0）是 B（0.5）的 4 倍，视觉上「上调看起来远比下调剧烈」，实际并非如此。这是差异分析先做 log₂ 变换的第一个理由：图形尺度与生物学幅度一致。</p>
     <p>统计层面还有第二个理由：原始 FC 的分布严重右偏（下限被 0 截断，且小 FC 密集堆积在 1 附近），不满足 <code>t</code> 检验等参数方法的正态性假设。取 log₂ 后分布近似对称、方差更稳定，后续检验的功效与假阳性控制都更好。在 1000 个模拟基因上的演示（模拟数据，非真实结果）中，取对数使偏度从 +2.3 降到 −0.1、峰度从 8.5 降到 3.0，两项都向正态的 0 / 3 靠拢。</p>
   </section>
 
   <section>
-    <h2>Log₂FC 的三条实操要点</h2>
-    <h3>① 阈值是惯例，不是定律</h3>
-    <p>常见做法是把 <code>|log₂FC| &gt; 1</code>（即 2 倍）与 <code>padj &lt; 0.05</code> 一起当筛子用，但这只是<strong>领域惯例，不是工具默认值</strong>：DESeq2 的 <code>lfcThreshold</code> 默认为 0，limma<sup>2</sup> 的 <code>topTable()</code> 也不做 LFC 截断，阈值得自己在结果里加。而惯例本身也需要质疑：低表达基因的真实 2 倍变化可能毫无意义，高表达基因 1.5 倍（log₂FC = 0.58）的变化却可能非常关键。结论应结合 FDR 与生物学背景，而非只看 log₂FC。</p>
+    <h2>Log₂FC 的三点操作说明</h2>
+    <h3>① 阈值来自惯例，并非固定值</h3>
+    <p>常见做法是把 <code>|log₂FC| &gt; 1</code>（即 2 倍）与 <code>padj &lt; 0.05</code> 一起当筛子用，但这只是<strong>领域惯例，不是工具默认值</strong>：DESeq2 的 <code>lfcThreshold</code> 默认为 0，limma<sup>2</sup> 的 <code>topTable()</code> 也不做 LFC 截断，阈值得自己在结果里加。而惯例本身也需要检验：低表达基因的真实 2 倍变化可能毫无意义，高表达基因 1.5 倍（log₂FC = 0.58）的变化却可能非常关键。结论应结合 FDR 与生物学背景，而非只看 log₂FC。</p>
     <div class="note note-warn"><p><strong>常见误区</strong>：log₂FC 的显著性不能替代 p 值/FDR——火山图上 x 轴（log₂FC）与 y 轴（−log₁₀p）是两个独立维度，同时满足阈值才可称为「显著差异基因」（见 No.022 的讨论）。</p></div>
     <h3>② 零计数与伪计数</h3>
     <p>count 为 0 时 FC 无定义（除以 0），log₂ 也无法计算。Bulk RNA-seq 里标准做法是交给 <code>DESeq2</code><sup>1</sup> 这类负二项模型：它基于全部样本估计离散度并做 <em>shrinkage（效应量收缩）</em><sup>3</sup>，低表达基因的 log₂FC 会被自动压向 0，而不是手工加一个任意伪计数。</p>
@@ -314,14 +314,14 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
 
   <section>
-    <h2>小结</h2>
+    <h2>要点回顾</h2>
     <ul>
-      <li><strong>对称性</strong>——上下调等幅度差异，log₂FC 绝对值相等；</li>
-      <li><strong>统计稳健</strong>——分布近似正态、方差稳定，检验更可靠；</li>
-      <li><strong>可视化友好</strong>——火山图、热图、MA plot 的对称阈值都建立在 log₂ 尺度上；</li>
-      <li><strong>学术标准</strong>——主流差异分析流程与顶刊图表默认采用 log₂ 尺度。</li>
+      <li><strong>对称性：</strong>上下调等幅度差异，log₂FC 绝对值相等；</li>
+      <li><strong>统计稳健：</strong>分布近似正态、方差稳定，检验更可靠；</li>
+      <li><strong>可视化：</strong>火山图、热图、MA plot 的对称阈值都建立在 log₂ 尺度上；</li>
+      <li><strong>通用性：</strong>主流差异分析流程与期刊图表默认采用 log₂ 尺度。</li>
     </ul>
-    <p>对数变换是组学差异分析的基石之一：先换尺度，再谈显著。</p>
+    <p>对数变换是差异分析的基础步骤：先统一尺度，再判断显著性。</p>
     <h3 class="refs-title">延伸阅读与参考文献</h3>
     <ol class="refs">
       <li>Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. <em>Genome Biology</em>. 2014;15:550. doi:10.1186/s13059-014-0550-8</li>

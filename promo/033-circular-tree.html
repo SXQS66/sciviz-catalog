@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=33;date=2026-10-18;id=033-circular-tree">
-<title>No.033 · Science 神图复刻：环形细胞注释树（R / Python）</title>
+<title>No.033 · 环形细胞注释树的绘制：R 与 Python</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,28 +271,28 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>Science 神图复刻：环形细胞注释树（R / Python）</h1>
-    <p class="lede">环状树 + 多轨道热图，R 与 Python 两套完整代码与输入数据。</p>
-    <div class="chips"><span class="chip">环状树</span><span class="chip">多轨道热图</span><span class="chip">顶刊复刻</span><span class="chip">R</span><span class="chip">Python</span></div>
+    <h1>环形细胞注释树的绘制：R 与 Python</h1>
+    <p class="lede">环状树与多轨道热图的构图方法，附 R、Python 两套脚本与同一份输入数据。</p>
+    <div class="chips"><span class="chip">环状树</span><span class="chip">多轨道热图</span><span class="chip">文献复现</span><span class="chip">R</span><span class="chip">Python</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>原图与复刻思路</h2>
-    <p>Science《Chinese Immune Multi-omics Atlas》的 Fig. 1E（Yin et al. 2026）用一整圈环形树画下了 72 种免疫细胞：谱系关系、细胞占比、Sex / Age 双组学信号全部收进一张图。本文拆解它的构图方法，并给出 <strong>R（tidygraph + ggraph）与 Python（matplotlib）双版本</strong>复现代码和同一份 <code>input.csv</code> 数据模板——双语言同款成图。</p>
+    <h2>原图与复现思路</h2>
+    <p>Science《Chinese Immune Multi-omics Atlas》的 Fig. 1E（Yin et al. 2026）以环形树呈现 72 种免疫细胞，谱系关系、细胞占比与 Sex / Age 两组学信号集中在同一张图内。本文说明其构图方法，并给出 <strong>R（tidygraph + ggraph）与 Python（matplotlib）两套脚本</strong>及同一份 <code>input.csv</code> 数据模板，两套脚本输出结构一致的图形。</p>
     <blockquote>
-      <p>结构解剖（从圆心向外逐层堆叠，8 大构件）：根 → 主枝 → 胶囊枝 → 叶端 → 轨道 → 标签 → 图例 → 迷你树。</p>
+      <p>图面由圆心向外共八层：根、主枝、胶囊枝、叶端、轨道、标签、图例、迷你树。</p>
     </blockquote>
   </section>
 
   <section>
-    <h2>构图巧思：为什么这张图「多而不乱」</h2>
+    <h2>构图层级与信息密度控制</h2>
     <ol>
-      <li><strong>树形类比</strong>——细胞分类 = 从圆心生长的树，L1 谱系 → L2/L3 分支 → 叶端即细胞亚型；</li>
-      <li><strong>扇区着色</strong>——5 大谱系淡彩扇底 + L3 同色环带与胶囊枝，层级一眼可辨；</li>
-      <li><strong>四联轨道</strong>——内 Sex 外 Age 各两圈，ATAC 淡色 + 星号、RNA 饱和色；蓝 = Female/Younger，红 = Male/Elder；</li>
-      <li><strong>编号衔接</strong>——叶端 1–72 编号方块衔接内外圈「细胞名 (占比)」标签；</li>
-      <li><strong>图例系统</strong>——白底图例环抱轨道、右下迷你树复述结构、L1–L4 标尺辅助读图。</li>
+      <li><strong>树形映射：</strong>细胞分类按同心层级展开，L1 谱系 → L2/L3 分支 → 叶端细胞亚型；</li>
+      <li><strong>扇区着色：</strong>五大谱系使用淡彩扇底，L3 配同色环带与胶囊枝，层级由此可辨；</li>
+      <li><strong>四条轨道：</strong>内为 Sex、外为 Age，各两圈；ATAC 用淡色加星号，RNA 用饱和色；蓝为 Female / Younger，红为 Male / Elder；</li>
+      <li><strong>编号衔接：</strong>叶端 1–72 方块与外圈细胞名及占比标签一一对应；</li>
+      <li><strong>图例系统：</strong>白底图例覆盖轨道，右下迷你树复述结构，L1–L4 标尺辅助读图。</li>
     </ol>
     <h3>实现要点</h3>
     <ul>
@@ -300,9 +300,9 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <li>树枝：<code>geom_edge_diagonal</code> 弯枝，L3 用 <code>geom_segment</code> 直线胶囊；</li>
       <li>扇形与环轨：<code>ggforce::geom_arc_bar</code> 画扇区 / 环带 / 方块 / 轨道；</li>
       <li>发散配色：RdBu <code>colorRamp</code> + gamma 提亮中低强度；</li>
-      <li>结构图例：cowplot 叠加右下角迷你树，matplotlib 同款复刻。</li>
+      <li>结构图例：cowplot 叠加右下角迷你树，matplotlib 侧按相同位置实现。</li>
     </ul>
-    <h3>五步构图法（拿走即用）</h3>
+    <h3>绘制步骤</h3>
     <ol>
       <li>整理宽表：一行一个细胞，层级 <code>l1/l2/l3</code> + 占比 + 配色；</li>
       <li>极坐标布局：<code>θ = (i − 0.5)·2π/n</code>，层级定半径；</li>
@@ -313,8 +313,8 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
 
   <section>
-    <h3>核心代码速览</h3>
-    <h4>R 版速览 · tidygraph + ggraph（环境见下文完整脚本）</h4>
+    <h3>核心代码</h3>
+    <h4>R · tidygraph + ggraph（完整脚本见下文）</h4>
     <pre><code><span class="c"># 环境（实测版本）：R 4.2.1 · tidyverse 2.0.0 · tidygraph 1.2.3</span>
 <span class="c"># ggraph 2.1.0 · ggforce 0.4.1 · cowplot 1.1.1</span>
 <span class="c"># ① 极坐标布局：theta 均匀铺满 360°，层级定半径</span>
@@ -335,7 +335,7 @@ geom_arc_bar(aes(r0 = inner, r1 = outer, start = start, end = end)) +
 annotate("label", x = 0, y = c(1.15, 1.31), label.size = 0, fill = "white",
 label = c("Sex: cell proportion\nATAC / RNA",
 "Age: cell proportion\nATAC / RNA"))</code></pre>
-    <h4>Python 版速览 · matplotlib（环境见下文完整脚本）</h4>
+    <h4>Python · matplotlib（完整脚本见下文）</h4>
     <pre><code><span class="c"># 环境（实测版本）：Python 3.10.9 · matplotlib 3.10.8 · pandas 2.2.3 · numpy 2.0.2</span>
 df["theta"] = (df.index + 0.5) * 2 * np.pi / n
 node_radius = {"root": 0, "l1": 0.19, "l2": 0.42, "l3": 0.86, "cell_type": 1}
@@ -1090,7 +1090,7 @@ print("Done: Figure1E_python.pdf / Figure1E_python.png")</code></pre>
 71,CD8 T,Gamma Delta T,Vδ1,γδT-Vδ1-TRDV1,0.11,#3590B8,-0.10,-0.25,*,NA,NA,*
 72,CD8 T,Gamma Delta T,Vδ2,γδT-Vδ2-TRDV2,0.48,#26789E,0.05,-0.30,NA,*,*,*
 ...</code></pre>
-    <div class="note note-tip"><p>数据模板共 72 行（五大谱系：CD4 T / CD8 T / ILC / B cells / Myeloid）。本页展示前 72 行中的前若干行与末行，完整 <code>input.csv</code> 随工具包分发。</p></div>
+    <div class="note note-tip"><p>数据模板共 72 行（五大谱系：CD4 T / CD8 T / ILC / B cells / Myeloid）。本页只列首末若干行，完整 <code>input.csv</code> 随工具包分发。</p></div>
     <h3 class="refs-title">延伸阅读与参考文献</h3>
     <ol class="refs">
       <li>Yin Y, et al. Chinese Immune Multi-omics Atlas. <em>Science</em>. 2026. Fig. 1E（环形细胞注释树原图）</li>

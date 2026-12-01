@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=38;date=2026-10-26;id=038-chart-selection">
-<title>No.038 · 先选对图，再谈画法：决策树与导航站</title>
+<title>No.038 · 图表选择的两个工具：From Data to Viz 与 plottie</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,15 +271,15 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>先选对图，再谈画法：决策树与导航站</h1>
-    <p class="lede">From Data to Viz 按数据形状定图型，plottie 按图型找模板：选图困难症的两条出路。</p>
+    <h1>图表选择的两个工具：From Data to Viz 与 plottie</h1>
+    <p class="lede">From Data to Viz 按数据形状确定图型，plottie 按图型查找模板，两者配合完成从选图到成图的流程。</p>
     <div class="chips"><span class="chip">选图</span><span class="chip">data-to-viz</span><span class="chip">plottie</span><span class="chip">决策树</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>从数据到图形：先看数据形状，再选图型</h2>
-    <p>选错图型，多半是因为先想「画什么好看」，而不是先看「手里是什么数据」。From Data to Viz<sup>1</sup>的方法是把选择倒过来：先识别数据形状——几个变量？分类还是连续？有没有时间或层次结构？——再让数据形状决定候选图型清单，最后按受众与版面从中挑一张。</p>
+    <h2>From Data to Viz：按数据形状筛选图型</h2>
+    <p>图型选择出错，通常是因为先考虑视觉效果，而没有先确认数据结构。From Data to Viz<sup>1</sup> 的思路是先识别数据形状：变量个数、分类还是连续、是否存在时间或层次结构；再据此得到候选图型清单，最后按读者与版面确定具体图型。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>数据类型</th><th>典型图型</th></tr></thead>
@@ -292,27 +292,27 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       </table>
     </div>
     <figure><img src="assets/012-data-to-viz/main_page.jpg" alt="官网首页：根据数据类型推荐可视化方案" loading="lazy"><figcaption>data-to-viz 官网首页：根据数据类型推荐可视化方案</figcaption></figure>
-    <figure><img src="assets/012-data-to-viz/determine_tree.jpg" alt="决策树：从「几个变量、什么类型」一路问到底" loading="lazy"><figcaption>决策树：从「几个变量、什么类型」一路问到底</figcaption></figure>
+    <figure><img src="assets/012-data-to-viz/determine_tree.jpg" alt="决策树：按变量个数与类型逐层确定图型" loading="lazy"><figcaption>决策树：按变量个数与类型逐层确定图型</figcaption></figure>
   </section>
 
   <section>
-    <h2>学习工作流：复制 – 修改 – 出图</h2>
-    <p>data-to-viz 是免费开源的学习平台：交互式决策树推荐图型，每个图型详情页提供可直接运行的 R / Python / D3.js 三语代码，同一张图三种实现对照学习。典型路径（以 R 为例）：</p>
+    <h2>使用流程：复制、修改、出图</h2>
+    <p>data-to-viz 是免费开源的学习平台：交互式决策树给出图型建议，每个图型详情页提供可直接运行的 R、Python 与 D3.js 代码，同一张图可对照三种实现。以 R 为例：</p>
     <ul>
-      <li>打开 <a href="https://data-to-viz.com" target="_blank" rel="noopener">data-to-viz.com</a> → 决策树选择数据形状（例如「两个数值变量」）；</li>
-      <li>推荐散点图 + 边际分布 → 点进详情页，复制「R code」区块到 RStudio；</li>
-      <li>缺包就 <code>install.packages("tidyverse")</code>；下载示例数据观察结构 → 把自己的数据转成相同格式替换；</li>
-      <li>Run 出图 → 导出 PDF/PNG 用于论文或报告。</li>
+      <li>打开 <a href="https://data-to-viz.com" target="_blank" rel="noopener">data-to-viz.com</a>，在决策树中选择数据形状（例如「两个数值变量」）；</li>
+      <li>得到散点图与边际分布的推荐，进入详情页，将「R code」区块复制到 RStudio；</li>
+      <li>缺少依赖时执行 <code>install.packages("tidyverse")</code>；下载示例数据观察结构，再将自有数据转为相同格式替换；</li>
+      <li>运行代码出图，导出 PDF 或 PNG 用于论文与报告。</li>
     </ul>
-    <p>Python 与 D3.js 流程完全一致，切换标签即可。它提供的是优质模板，复杂图表仍需读官方文档微调——但作为入门与提效的加速器足够称职。</p>
+    <p>Python 与 D3.js 的流程一致，切换标签即可。站点提供的是通用模板，复杂图表仍需按官方文档调整参数。</p>
   </section>
 
   <section>
-    <h2>plottie：按「图型」找图的导航站</h2>
-    <p>选好图型之后，去哪里找优秀的成品参考？plottie 的信息架构值得所有图库学习：<em>先给分类，不给人一堆图</em>——主页按图型分类，分类页把同类图横向对比，详图页把参数与代码收在一屏内。找图从「翻一百张图」变成「点三次」。</p>
-        <figure><img src="assets/006-plottie/fig-1.jpg" alt="plottie 主页：先给分类，不给人一堆图" loading="lazy"><figcaption>plottie 主页：先给分类，不给人一堆图</figcaption></figure>
-    <figure><img src="assets/006-plottie/fig-2.jpg" alt="plottie 分类页：一类图集中看，横向对比" loading="lazy"><figcaption>plottie 分类页：一类图集中看，横向对比</figcaption></figure>
-    <figure><img src="assets/006-plottie/fig-3.jpg" alt="plottie 详图页：参数与代码都在一屏内" loading="lazy"><figcaption>plottie 详图页：参数与代码都在一屏内</figcaption></figure>
+    <h2>plottie：按图型检索成品</h2>
+    <p>确定图型之后，还需要成品参考。plottie 的信息架构按分类组织：主页按图型分类，分类页将同类图并列比较，详情页把参数与代码集中在一屏内，检索路径因此大为缩短。</p>
+    <figure><img src="assets/006-plottie/fig-1.jpg" alt="plottie 主页：按图型分类呈现" loading="lazy"><figcaption>plottie 主页：按图型分类呈现</figcaption></figure>
+    <figure><img src="assets/006-plottie/fig-2.jpg" alt="plottie 分类页：同类图并列比较" loading="lazy"><figcaption>plottie 分类页：同类图并列比较</figcaption></figure>
+    <figure><img src="assets/006-plottie/fig-3.jpg" alt="plottie 详情页：参数与代码集中在一屏内" loading="lazy"><figcaption>plottie 详情页：参数与代码集中在一屏内</figcaption></figure>
   </section>
 
   <section>

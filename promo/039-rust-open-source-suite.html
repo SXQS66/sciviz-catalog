@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=39;date=2026-10-26;id=039-rust-open-source-suite">
-<title>No.039 · Rust 开源生产力三件套：VectorCraft · WordCraft · PhotoCraft</title>
+<title>No.039 · 三个 Rust 重写的内容创作工具：VectorCraft、WordCraft 与 PhotoCraft</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,24 +271,24 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>Rust 开源生产力三件套：VectorCraft · WordCraft · PhotoCraft</h1>
-    <p class="lede">三款 Rust 重写的开源「Adobe 平替」实测：共同的架构底色、各自的真实边界，以及该不该现在换过去的选型建议。</p>
+    <h1>三个 Rust 重写的内容创作工具：VectorCraft、WordCraft 与 PhotoCraft</h1>
+    <p class="lede">三款以 Rust 重写、分别对标 Illustrator、Word 与 Photoshop 的开源工具：共同的技术路线、各自的成熟度边界，以及当前是否值得替换。</p>
     <div class="chips"><span class="chip">Rust</span><span class="chip">开源</span><span class="chip">MCP</span><span class="chip">工具评测</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>共同底色：三个项目的四条公约数</h2>
-    <p>VectorCraft（对标 Illustrator）、WordCraft（对标 Word）、PhotoCraft（对标 Photoshop）出自同一技术路线，四个共同点：</p>
+    <h2>三个项目的四条共同特征</h2>
+    <p>VectorCraft（对标 Illustrator）、WordCraft（对标 Word）、PhotoCraft（对标 Photoshop）出自同一技术路线，有四个共同点：</p>
     <ul>
-      <li><strong>纯 Rust 原生实现</strong>——不是 Electron 套壳：VectorCraft 27ms 渲染两万图形、WordCraft 61ms 完成 188 页文档首次布局、PhotoCraft 纯 Rust 24 crate 且 <code>unsafe forbid</code>；</li>
-      <li><strong>MIT 开源 · 零订阅</strong>——对应商业软件的订阅价格（Illustrator $22.99/月、WPS ¥398/年、Adobe 摄影计划 ¥348/月）为 ¥0；</li>
-      <li><strong>MCP 可指挥</strong>——界面能用的操作 AI 也能调用：菜单/工具/命令统一走 JSON 与 MCP 协议，可挂载 Claude Code 分步绘图、批量改稿、无头处理；</li>
-      <li><strong>全平台 + WASM</strong>——macOS / Windows / Linux 原生运行，另有浏览器版本。</li>
+      <li><strong>纯 Rust 原生实现</strong>，不是 Electron 封装：VectorCraft 27ms 渲染两万图形，WordCraft 61ms 完成 188 页文档首次布局，PhotoCraft 由 24 个 crate 组成并启用 <code>unsafe forbid</code>；</li>
+      <li><strong>MIT 开源，无订阅</strong>：对应商业软件的订阅价格（Illustrator $22.99/月、WPS ¥398/年、Adobe 摄影计划 ¥348/月）为 ¥0；</li>
+      <li><strong>支持 MCP 调用</strong>：界面中的操作也可由程序调用，菜单、工具与命令统一走 JSON 与 MCP 协议，可挂载 Claude Code 完成分步绘图、批量改稿与无头处理；</li>
+      <li><strong>全平台</strong>：macOS、Windows、Linux 原生运行，另有浏览器版本。</li>
     </ul>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>项目</th><th>对标</th><th>性能亮点</th><th>MCP 命令量</th><th>成熟度（作者自述）</th></tr></thead>
+        <thead><tr><th>项目</th><th>对标</th><th>性能指标</th><th>MCP 命令量</th><th>成熟度（作者自述）</th></tr></thead>
         <tbody>
           <tr><td>VectorCraft</td><td>Illustrator</td><td>27ms 渲染 2 万图形 · 120fps 界面</td><td>全界面 JSON 驱动</td><td>可用（快捷键与 AI 一致）</td></tr>
           <tr><td>WordCraft</td><td>Word</td><td>61ms 布局 188 页 · 1.4ms 局部重排</td><td>389 条</td><td>功能覆盖 87%，完整度 62%</td></tr>
@@ -300,7 +300,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
 
   <section>
     <h2>VectorCraft：矢量插画</h2>
-    <p>钢笔 / 路径查找器 / 渐变网格的快捷键与 Illustrator 一致，老用户零学习成本；精确布尔运算 + 无限撤销；SVG / PDF / AI 双向导入导出。典型用法：一句话生成矢量图，导出 SVG 再进 Illustrator 改细节。挂载 MCP 只需一条命令：</p>
+    <p>钢笔、路径查找器与渐变网格的快捷键与 Illustrator 一致，熟悉 Illustrator 的用户无需额外学习；支持精确布尔运算与无限撤销；SVG、PDF 与 AI 文件可双向导入导出。典型用法是由文字描述生成矢量图，导出 SVG 后再在 Illustrator 中修改细节。挂载 MCP 只需一条命令：</p>
     <pre><code>claude mcp add vectorcraft -- /path/to/vectorcraft-cli mcp</code></pre>
     <figure><img src="assets/030-vectorcraft/01.jpg" alt="VectorCraft 生成结果示例 1" loading="lazy"><figcaption>VectorCraft 生成结果示例 1</figcaption></figure>
     <figure><img src="assets/030-vectorcraft/02.jpg" alt="VectorCraft 生成结果示例 2" loading="lazy"><figcaption>VectorCraft 生成结果示例 2</figcaption></figure>
@@ -310,10 +310,10 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
 
   <section>
     <h2>WordCraft：文档处理</h2>
-    <p>文字排版（标题样式、多级编号、自动目录）、表格（合并拆分单元格、跨页重复标题行）、页面控制（分栏、页眉页脚、水印）等普通文档需求基本覆盖；支持 DOCX / ODT / RTF / HTML / Markdown / TXT 读写与 PDF 导出。修订模式可逐条接受或拒绝，带批注与文档比较；389 条 MCP 命令支持批量替换、批量生成报告等场景：</p>
+    <p>文字排版（标题样式、多级编号、自动目录）、表格（合并拆分单元格、跨页重复标题行）、页面控制（分栏、页眉页脚、水印）等常用文档需求基本覆盖；支持 DOCX、ODT、RTF、HTML、Markdown 与 TXT 的读写及 PDF 导出。修订模式可逐条接受或拒绝，支持批注与文档比较；389 条 MCP 命令覆盖批量替换、批量生成报告等场景：</p>
     <pre><code>claude mcp add wordcraft -- wordcraft-cli mcp</code></pre>
     <div class="note note-warn">
-      <p><strong>诚实边界：</strong>全部替换未进修订记录、字体/加粗格式记录不全；特殊换行会丢失、PDF 交叉引用异常、图表 / SmartArt / 公式编辑器尚未支持。修订漏一条就可能影响审核——<em>正式合同暂时别用它</em>。</p>
+      <p><strong>已知限制：</strong>全部替换未进入修订记录，字体与加粗格式记录不全；特殊换行会丢失，PDF 交叉引用异常，图表、SmartArt 与公式编辑器尚未支持。修订记录遗漏可能影响审核，<em>正式合同暂不建议使用</em>。</p>
     </div>
     <figure><img src="assets/031-wordcraft/01.jpg" alt="WordCraft 界面示例 1" loading="lazy"><figcaption>WordCraft 界面示例 1</figcaption></figure>
     <figure><img src="assets/031-wordcraft/02.jpg" alt="WordCraft 界面示例 2" loading="lazy"><figcaption>WordCraft 界面示例 2</figcaption></figure>
@@ -323,9 +323,9 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
 
   <section>
     <h2>PhotoCraft：位图编辑</h2>
-    <p>菜单布局与快捷键同 Photoshop（67 个工具、真实笔刷引擎支持压感/倾斜/旋转），GPU 合成覆盖 Metal / Vulkan / DX12 / WebGPU，CPU 参考实现与 GPU 互为 oracle 测试（1700+ 测试）。真实 PSD 双向读写：psd-tools 测试集 307/309 文件渲染一致（99.4%）。1500+ 命令单一注册表，UI / CLI / JSON / MCP 调用同一批命令，<code>photocraft-cli mcp</code> 即可接入 AI Agent。发布 12 天收获 4.8 万 GitHub Star（单日最高 +6,244，AI 辅助开发：Claude Opus 5.5，12 天 1000+ 提交）。</p>
+    <p>菜单布局与快捷键同 Photoshop（67 个工具，笔刷引擎支持压感、倾斜与旋转），GPU 合成覆盖 Metal、Vulkan、DX12 与 WebGPU，CPU 参考实现与 GPU 互为 oracle 测试（1700 余项）。支持 PSD 双向读写：psd-tools 测试集 307/309 文件渲染一致（99.4%）。1500 余条命令由单一注册表管理，UI、CLI、JSON 与 MCP 调用同一批命令，<code>photocraft-cli mcp</code> 即可接入 AI Agent。发布 12 天获得 4.8 万 GitHub Star（单日最高 +6,244；AI 辅助开发，12 天 1000 余次提交）。</p>
     <div class="note note-warn">
-      <p><strong>诚实边界：</strong>early alpha——菜单项 100% 接线到命令，但对 Photoshop 的实际对等度 &lt; 50%；AI 生成式功能、15 个工具与插件生态尚缺失；HEIC 只读、AVIF 仅写、Affinity 只读。<em>适合体验和研究，正式工作流再等等</em>。同类可关注 macOS 独占的 Compositor（Swift、8MB、需 Apple Silicon）。</p>
+      <p><strong>已知限制：</strong>处于 early alpha 阶段：菜单项已全部接入命令，但与 Photoshop 的实际对等度 &lt; 50%；AI 生成式功能、15 个工具与插件生态尚缺失；HEIC 仅支持读取，AVIF 仅支持写入，Affinity 仅支持读取。<em>适合体验与研究，正式工作流仍需等待</em>。同类可关注 macOS 独占的 Compositor（Swift 实现，8MB，需 Apple Silicon）。</p>
     </div>
     <figure><img src="assets/032-photocraft/01.jpg" alt="PhotoCraft 界面示例 1" loading="lazy"><figcaption>PhotoCraft 界面示例 1</figcaption></figure>
     <figure><img src="assets/032-photocraft/02.jpg" alt="PhotoCraft 界面示例 2" loading="lazy"><figcaption>PhotoCraft 界面示例 2</figcaption></figure>
@@ -334,13 +334,13 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
 
   <section>
-    <h2>选型建议：现在该换吗</h2>
+    <h2>当前是否适合替换</h2>
     <ul>
-      <li><strong>矢量绘图：</strong>想免费开源、想让 AI 帮画 → VectorCraft 可直接平替尝试；</li>
-      <li><strong>文档处理：</strong>体验 AI 批量处理很香，但兼容性（87% 覆盖 vs 62% 完整度）决定敢不敢用——正式文档继续用 Word，等它补齐；</li>
-      <li><strong>位图修图：</strong>工程密度最高、设计起点最对，但 alpha 阶段只建议尝鲜；处理期刊位图的主力仍是成熟软件。</li>
+      <li><strong>矢量绘图：</strong>需要免费开源方案、并希望由 AI 参与绘图时，VectorCraft 可直接替代试用；</li>
+      <li><strong>文档处理：</strong>AI 批量处理是主要优势，但兼容性（覆盖 87%、完整度 62%）限制其适用范围；正式文档仍建议使用 Word，待补齐后再评估；</li>
+      <li><strong>位图修图：</strong>工程实现最完整，但处于 alpha 阶段，仅建议试用；处理期刊位图仍以成熟软件为主。</li>
     </ul>
-    <p>三个项目的共同价值不在「明天就取代 Adobe」，而在验证一件事：图像与文档编辑器可以被开源认真重做一次，并且天然为 AI Agent 预留了操作接口。功能 AI 做得越来越快，细节决定敢不敢用——持续关注、按需引入，是当下最合理的姿势。</p>
+    <p>三个项目的意义不在于短期替代 Adobe，而在于验证一件事：图像与文档编辑器可以由开源项目重新实现，并在架构上为 AI Agent 预留操作接口。功能迭代速度很快，但细节完备程度决定是否可用，当前宜持续关注、按需引入。</p>
   </section>
   </div>
 

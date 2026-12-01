@@ -278,8 +278,8 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
 
   <div class="body">
   <section>
-    <h2>先画图，再看表</h2>
-    <p>差异分析出表之后，第一件事不是挑基因，而是画四张图。图能在数字骗你之前，先把问题暴露出来：</p>
+    <h2>四张诊断图的分工</h2>
+    <p>差异分析产出结果表后，应先画图再做基因筛选。四张图可在数值层面发现问题之前暴露结构性偏差：</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>图</th><th>回答的问题</th><th>工具</th></tr></thead>
@@ -294,7 +294,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
 
   <section>
-    <h2>PCA 与样本距离：排错第一线</h2>
+    <h2>PCA 与样本距离</h2>
     <p>对 Count 做 variance stabilizing 变换<sup>1</sup>后画 PCA——注意 <code>blind=FALSE</code> 让变换利用已知的 design 信息；plotPCA 底层即 ggplot2<sup>3</sup>，可继续用 ggplot 语法美化：</p>
     <pre><code>vsd &lt;- vst(dds, blind = <span class="k">FALSE</span>)
 plotPCA(vsd, intgroup = c(<span class="s">"condition"</span>, <span class="s">"batch"</span>))   <span class="c"># 按 分组+批次 上色</span>
@@ -311,8 +311,8 @@ pheatmap(as.matrix(sampleDists), annotation_col = as.data.frame(colData(vsd)[, c
   </section>
 
   <section>
-    <h2>火山图：一图看全显著基因</h2>
-    <p>x 轴 log₂FC（建议用收缩后的值），y 轴 −log₁₀(padj)：<code>EnhancedVolcano</code> 一行出图，自动标注感兴趣的基因：</p>
+    <h2>火山图</h2>
+    <p>x 轴为 log₂FC（建议使用收缩后的值），y 轴为 −log₁₀(padj)：<code>EnhancedVolcano</code> 可直接出图并标注指定基因：</p>
     <pre><code>library(EnhancedVolcano)
 res_df &lt;- as.data.frame(resShrink)
 res_df$SYMBOL &lt;- mapIds(org.Mm.eg.db, rownames(res_df),
@@ -324,7 +324,7 @@ EnhancedVolcano(res_df,
   title = <span class="s">"Tumor vs Normal"</span>, labSize = 3, pointSize = 2)</code></pre>
     <figure><img src="assets/004-de-visualization/volcano.svg" alt="火山图（模拟数据，FCcutoff = 1）：灰 = 不显著，蓝 = 仅幅度达标，绿 = 仅 p 值达标，朱红 = 双达标；Okabe-Ito 色盲安全配色" loading="lazy"><figcaption>火山图（模拟数据，FCcutoff = 1）：灰 = 不显著，蓝 = 仅幅度达标，绿 = 仅 p 值达标，朱红 = 双达标；Okabe-Ito 色盲安全配色</figcaption></figure>
 
-    <div class="note note-warn"><p><strong>两个诚实提醒：</strong>① pCutoff 与 FCcutoff 是人为阈值，改参数会改变「显著基因」数量——报告里写明所用阈值；② 基因名标签宁少勿多，全标会糊成一团，只标统计学显著且生物学相关的候选（参见 No.022 的多维度判断）。</p></div>
+    <div class="note note-warn"><p><strong>两点说明：</strong>① pCutoff 与 FCcutoff 为人为阈值，改参数会改变「显著基因」数量，报告需写明所用阈值；② 基因标签宜少不宜多，全标难以辨读，只标注统计学显著且与课题相关的候选（参见 No.022 的多维度判断）。</p></div>
   </section>
 
   <section>
@@ -344,9 +344,9 @@ pheatmap(assay(vsd)[top, ],
   </section>
 
   <section>
-    <h2>图要为结论服务</h2>
+    <h2>四张图的分工与取舍</h2>
     <div class="note note-tip">
-      <p><strong>四张图的分工：</strong>PCA/样本距离回答「数据可不可信」，MA 回答「估计有没有系统偏差」，火山图回答「哪些基因显著」，热图回答「候选基因的模式是否一致」。论文主图一般 PCA + 火山图 + 热图各一张，其余进补充材料。配色遵循 No.007（色盲安全、定性板不超过 8 组）。</p>
+      <p><strong>分工：</strong>PCA / 样本距离回答「数据是否可信」，MA 回答「估计是否存在系统偏差」，火山图回答「哪些基因显著」，热图回答「候选基因的模式是否一致」。论文主图通常为 PCA、火山图、热图各一张，其余放入补充材料。配色遵循 No.007（色盲安全，定性色板不超过 8 组）。</p>
     </div>
   </section>
 

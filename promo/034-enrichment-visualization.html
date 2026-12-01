@@ -272,54 +272,54 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span>SciViz Kit · 推文与教程</span>
     </div>
     <h1>富集结果可视化：从条形图到通路地图</h1>
-    <p class="lede">GO / KEGG 富集结果怎么画：四种总览图型、pathview 通路地图、多组交集花瓣图，附 clusterProfiler R 示例脚本。</p>
+    <p class="lede">GO 与 KEGG 富集结果的可视化：四种总览图型、pathview 通路地图与多组交集花瓣图，附 clusterProfiler 示例脚本。</p>
     <div class="chips"><span class="chip">富集</span><span class="chip">可视化</span><span class="chip">clusterProfiler</span><span class="chip">pathview</span><span class="chip">R</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>选图逻辑：同一份结果，图型决定读者带走什么</h2>
-    <p>富集分析的输出是一张通路排名表，直接甩给读者等于没分析。可视化要回答的是「你最想让读者记住哪一件事」：是哪几条通路显著，是通路里有多少基因支撑，还是通路之间的功能关联。下表是四种常用总览图型的分工，先选对图，再谈画法。</p>
+    <h2>四种总览图型的分工</h2>
+    <p>富集分析的输出是一张通路排名表，直接呈现给读者并不构成分析。可视化之前需要先确定要强调的信息：哪几条通路显著，每条通路有多少基因支撑，还是通路之间的功能关联。下表给出四种总览图型的适用范围。</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>图型</th><th>回答的问题</th><th>一句话场景</th></tr></thead>
+        <thead><tr><th>图型</th><th>回答的问题</th><th>使用场景</th></tr></thead>
         <tbody>
-          <tr><td>barplot</td><td>哪几条通路显著？</td><td>最稳的入门图，适合汇报与组会</td></tr>
-          <tr><td>dotplot</td><td>显著性、基因数、富集倍数各多大？</td><td>三个量压进一张图，论文主图首选</td></tr>
-          <tr><td>cnetplot</td><td>基因落在哪些通路里？</td><td>展示通路–基因归属关系</td></tr>
-          <tr><td>enrichmap（emapplot）</td><td>通路之间有多相似？</td><td>按重叠度聚类，看模块不看排名</td></tr>
+          <tr><td>barplot</td><td>哪些通路显著</td><td>基础总览，适合汇报</td></tr>
+          <tr><td>dotplot</td><td>显著性、基因数与富集倍数</td><td>三个量同时编码，常用于论文主图</td></tr>
+          <tr><td>cnetplot</td><td>基因与通路的归属关系</td><td>展示通路–基因连接</td></tr>
+          <tr><td>enrichmap（emapplot）</td><td>通路之间的相似性</td><td>按重叠度聚类，用于观察模块结构</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section>
-    <h2>GO 富集：四种总览画法</h2>
-    <p>同一份 GO 富集结果（clusterProfiler<sup>1</sup> 输出），四种画法各取一面：barplot 回答「哪几条 BP/MF/CC 条目显著」；dotplot 把基因数、显著性与富集倍数压进一张图；cnetplot 展示通路与基因的归属网络；enrichmap 按基因间重叠度自动聚类，看模块不看排名<sup>2</sup>。</p>
-    <figure><img src="assets/003-go-kegg-introduction/01_GO_barplot.jpg" alt="barplot：最稳的入门图，适合汇报「哪几条通路显著」" loading="lazy"><figcaption>barplot：最稳的入门图，适合汇报「哪几条通路显著」</figcaption></figure>
-    <figure><img src="assets/003-go-kegg-introduction/02_GO_dotplot.jpg" alt="dotplot：基因数 × 显著性 × 富集倍数三个量压在一张图上" loading="lazy"><figcaption>dotplot：基因数 × 显著性 × 富集倍数三个量压在一张图上</figcaption></figure>
-    <figure><img src="assets/003-go-kegg-introduction/03_GO_cnetplot.jpg" alt="cnetplot：把富集通路和落在里面的基因连成一张网络" loading="lazy"><figcaption>cnetplot：把富集通路和落在里面的基因连成一张网络</figcaption></figure>
-    <figure><img src="assets/003-go-kegg-introduction/04_GO_enrichmap.jpg" alt="enrichmap：按基因间重叠度自动聚类的通路地图，看模块不看待排名" loading="lazy"><figcaption>enrichmap：按基因间重叠度自动聚类的通路地图，看模块不看待排名</figcaption></figure>
+    <h2>GO 富集：四种总览图型</h2>
+    <p>同一份 GO 富集结果（clusterProfiler<sup>1</sup> 输出）可按四种方式呈现：barplot 列出显著的 BP/MF/CC 条目排名；dotplot 同时编码基因数、显著性与富集倍数；cnetplot 画出通路与基因的归属网络；enrichmap 按基因重叠度聚类，侧重模块而非排名<sup>2</sup>。</p>
+    <figure><img src="assets/003-go-kegg-introduction/01_GO_barplot.jpg" alt="barplot：按显著性排序的 GO 条目条形图" loading="lazy"><figcaption>barplot：按显著性排序的 GO 条目条形图</figcaption></figure>
+    <figure><img src="assets/003-go-kegg-introduction/02_GO_dotplot.jpg" alt="dotplot：基因数、显著性与富集倍数同时编码" loading="lazy"><figcaption>dotplot：基因数、显著性与富集倍数同时编码</figcaption></figure>
+    <figure><img src="assets/003-go-kegg-introduction/03_GO_cnetplot.jpg" alt="cnetplot：通路与所属基因构成的归属网络" loading="lazy"><figcaption>cnetplot：通路与所属基因构成的归属网络</figcaption></figure>
+    <figure><img src="assets/003-go-kegg-introduction/04_GO_enrichmap.jpg" alt="enrichmap：按基因重叠度聚类的通路地图" loading="lazy"><figcaption>enrichmap：按基因重叠度聚类的通路地图</figcaption></figure>
   </section>
 
   <section>
-    <h2>KEGG 富集：四层下钻，从全貌到机制</h2>
-    <p>KEGG 结果不止一张气泡图。从总览条形图，到同时编码显著性与基因数的 dot 图，再到通路–基因归属网络，最后用 pathview 把表达方向直接叠加回 KEGG 通路地图<sup>4</sup>——四张图是一层层的下钻：先看全貌，再定位，最后落到机制解释。图中下调基因的示例也提醒：<em>富集图要分方向出</em>（参见 No.016 方向性富集）。</p>
+    <h2>KEGG 富集：由总览到通路地图</h2>
+    <p>KEGG 结果的呈现不止气泡图。从总览条形图，到同时编码显著性与基因数的 dot 图，再到通路–基因归属网络，最后用 pathview 把表达方向叠加回通路地图<sup>4</sup>，四张图依次收敛：先看全貌，再定位，最后落到机制解释。示例使用下调基因，也提示一件事：<em>富集结果应按方向分别作图</em>（参见 No.016 方向性富集）。</p>
     <figure><img src="assets/004-kegg-visualization/KEGG_Downregulated-01.jpg" alt="下调基因的 KEGG 富集总览" loading="lazy"><figcaption>下调基因的 KEGG 富集总览</figcaption></figure>
-    <figure><img src="assets/004-kegg-visualization/KEGG_Downregulated_dot-01.jpg" alt="dot 图：把 -log10(p) 与基因数同时编码" loading="lazy"><figcaption>dot 图：把 −log₁₀(p) 与基因数同时编码</figcaption></figure>
-    <figure><img src="assets/004-kegg-visualization/KEGG_Downregulated_network-01.jpg" alt="cnet 网络版：通路与基因的归属关系一眼可见" loading="lazy"><figcaption>cnet 网络版：通路与基因的归属关系一眼可见</figcaption></figure>
+    <figure><img src="assets/004-kegg-visualization/KEGG_Downregulated_dot-01.jpg" alt="dot 图：将 −log10(p) 与基因数同时编码" loading="lazy"><figcaption>dot 图：将 −log₁₀(p) 与基因数同时编码</figcaption></figure>
+    <figure><img src="assets/004-kegg-visualization/KEGG_Downregulated_network-01.jpg" alt="cnet 网络图：通路与基因的归属关系" loading="lazy"><figcaption>cnet 网络图：通路与基因的归属关系</figcaption></figure>
     <figure><img src="assets/004-kegg-visualization/mmu01200.Downregulated_pathview.jpg" alt="pathview 叠加到 mmu01200 通路上，颜色即表达方向" loading="lazy"><figcaption>pathview 叠加到 mmu01200 通路上，颜色即表达方向</figcaption></figure>
   </section>
 
   <section>
-    <h2>多组交集：Venn 画不下了怎么办</h2>
-    <p>比较多个方向的富集结果时，集合交集图是常用入口：两组三组用 Venn 图足够直观；组数一多（五组以上），Venn 就会糊成一片，此时花瓣图（flower plot）更合适——花心是所有组共有的条目，每一片花瓣是该组独有的条目，用固定的花瓣排布把「谁独有、谁共有」数清，特别适合多组富集结果的概览页：先给读者一张全景图，再进各组明细。</p>
-    <figure><img src="assets/005-ccgraph-flower-plot/fig-1.jpg" alt="花瓣图封面：中心是所有组共有，每一瓣是该组独有" loading="lazy"><figcaption>花瓣图：中心是所有组共有，每一瓣是该组独有</figcaption></figure>
+    <h2>多组交集：Venn 与花瓣图</h2>
+    <p>比较多组富集结果时，集合交集图是常用入口：两组至三组用 Venn 图即可；组数增至五组以上，Venn 图难以阅读，此时花瓣图更合适。花心为各组共有的条目，每片花瓣为该组独有条目，固定的花瓣排布将共有与独有的关系直观呈现，适合作为多组富集结果的总览，再展开各组明细。</p>
+    <figure><img src="assets/005-ccgraph-flower-plot/fig-1.jpg" alt="花瓣图：中心为各组共有条目，每瓣为该组独有条目" loading="lazy"><figcaption>花瓣图：中心为各组共有条目，每瓣为该组独有条目</figcaption></figure>
   </section>
 
   <section>
-    <h2>R 示例代码：从差异表到全套富集图</h2>
-    <p>下面的脚本把这条流水线串起来：方向拆分 → 方向性 ORA → 四种总览图 → pathview 叠加。物种以小鼠（<code>org.Mm.eg.db</code>）为例，换成人类改用 <code>org.Hs.eg.db</code> 与 <code>organism = "hsa"</code> 即可。</p>
+    <h2>R 示例代码：从差异表到富集图</h2>
+    <p>下例把整条流程串联：方向拆分 → 方向性 ORA → 四种总览图 → pathview 叠加。物种以小鼠（<code>org.Mm.eg.db</code>）为例，换成人类时改用 <code>org.Hs.eg.db</code> 与 <code>organism = "hsa"</code>。</p>
     <pre><code><span class="k">library</span>(clusterProfiler)
 <span class="k">library</span>(org.Mm.eg.db)   <span class="c"># 小鼠注释库；人用 org.Hs.eg.db</span>
 <span class="k">library</span>(pathview)
@@ -338,11 +338,11 @@ ego_up   &lt;- enrichGO(up, OrgDb = org.Mm.eg.db, keyType = <span class="s">"ENT
 ekegg_dn &lt;- enrichKEGG(down, organism = <span class="s">"mmu"</span>, pAdjustMethod = <span class="s">"BH"</span>,
                        pvalueCutoff = <span class="s">0.05</span>)
 
-<span class="c">## ③ 四种总览图：选图前先想清楚要让读者记住哪一件事</span>
-barplot(ego_up,   showCategory = <span class="s">10</span>)    <span class="c"># 哪几条通路显著（最稳的入门图）</span>
-dotplot(ekegg_dn, showCategory = <span class="s">10</span>)    <span class="c"># 显著性 × 基因数 × 富集倍数一图三用</span>
+<span class="c">## ③ 四种总览图：按用途选择图型</span>
+barplot(ego_up,   showCategory = <span class="s">10</span>)    <span class="c"># 显著通路排序</span>
+dotplot(ekegg_dn, showCategory = <span class="s">10</span>)    <span class="c"># 显著性 × 基因数 × 富集倍数</span>
 cnetplot(ego_up,  showCategory = <span class="s">5</span>)     <span class="c"># 通路–基因归属网络</span>
-emapplot(ego_up,  showCategory = <span class="s">30</span>)    <span class="c"># 按通路重叠度聚类的地图，看模块不看排名</span>
+emapplot(ego_up,  showCategory = <span class="s">30</span>)    <span class="c"># 按通路重叠度聚类的模块图</span>
 
 <span class="c">## ④ pathview：把表达方向叠回 KEGG 通路地图（颜色 = log2FC）</span>
 gene_list &lt;- sig$log2FoldChange
@@ -350,8 +350,8 @@ names(gene_list) &lt;- bitr(rownames(sig), fromType = <span class="s">"ENSEMBL"<
                          toType = <span class="s">"ENTREZID"</span>, OrgDb = org.Mm.eg.db)$ENTREZID
 pathview(gene.data = gene_list, pathway.id = <span class="s">"mmu01200"</span>,
          species = <span class="s">"mmu"</span>, low = <span class="s">"#66b2ff"</span>, high = <span class="s">"#ff6b6b"</span>)</code></pre>
-    <div class="note note-warn"><p><strong>两个提醒：</strong>① 上调与下调分别富集，混在一起会让相反方向的通路互相抵消；② 富集图给的是「参与程度」的证据，不是活性变化的证据，机制结论仍需回到表达方向与实验验证。</p></div>
-    <div class="note note-tip"><p><strong>选图建议：</strong>论文主图一般一张 dotplot 就够；cnetplot 基因多时容易糊，先限定 showCategory；emapplot 适合放进补充材料展示通路聚类细节。</p></div>
+    <div class="note note-warn"><p><strong>注意事项：</strong>① 上调与下调需分别富集，混合分析会使相反方向的通路相互抵消；② 富集图反映的是基因参与程度，并不说明通路活性变化，机制结论仍需结合表达方向与实验验证。</p></div>
+    <div class="note note-tip"><p><strong>选图建议：</strong>论文主图通常一张 dotplot 即可；cnetplot 在基因数较多时可读性下降，宜先限定 showCategory；emapplot 适合放入补充材料以展示通路聚类细节。</p></div>
   </section>
 
   <section>

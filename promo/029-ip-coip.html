@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=29;date=2026-09-12;id=029-ip-coip">
-<title>No.029 · 互作实验五兄弟：IP / CoIP / ChIP / pull-down / BiFC</title>
+<title>No.029 · 互作验证实验：IP、CoIP、Pull-down、RIP 与 ChIP</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,15 +271,15 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>互作实验五兄弟：IP / CoIP / ChIP / pull-down / BiFC</h1>
-    <p class="lede">五种互作验证实验的适用边界，以及各自最常见的假阳性来源。</p>
+    <h1>互作验证实验：IP、CoIP、Pull-down、RIP 与 ChIP</h1>
+    <p class="lede">五类互作验证实验的适用条件、操作要点与常见的假阳性来源。</p>
     <div class="chips"><span class="chip">IP</span><span class="chip">CoIP</span><span class="chip">ChIP</span><span class="chip">互作</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>互作实验五兄弟：先问「找什么」，再定方法</h2>
-    <p>导师说「做个互作实验」时，先别急着挑名字。IP、CoIP、Pull-down、RIP、ChIP名字都跟「沉淀」沾边，本质上只回答两类问题：蛋白和谁结合？蛋白和哪种核酸结合？按「你在找什么」分类，而不是按编号背名字：</p>
+    <h2>按互作对象选择方法</h2>
+    <p>IP、CoIP、Pull-down、RIP 与 ChIP 的名称都来自沉淀操作，实际回答两类问题：蛋白与哪种蛋白结合，蛋白与哪种核酸结合。选择方法时先确定互作对象：</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>研究对象</th><th>可选方法</th><th>验证语境</th></tr></thead>
@@ -294,29 +294,29 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   <section>
     <h3>蛋白 – 蛋白</h3>
     <ul>
-      <li>IP：以蛋白为诱饵，富集目标蛋白</li>
-      <li>CoIP：捞 A，顺带带出搭档 B</li>
-      <li>Pull-down：体外验证是否直接结合</li>
+      <li>IP：以目标蛋白为诱饵，将其富集下来</li>
+      <li>CoIP：沉淀蛋白 A，同时检出结合的蛋白 B</li>
+      <li>Pull-down：体外验证两个蛋白是否直接结合</li>
     </ul>
   </section>
   <section>
     <h3>蛋白 – RNA</h3>
     <ul>
-      <li>RIP：抗体抓 RBP，顺带拽下 RNA</li>
+      <li>RIP：用抗体沉淀 RNA 结合蛋白，同时回收结合的 RNA</li>
       <li>下游用 RT-qPCR 或测序鉴定</li>
     </ul>
   </section>
   <section>
     <h3>蛋白 – DNA</h3>
     <ul>
-      <li>ChIP：交联锁住蛋白–DNA 复合物</li>
+      <li>ChIP：交联固定蛋白–DNA 复合物</li>
       <li>下游用 qPCR 或测序鉴定结合位点</li>
     </ul>
-    <div class="note"><p>最容易混淆的是 IP、CoIP、Pull-down 这三兄弟——都以蛋白为诱饵，但目的完全不同，本文重点拆解。而 RIP 与 ChIP 分别对应蛋白–RNA、蛋白–DNA 互作，区分起来相对简单。</p></div>
+    <div class="note"><p>容易混淆的是 IP、CoIP、Pull-down 三者：都以蛋白为诱饵，目的不同，本文重点区分。RIP 与 ChIP 分别对应蛋白–RNA、蛋白–DNA 互作，区分相对简单。</p></div>
   </section>
   <section>
-    <h2>IP（免疫沉淀）：把目标蛋白单独捞出来</h2>
-    <p>IP 的关键词是<em>富集</em>——它本身不直接验证互作，但能为互作筛选铺路。</p>
+    <h2>IP（免疫沉淀）：目标蛋白的富集</h2>
+    <p>IP 的核心是<em>富集</em>：它本身不直接验证互作，但为互作筛选提供材料。</p>
     <h3>原理</h3>
     <ul>
       <li>特异性抗体识别目标蛋白抗原</li>
@@ -325,11 +325,11 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
     </ul>
   </section>
   <section>
-    <h3>通俗地说</h3>
+    <h3>操作要点</h3>
     <ul>
-      <li>抗体 = 只认一个用户 ID 的精准搜索引擎</li>
-      <li>磁珠 = 承载这次提取的&quot;服务器&quot;</li>
-      <li>把目标用户从平台里单独调出来，连同资料打包带走</li>
+      <li>抗体特异性识别目标蛋白的抗原表位</li>
+      <li>磁珠或琼脂糖微球作为固相载体</li>
+      <li>洗涤去除杂蛋白后洗脱，得到富集的靶蛋白</li>
     </ul>
   </section>
   <section>
@@ -347,22 +347,22 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
     </ul>
   </section>
   <section>
-    <h3>核心理念</h3>
+    <h3>判读逻辑</h3>
     <ul>
       <li>用蛋白 A 的抗体把 A 沉淀下来</li>
-      <li>若 A 在细胞内天然与蛋白 B 结合成复合物，B 会&quot;搭便车&quot;一起被拉下</li>
-      <li>再用 WB 检测 B，即证明 A–B 互作</li>
+      <li>若 A 在细胞内与蛋白 B 形成复合物，B 会随复合物一同沉淀</li>
+      <li>再用 WB 检测 B，即可判断 A–B 互作</li>
     </ul>
   </section>
   <section>
     <h3>适用场景</h3>
     <ul>
       <li>验证两个已知蛋白在细胞内天然状态下是否存在相互作用</li>
-      <li>这是体内验证蛋白互作的金标准</li>
+      <li>这是体内验证蛋白互作的主要方法</li>
     </ul>
   </section>
   <section>
-    <h3>关键提醒</h3>
+    <h3>注意事项</h3>
     <ul>
       <li>基于细胞内天然复合物，结果贴近生理状态，真实性高</li>
       <li>无法区分直接互作与间接互作：A 和 C 结合、C 又和 B 结合，B 同样可能被拉下，造成&quot;A–B 直接互作&quot;的假象</li>
@@ -370,8 +370,8 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
     </ul>
   </section>
   <section>
-    <h2>Pull-down：在体外证明「是否直接互作」</h2>
-    <p>思路是把诱饵固定在固相载体上，看猎物会不会自己贴上来。</p>
+    <h2>Pull-down：体外直接结合验证</h2>
+    <p>将诱饵蛋白固定在固相载体上，检测猎物蛋白是否与之结合。</p>
     <ul>
       <li>把已知蛋白（诱饵）固定在固相载体上</li>
       <li>与含潜在互作蛋白的样品孵育</li>
@@ -385,21 +385,21 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
     <p>注：本文中 Pull-down 特指以蛋白为诱饵的蛋白 Pull-down。此外还有 RNA pull-down、DNA pull-down，分别研究蛋白–RNA、蛋白–DNA 互作。</p>
   </section>
   <section>
-    <h2>RIP（RNA 免疫沉淀）：蛋白找它的 RNA 搭档</h2>
-    <p>抗体抓 RBP，顺带把结合的 RNA 一起拽下来。</p>
+    <h2>RIP（RNA 免疫沉淀）：蛋白与 RNA 的结合</h2>
+    <p>用抗体沉淀 RNA 结合蛋白，同时回收与之结合的 RNA。</p>
     <ul>
       <li>用 RNA 结合蛋白（RBP）的特异性抗体免疫沉淀该蛋白</li>
       <li>顺带拉下与之结合的 RNA</li>
       <li>再用 RT-qPCR 或测序鉴定 RNA 身份</li>
       <li>验证某个已知 RNA 是否与目标 RBP 结合</li>
       <li>通过 RIP-seq 高通量筛选 RBP 在细胞内结合的全部 RNA</li>
-      <li>全程必须抑制 RNase 活性——RNA 一旦降解，实验就白做了</li>
+      <li>全程必须抑制 RNase 活性，RNA 降解会导致实验失败</li>
       <li>须设置 IgG 对照和 Input 对照，确保信号特异性</li>
     </ul>
   </section>
   <section>
-    <h2>ChIP（染色质免疫沉淀）：蛋白找它调控的 DNA</h2>
-    <p>甲醛交联「冻结」复合物，再打断、沉淀、解交联。</p>
+    <h2>ChIP（染色质免疫沉淀）：蛋白与 DNA 的结合</h2>
+    <p>甲醛交联固定蛋白–DNA 复合物，随后打断染色质、沉淀、解交联。</p>
     <ul>
       <li>先用甲醛交联「冻结」细胞内蛋白–DNA 复合物</li>
       <li>将染色质打断成 200–500 bp 片段</li>
@@ -412,7 +412,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
     </ul>
   </section>
   <section>
-    <h2>快速决策指南：三步选对实验</h2>
+    <h2>按三步确定实验</h2>
     <h3>Step 1 · 确定互作对象</h3>
     <ul>
       <li>蛋白 vs 蛋白 → 进入 Step 2</li>
@@ -435,8 +435,8 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <li>想全基因组 / 全转录组层面筛选 → ChIP-seq / RIP-seq</li>
     </ul>
     <div class="note note-tip">
-      <p><strong>顺序别搞反：</strong>先定对象，再定目的，最后定通量。一句话口诀——IP 捞蛋白，CoIP 带出伙伴，Pull-down 验直接互作，RIP 抓蛋白拽 RNA，ChIP 交联锁 DNA。</p>
-      <p>下次导师再让你「做个互作实验」，先问自己两个问题：我要找谁和谁的互作？在体内还是体外验证？答案一出，实验自然就定了。</p>
+      <p><strong>顺序：</strong>先定对象，再定目的，最后定通量。概括而言，IP 富集目标蛋白，CoIP 带出结合伙伴，Pull-down 验证体外直接结合，RIP 回收结合 RNA，ChIP 交联后回收结合 DNA。</p>
+      <p>开始实验前先确认两点：互作发生在哪两类分子之间，验证在体内还是体外进行。这两点确定后，方法基本随之确定。</p>
     </div>
   </section>
 

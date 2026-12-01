@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=35;date=2026-10-26;id=035-pathway-databases">
-<title>No.035 · 通路数据库三剑客：GO · KEGG · Reactome</title>
+<title>No.035 · 通路数据库的分工：GO、KEGG 与 Reactome</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,55 +271,55 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>通路数据库三剑客：GO · KEGG · Reactome</h1>
-    <p class="lede">GO 注释「是什么」，KEGG 给出「哪条路」，Reactome 拆开「具体怎么走」：三大数据库的分工与联合使用。</p>
+    <h1>通路数据库的分工：GO、KEGG 与 Reactome</h1>
+    <p class="lede">GO 提供功能注释，KEGG 提供通路框架，Reactome 提供反应级别的细节：三者的定位与联合使用。</p>
     <div class="chips"><span class="chip">GO</span><span class="chip">KEGG</span><span class="chip">Reactome</span><span class="chip">通路数据库</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>GO：给基因一张「标准身份证」</h2>
-    <p>做转录组、蛋白组甚至表观组学分析时，几乎都会遇到同样的困惑：筛出一大堆差异基因，它们究竟在细胞内干什么？GO（Gene Ontology）<sup>1,2</sup>是国际标准化的基因功能注释体系，可以理解为一整套「基因功能词典」，从三个维度描述基因产物的功能：</p>
+    <h2>GO：基因功能的标准注释体系</h2>
+    <p>转录组、蛋白组或表观组学分析中普遍会遇到同一个问题：筛出一批差异基因之后，它们在细胞内的功能是什么。GO（Gene Ontology）<sup>1,2</sup>是国际标准化的基因功能注释体系，从三个维度描述基因产物的功能：</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>维度</th><th>回答的问题</th><th>示例</th></tr></thead>
         <tbody>
-          <tr><td><strong>BP</strong> · 生物学过程</td><td>基因参与哪些「生命活动」？</td><td>有丝分裂、炎症反应、信号转导</td></tr>
-          <tr><td><strong>MF</strong> · 分子功能</td><td>基因产物本身有什么「技能」？</td><td>蛋白激酶活性、DNA 结合、转运活性</td></tr>
-          <tr><td><strong>CC</strong> · 细胞组分</td><td>基因产物位于细胞的哪个「位置」？</td><td>线粒体基质、核糖体、细胞膜</td></tr>
+          <tr><td><strong>BP</strong> · 生物学过程</td><td>基因参与哪些生物学过程</td><td>有丝分裂、炎症反应、信号转导</td></tr>
+          <tr><td><strong>MF</strong> · 分子功能</td><td>基因产物具有何种分子活性</td><td>蛋白激酶活性、DNA 结合、转运活性</td></tr>
+          <tr><td><strong>CC</strong> · 细胞组分</td><td>基因产物定位于细胞的哪一部位</td><td>线粒体基质、核糖体、细胞膜</td></tr>
         </tbody>
       </table>
     </div>
-    <p>一句话概括：GO 告诉我们一个基因「是谁」「会什么」「在哪儿干活」。</p>
+    <p>三个维度分别对应基因产物的功能类别、分子活性与亚细胞定位。</p>
   </section>
 
   <section>
-    <h2>KEGG：一张生命的「信号通路地图」</h2>
-    <p>KEGG<sup>3</sup>侧重「通路」与「网络」：它把代谢、信号传导、疾病机制等生命活动整理成清晰的路径图，直观展示分子之间如何相互作用。你可以在 KEGG 中找到代谢通路（糖酵解、三羧酸循环）、信号通路（MAPK、mTOR）以及细胞过程与疾病相关通路（细胞凋亡、阿尔茨海默病通路）。</p>
-    <p>如果把细胞看作一座城市：GO 相当于给每个工人（基因/蛋白）发了一张「工种标签」；KEGG 则提供了整个城市的「交通地图」和「施工蓝图」，告诉你这些工人如何在不同的道路上协作完成一项大工程。</p>
-    <p>差异分析结束后，手里握着一长串基因名单，逐个查功能并不现实——GO/KEGG 富集分析就是那把「功能筛子」：快速识别哪些生物学过程最显著、发现哪些通路被共同激活或抑制、从海量基因中提炼出生物学故事。GO 回答「是什么」，KEGG 回答「怎么干」，两者结合才能系统地理解差异基因背后的生物学逻辑。</p>
+    <h2>KEGG：通路层面的框架</h2>
+    <p>KEGG<sup>3</sup>侧重通路与网络，将代谢、信号转导与疾病机制整理为路径图，展示分子之间的相互作用。代谢通路（糖酵解、三羧酸循环）、信号通路（MAPK、mTOR）与疾病相关通路（细胞凋亡、阿尔茨海默病）均可检索。</p>
+    <p>两个数据库的层级不同：GO 为单个基因产物标注功能类别，KEGG 则把同一条通路中的分子组织成有方向的反应关系。</p>
+    <p>差异分析后的基因名单往往很长，逐个核查功能并不现实，GO 与 KEGG 富集分析因此成为常规的筛选步骤：识别显著富集的生物学过程，判断哪些通路被共同激活或抑制，并从中提炼出可解释的结论。GO 描述功能类别，KEGG 描述通路结构，两者结合才能完整解释差异基因的生物学含义。</p>
   </section>
 
   <section>
-    <h2>Reactome：比 KEGG 更进一步的机制说明书</h2>
-    <p>一句话分工：KEGG 告诉你哪条路被激活了，Reactome 告诉你这条路具体发生了什么。Reactome<sup>4</sup>由专家审编、开放获取、同行评审，以生物反应（reaction）和信号事件为基本单位，把大通路拆解为连续的反应步骤，条目粒度更细、证据注释更完整，适合机制层面的解读与下游验证设计<sup>5</sup>。</p>
-    <figure><img src="assets/021-reactome/logo.jpg" alt="Reactome：以「生物反应」为核心的开放式通路数据库（reactome.org）" loading="lazy"><figcaption>Reactome：以「生物反应」为核心的开放式通路数据库（<a href="https://reactome.org" target="_blank" rel="noopener">reactome.org</a>）</figcaption></figure>
+    <h2>Reactome：反应级别的通路注释</h2>
+    <p>KEGG 指出哪条通路发生变化，Reactome 进一步说明该通路中哪一步发生变化。Reactome<sup>4</sup>由专家审编、开放获取并经同行评审，以生物反应与信号事件为基本单位，将大通路拆解为连续的反应步骤，条目粒度更细、证据注释更完整，适合机制层面的解读与下游验证设计<sup>5</sup>。</p>
+    <figure><img src="assets/021-reactome/logo.jpg" alt="Reactome：以生物反应为核心的通路数据库（reactome.org）" loading="lazy"><figcaption>Reactome：以生物反应为核心的通路数据库（<a href="https://reactome.org" target="_blank" rel="noopener">reactome.org</a>）</figcaption></figure>
     <div class="table-wrap">
       <table>
         <thead><tr><th>维度</th><th>KEGG</th><th>Reactome</th></tr></thead>
         <tbody>
-          <tr><td>定位</td><td>经典通路地图 · 宏观</td><td>生物反应说明书 · 微观</td></tr>
+          <tr><td>定位</td><td>经典通路地图 · 宏观</td><td>生物反应注释 · 微观</td></tr>
           <tr><td>粒度</td><td>如：Wnt signaling pathway</td><td>如：β‑catenin degradation complex、TCF/LEF transcriptional activation</td></tr>
-          <tr><td>擅长回答</td><td>涉及哪条主要通路？</td><td>影响通路中的哪个具体环节？</td></tr>
+          <tr><td>擅长回答</td><td>涉及哪条主要通路</td><td>影响通路中的哪个具体环节</td></tr>
         </tbody>
       </table>
     </div>
-    <p>核心洞察：两者不是替代关系，而是互补关系——<strong>KEGG 定方向，Reactome 定细节</strong>。论文写作上也是如此：先用 KEGG 提出假设，再用 Reactome 深化机制。</p>
+    <p>两者是互补而非替代关系：<strong>KEGG 确定通路方向，Reactome 定位具体反应</strong>。论文写作中也遵循这一顺序：先用 KEGG 提出假设，再用 Reactome 深化机制。</p>
   </section>
 
   <section>
-    <h2>层级示例 · Wnt 信号</h2>
-    <p>以 Wnt/β‑catenin 通路为例，Reactome 的父子层级把一个笼统的通路名拆成可独立分析的步骤链：</p>
+    <h2>层级示例：Wnt 信号</h2>
+    <p>以 Wnt/β‑catenin 通路为例，Reactome 的父子层级将一个笼统的通路名拆成可独立分析的步骤链：</p>
     <ul>
       <li>Wnt signaling pathway
         <ul>
@@ -339,25 +339,25 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </ul>
       </li>
     </ul>
-    <p>KEGG 可能只显示「Wnt signaling」；Reactome 能告诉你具体哪个亚过程发生了改变——机制解释从「Wnt 通路异常」升级到「GSK3β 磷酸化失活导致 β‑catenin 降解受阻，核转位增加，激活 TCF/LEF 转录」。</p>
+    <p>KEGG 通常只标注到 Wnt signaling；Reactome 可定位到具体亚过程，使结论从「Wnt 通路异常」具体化为「GSK3β 磷酸化失活导致 β‑catenin 降解受阻、核转位增加并激活 TCF/LEF 转录」。</p>
   </section>
 
   <section>
-    <h2>KEGG 没结果时，Reactome 往往是突破口</h2>
-    <p>富集不到通路 ≠ 没有机制，常见原因有三个：</p>
+    <h2>KEGG 无显著结果时的排查方向</h2>
+    <p>KEGG 未富集到显著通路，并不等于不存在通路机制，常见原因有三：</p>
     <ul>
-      <li><strong>通路划分方式不同：</strong>KEGG 大通路覆盖范围广，Reactome 把大通路拆成小反应单元——基因只集中在「β‑catenin 降解」环节时，KEGG 不显著而 Reactome 显著；</li>
+      <li><strong>通路划分方式不同：</strong>KEGG 大通路覆盖范围广，Reactome 把大通路拆成小反应单元：基因只集中在「β‑catenin 降解」环节时，KEGG 不显著而 Reactome 显著；</li>
       <li><strong>注释覆盖不同：</strong>同一基因在 KEGG 可能未被注释到该通路，在 Reactome 却拥有更具体的反应注释（非编码 RNA、修饰等 KEGG 覆盖有限）；</li>
       <li><strong>机制精细度：</strong>信号转导、细胞周期、代谢重编程等多步骤过程，Reactome 能拆解每个反应节点。</li>
     </ul>
-    <p>关键结论：<em>KEGG 没有显著结果，不代表没有通路机制</em>——可能意味着你的基因信号集中在某个具体的生物反应步骤，而不是覆盖整条经典通路。</p>
+    <p>结论是：<em>KEGG 无显著结果不代表不存在通路机制</em>，也可能意味着基因信号集中在某个具体的生物反应步骤，而未覆盖整条经典通路。</p>
   </section>
 
   <section>
     <h2>适用方向与拓展应用</h2>
     <p>Reactome 几乎适用于所有转录组研究，多步骤、多层级的调控过程尤其受益：信号转导（Wnt、TGF‑β、Hippo）、代谢（糖酵解、TCA、脂代谢）、免疫（NF‑κB、干扰素信号）、细胞周期（检查点与分裂调控）、DNA 修复（HR、NHEJ、错配修复）、细胞黏附（整合素、ECM 交互）。拓展场景包括：非模式物种用 Orthology 映射、单细胞转录组的细胞类型特异性反应、空间转录组的区域特异反应活性，以及蛋白–代谢–转录的多组学整合。</p>
     <div class="note note-tip">
-      <p><strong>联合使用工作流：</strong>① 先做 KEGG 富集，获取宏观方向；② 再用 Reactome 做精细拆解；③ 两者结果交叉验证；④ 用 Reactome 子通路解释 KEGG 大通路。写作上先展示 KEGG 结果提出通路方向，再用 Reactome 定位具体反应环节——避免只写「通过 Wnt 通路」，而写成「通过抑制 GSK3β 稳定 β‑catenin 激活 TCF/LEF」。</p>
+      <p><strong>联合使用流程：</strong>① 先做 KEGG 富集，获取通路层面的方向；② 再用 Reactome 做精细拆解；③ 两者结果交叉验证；④ 用 Reactome 子通路解释 KEGG 大通路。写作上先展示 KEGG 结果提出通路方向，再用 Reactome 定位具体反应环节，例如不写「通过 Wnt 通路」，而写「通过抑制 GSK3β 稳定 β‑catenin 激活 TCF/LEF」。</p>
     </div>
   </section>
 

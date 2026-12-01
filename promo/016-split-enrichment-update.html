@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=16;date=2026-06-14;id=016-split-enrichment-update">
-<title>No.016 · 方向性富集（更新版）：通路瘦身策略</title>
+<title>No.016 · 方向性富集：上下调拆分与通路精简</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,15 +271,15 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>方向性富集（更新版）：通路瘦身策略</h1>
-    <p class="lede">把差异基因按方向拆成两张表，再用四道闸门把上百条通路收敛到可读的 3–8 条。</p>
+    <h1>方向性富集：上下调拆分与通路精简</h1>
+    <p class="lede">将差异基因按方向拆成两张表，再按四项标准把上百条通路收敛到 3–8 条。</p>
     <div class="chips"><span class="chip">富集</span><span class="chip">上下调</span><span class="chip">通路瘦身</span></div>
   </header>
 
   <div class="body">
   <section>
     <h2>为什么必须拆开上下调</h2>
-    <p>方向性富集的做法很朴素：把差异基因按 <code>log₂FC</code> 的正负分成两张表，各自做一次 ORA（过表达分析），最后分别解读。理由同样朴素——一次 ORA 只能回答「这批基因在功能上偏向哪」，而把活化与抑制的基因混在一张表里，两股相反的信号会互相稀释：p 值被抬高、富集倍数被压平，最后只剩「免疫相关」这类谁都不得罪的结论。</p>
+    <p>方向性富集的做法直接：把差异基因按 <code>log₂FC</code> 的正负分成两张表，各自做一次 ORA（过表达分析），再分别解读。一次 ORA 只能回答「这批基因在功能上偏向哪」；活化与抑制的基因混在一张表里，两股相反的信号会互相稀释，p 值被抬高、富集倍数被压平，最终只能得到「免疫相关」这类概括性的结论。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>做法</th><th>能回答的问题</th><th>典型丢失</th></tr></thead>
@@ -289,7 +289,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>所以方向性富集不是「更花哨的玩法」，而是把一次模糊的功能描述拆成两条可验证的假设：上调表指向被启动的程序，下调表指向被关闭的程序。</p>
+    <p>方向性富集的作用是把一次概括性的功能描述拆成两条可验证的假设：上调表指向被启动的程序，下调表指向被关闭的程序。</p>
   </section>
   <section>
     <h2>第一步：把基因分成两张表</h2>
@@ -315,11 +315,11 @@ down &lt;- rownames(res)[res$log2FoldChange &lt; <span class="k">-1</span> &amp;
 universe &lt;- rownames(res)   <span class="c"># 背景 = 检验过的基因，不是全基因组注释</span></code></pre>
   </section>
   <section>
-    <h2>第二步：四道闸门做通路瘦身</h2>
-    <p>一次 ORA 常吐出几十到上百条通路，直接读等于没读。下面的顺序不能随意调换：每一步只解决一个问题，前一道闸的结果才决定后一道闸看什么。</p>
+    <h2>第二步：按四项标准精简通路</h2>
+    <p>一次 ORA 常返回几十到上百条通路，直接阅读难以消化。以下顺序不宜调换：每一步只解决一个问题，前一步的结果决定后一步看什么。</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>闸门</th><th>做法</th><th>拿掉什么</th></tr></thead>
+        <thead><tr><th>步骤</th><th>做法</th><th>剔除对象</th></tr></thead>
         <tbody>
           <tr><td>基因数过滤</td><td>命中基因数落在 <strong>10–200</strong></td><td>只有两三个基因的「过窄」通路，与塞进数百个基因的「过泛」通路</td></tr>
           <tr><td>FDR 门槛</td><td><code>q &lt; 0.05</code>（BH 校正）</td><td>校正后仍不显著的噪声</td></tr>
@@ -328,11 +328,11 @@ universe &lt;- rownames(res)   <span class="c"># 背景 = 检验过的基因，�
         </tbody>
       </table>
     </div>
-    <div class="note note-tip"><p><strong>下限为什么取 10：</strong>与 <code>clusterProfiler</code> 的默认 <code>minGSSize = 10</code> 对齐；上限 200 是人为收紧的<em>可调值</em>（其默认 <code>maxGSSize = 500</code>）。通路上限放得越宽，泛通路越容易挤进前排——这一步没有普适数字，只有与本课题匹配的尺度。</p></div>
-    <p>四道闸走完，每个方向通常剩十几条。最后按生物学主线收敛到 <strong>3–8 条</strong>：再多也读不过来，反而淹掉主要结论。</p>
+    <div class="note note-tip"><p><strong>下限取 10 的依据：</strong>与 <code>clusterProfiler</code> 的默认 <code>minGSSize = 10</code> 对齐；上限 200 是人为收紧的<em>可调值</em>（其默认 <code>maxGSSize = 500</code>）。通路上限放得越宽，泛通路越容易挤进前排；这一步不存在通用数值，只有与本课题匹配的尺度。</p></div>
+    <p>四项筛选走完，每个方向通常剩十几条。最后按生物学主线收敛到 <strong>3–8 条</strong>；数量过多会淹没主要结论。</p>
   </section>
   <section>
-    <h2>案例：茉莉酸处理番茄叶片，两种读法差在哪</h2>
+    <h2>案例：茉莉酸处理番茄叶片的两种读法</h2>
     <p>同一批差异基因（<code>|log₂FC| &gt; 1</code> 且 <code>padj &lt; 0.05</code>，上调 547、下调 412），分别用混合 ORA 与方向性 ORA 跑一遍，得到的结论并不等价：</p>
     <div class="table-wrap">
       <table>
@@ -344,7 +344,7 @@ universe &lt;- rownames(res)   <span class="c"># 背景 = 检验过的基因，�
         </tbody>
       </table>
     </div>
-    <div class="note"><p><strong>模拟数据：</strong>上表数值用于演示两种读法的差异，非真实实验结果。可用的结论须四项同向：方向、通路、命中基因数、与表型自洽——本案例里防御通路升高与光合通路下降合起来，才构成植物典型的防御—生长权衡。</p></div>
+    <div class="note"><p><strong>模拟数据：</strong>上表数值用于演示两种读法的差异，非真实实验结果。可用的结论须四项同向：方向、通路、命中基因数、与表型自洽。本案例中防御通路升高与光合通路下降合起来，才构成植物典型的防御—生长权衡。</p></div>
   </section>
   <section>
     <h2>四个常见误区</h2>
@@ -355,20 +355,20 @@ universe &lt;- rownames(res)   <span class="c"># 背景 = 检验过的基因，�
           <tr><td>上下调合并做一次 ORA</td><td>方向性信息被抵销</td><td>按 <code>log₂FC</code> 正负拆成两张表</td></tr>
           <tr><td>按原始 p 值取 Top10</td><td>假阳性，且系统性偏向大通路</td><td>用 BH 校正后的 q 值 + 富集倍数排序</td></tr>
           <tr><td>背景集写成全基因组注释</td><td>p 值系统性偏保守，真信号被压掉</td><td>背景 = 本次检出并参与检验的基因</td></tr>
-          <tr><td>只报通路名，不报命中基因数</td><td>读者无法判断这条通路是否「撑得住」</td><td>表格里带上命中基因数与 <code>GeneRatio</code></td></tr>
+          <tr><td>只报通路名，不报命中基因数</td><td>无法判断该通路的支持力度</td><td>表格里带上命中基因数与 <code>GeneRatio</code></td></tr>
         </tbody>
       </table>
     </div>
-    <p>还有一步常被跳过：把上下调通路放进同一张网络图，看两支是否指向同一个调控枢纽。方向性富集的终点是可验证的机制假设，不是一张通路清单。</p>
+    <p>还有一步常被跳过：把上下调通路放进同一张网络图，检查两支是否指向同一个调控枢纽。方向性富集的终点是可验证的机制假设，而非一份通路清单。</p>
   </section>
 
   <section>
-    <h2>小结</h2>
+    <h2>要点回顾</h2>
     <ul>
-      <li><strong>先分流</strong>——按 <code>log₂FC</code> 正负拆表，背景集锚定本次检出基因；</li>
-      <li><strong>再瘦身</strong>——基因数 10–200 → FDR → 富集倍数 → 生物学审查，四道闸缺一不可；</li>
-      <li><strong>后收敛</strong>——每个方向留 3–8 条主线通路，带方向标签与命中基因数输出；</li>
-      <li><strong>终落点</strong>——把两条方向的路谱并到一张网络图上，提出可验证的机制假设。</li>
+      <li><strong>分流：</strong>按 <code>log₂FC</code> 正负拆表，背景集锚定本次检出基因；</li>
+      <li><strong>精简：</strong>基因数 10–200 → FDR → 富集倍数 → 生物学审查，四项筛选依次执行；</li>
+      <li><strong>收敛：</strong>每个方向留 3–8 条主线通路，带方向标签与命中基因数输出；</li>
+      <li><strong>落点：</strong>把两个方向的通路谱并入同一张网络图，提出可验证的机制假设。</li>
     </ul>
   </section>
 

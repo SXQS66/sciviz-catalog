@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "1.8.0",
-  "updatedAt": "2026-12-01",
+  "version": "1.9.0",
+  "updatedAt": "2026-12-01T10:41:40.428Z",
   "generatedAt": "2026-12-01T08:50:00.000Z",
   "items": [
     {
       "id": "026-de-enrichment-wgcna",
-      "title": "转录组故事线：差异 · 富集 · WGCNA",
-      "summary": "三块分析怎么串成一条能讲的故事线，而不是三张互不相干的图。",
+      "title": "转录组的分析链条：差异、富集与 WGCNA",
+      "summary": "三类分析的先后关系与数据流向，以及候选基因如何逐层收敛。",
       "date": "2026-08-22",
       "tags": [
         "转录组",
@@ -20,7 +20,7 @@
     {
       "id": "019-common-databases",
       "title": "生信常用数据库全景",
-      "summary": "从通用（NCBI / Ensembl / UniProt）到特异（GEO / TCGA / 单细胞）一张图定位。",
+      "summary": "从通用注释库（NCBI、Ensembl、UniProt）到专题数据集（GEO、TCGA）的分类定位。",
       "date": "2026-07-04",
       "tags": [
         "数据库",
@@ -32,8 +32,8 @@
     },
     {
       "id": "020-gene-id-intro",
-      "title": "基因 ID，你真的分清了吗",
-      "summary": "Ensembl / Entrez / Symbol / RefSeq 互转时的坑：版本号、别名、大小写。",
+      "title": "基因 ID 的四种类型与转换方法",
+      "summary": "Ensembl、Entrez、Symbol、RefSeq 之间的转换，以及版本号、别名与大小写造成的常见错误。",
       "date": "2026-07-11",
       "tags": [
         "基因ID",
@@ -45,8 +45,8 @@
     },
     {
       "id": "011-naming-rules",
-      "title": "基因 · 蛋白命名权威指南",
-      "summary": "人 / 小鼠 / 模式生物五页规范：大小写、斜体、别名与旧名，投稿前逐条对。",
+      "title": "基因与蛋白命名规范：人、小鼠与模式生物",
+      "summary": "人、小鼠、果蝇与拟南芥的命名规则：斜体与大小写的区分、同源基因的写法差异，以及投稿前的核对清单。",
       "date": "2026-04-06",
       "tags": [
         "命名规范",
@@ -72,8 +72,8 @@
     },
     {
       "id": "002-aligners",
-      "title": "比对软件三强：STAR · HISAT2 · Bowtie2 怎么选",
-      "summary": "后缀数组还是 FM 索引？为什么 Bowtie2 不能拿来跑常规 RNA-seq？三款比对软件的原理、命令与选型对照。",
+      "title": "RNA-seq 比对软件选型：STAR、HISAT2 与 Bowtie2",
+      "summary": "三款比对软件的索引原理、剪接比对能力、内存需求与常用命令，以及 Bowtie2 不适用于常规 RNA-seq 的原因。",
       "date": "2025-12-12",
       "tags": [
         "STAR",
@@ -86,8 +86,8 @@
     },
     {
       "id": "015-rnaseq-quantification-update",
-      "title": "RNA-seq 定量指南（更新版）",
-      "summary": "Count → RPKM → FPKM → TPM 的换算链条更新，以及最常见的几种错误换算。",
+      "title": "RNA-seq 定量单位：Count、RPKM/FPKM 与 TPM",
+      "summary": "四种单位的换算关系与适用场景，以及常见的换算错误。",
       "date": "2026-06-06",
       "tags": [
         "RNA-seq",
@@ -111,8 +111,8 @@
     },
     {
       "id": "014-log2fc",
-      "title": "Log₂ Fold Change 到底怎么算",
-      "summary": "从原始 counts 到 log₂FC：加不加伪计数、要不要标准化、符号怎么解释。",
+      "title": "Log₂ Fold Change 的计算与解释",
+      "summary": "从原始 counts 到 log₂FC 的换算：是否加伪计数、是否需要标准化，以及符号与阈值的解释。",
       "date": "2026-05-31",
       "tags": [
         "log₂FC",
@@ -124,7 +124,7 @@
     {
       "id": "022-p-value-vs-log2fc",
       "title": "差异分析：p 值 vs log₂FC",
-      "summary": "统计显著不等于生物学重要；双重阈值怎么定，火山图四个角分别是什么。",
+      "summary": "统计显著与生物学幅度的区别、双重阈值的设定方式，以及 FDR 与其余佐证指标的作用。",
       "date": "2026-07-17",
       "tags": [
         "p值",
@@ -149,8 +149,8 @@
     },
     {
       "id": "006-batch-effects",
-      "title": "批次效应：别让它毁掉你的差异分析",
-      "summary": "怎么发现（PCA 双标注）、怎么处理（混淆程度决策表）、为什么校正只能画图不能检验——预防重于补救的完整清单。",
+      "title": "批次效应：识别、处理与设计预防",
+      "summary": "批次效应的来源与表现、按混淆程度选择处理方式，以及为何校正后的表达值只能用于展示。",
       "date": "2026-01-09",
       "tags": [
         "批次效应",
@@ -162,8 +162,8 @@
     },
     {
       "id": "035-pathway-databases",
-      "title": "通路数据库三剑客：GO · KEGG · Reactome",
-      "summary": "GO 注释「是什么」，KEGG 给出「哪条路」，Reactome 拆开「具体怎么走」：三大数据库的分工与联合使用。",
+      "title": "通路数据库的分工：GO、KEGG 与 Reactome",
+      "summary": "GO 提供功能注释，KEGG 提供通路框架，Reactome 提供反应级别的细节：三者的定位与联合使用。",
       "date": "2026-10-26",
       "tags": [
         "GO",
@@ -175,8 +175,8 @@
     },
     {
       "id": "036-go-practical",
-      "title": "GO 富集实战手册：从跑通到读懂",
-      "summary": "R 与 Python 两套完整代码、五个高频误区，以及把条目列表写成生物学故事的三步改写法。",
+      "title": "GO 富集分析：流程、常见误区与结果解读",
+      "summary": "R 与 Python 两套代码、五个常见误区，以及从条目列表形成结论的解读方法。",
       "date": "2026-10-26",
       "tags": [
         "GO富集",
@@ -189,7 +189,7 @@
     {
       "id": "005-gsea-enrichment",
       "title": "富集分析实战：ORA 与 GSEA 双引擎",
-      "summary": "从差异表到富集结果：rank 列表怎么排、背景怎么设、NES 与 leading edge 怎么读，clusterProfiler + fgsea 全套代码。",
+      "summary": "从差异表到富集结果：rank 列表的排序、背景集的设定、NES 与 leading edge 的解读，附 clusterProfiler 与 fgsea 代码。",
       "date": "2026-01-02",
       "tags": [
         "富集",
@@ -201,8 +201,8 @@
     },
     {
       "id": "010-ora-gsea-combined",
-      "title": "ORA + GSEA 联合富集策略",
-      "summary": "超几何检验回答「有没有」，GSEA 回答「趋势在不在」，两套结果怎么合起来读。",
+      "title": "ORA 与 GSEA 的联合富集流程",
+      "summary": "两类方法的输入与统计逻辑、各自适用范围，以及两套结果合并读取、收敛到候选基因的五个步骤。",
       "date": "2026-03-31",
       "tags": [
         "ORA",
@@ -214,8 +214,8 @@
     },
     {
       "id": "016-split-enrichment-update",
-      "title": "方向性富集（更新版）：通路瘦身策略",
-      "summary": "把差异基因按方向拆成两张表，再用四道闸门把上百条通路收敛到可读的 3–8 条。",
+      "title": "方向性富集：上下调拆分与通路精简",
+      "summary": "将差异基因按方向拆成两张表，再按四项标准把上百条通路收敛到 3–8 条。",
       "date": "2026-06-14",
       "tags": [
         "富集",
@@ -227,7 +227,7 @@
     {
       "id": "025-enrichment-taxonomy",
       "title": "富集分析完整十法",
-      "summary": "ORA / GSEA / ssGSEA / GSVA … 十种方法的适用前提与选择路径。",
+      "summary": "ORA、FCS 与拓扑三类方法的适用前提，以及按数据与问题选择方法的路径。",
       "date": "2026-08-16",
       "tags": [
         "富集",
@@ -240,7 +240,7 @@
     {
       "id": "034-enrichment-visualization",
       "title": "富集结果可视化：从条形图到通路地图",
-      "summary": "GO / KEGG 富集结果怎么画：四种总览图型、pathview 通路地图、多组交集花瓣图，附 clusterProfiler R 示例脚本。",
+      "summary": "GO 与 KEGG 富集结果的可视化：四种总览图型、pathview 通路地图与多组交集花瓣图，附 clusterProfiler 示例脚本。",
       "date": "2026-10-26",
       "tags": [
         "富集",
@@ -253,8 +253,8 @@
     },
     {
       "id": "037-wgcna-essentials",
-      "title": "WGCNA 完整实战：从软阈值到模块-性状解读",
-      "summary": "一篇讲完共表达网络：软阈值怎么定、模块怎么验、模块-性状热图怎么读、hub gene 怎么筛——附可复现 R 代码与全流程图解。",
+      "title": "WGCNA 分析流程：软阈值、模块划分与表型关联",
+      "summary": "共表达网络的完整流程：软阈值的确定、模块质量的检查、模块–性状热图的解读与 hub 基因的筛选，附可复现的 R 代码。",
       "date": "2026-10-27",
       "tags": [
         "WGCNA",
@@ -267,8 +267,8 @@
     },
     {
       "id": "029-ip-coip",
-      "title": "互作实验五兄弟：IP / CoIP / ChIP / pull-down / BiFC",
-      "summary": "五种互作验证实验的适用边界，以及各自最常见的假阳性来源。",
+      "title": "互作验证实验：IP、CoIP、Pull-down、RIP 与 ChIP",
+      "summary": "五类互作验证实验的适用条件、操作要点与常见的假阳性来源。",
       "date": "2026-09-12",
       "tags": [
         "IP",
@@ -280,8 +280,8 @@
     },
     {
       "id": "007-color-palettes",
-      "title": "配色三件套：ColorBrewer / colorspace / Coolors",
-      "summary": "离散与连续怎么挑色板、色盲安全怎么保证、临时配色去哪里找现成的。",
+      "title": "科研配色的三类工具：ColorBrewer、colorspace 与 Coolors",
+      "summary": "按数据语义选择色板类型、色盲可读性的验证方法，以及临时配色的取用途径。",
       "date": "2026-01-18",
       "tags": [
         "配色",
@@ -292,8 +292,8 @@
     },
     {
       "id": "038-chart-selection",
-      "title": "先选对图，再谈画法：决策树与导航站",
-      "summary": "From Data to Viz 按数据形状定图型，plottie 按图型找模板：选图困难症的两条出路。",
+      "title": "图表选择的两个工具：From Data to Viz 与 plottie",
+      "summary": "From Data to Viz 按数据形状确定图型，plottie 按图型查找模板，两者配合完成从选图到成图的流程。",
       "date": "2026-10-26",
       "tags": [
         "选图",
@@ -305,8 +305,8 @@
     },
     {
       "id": "027-grafify",
-      "title": "grafify online：绘图 + 统计一体",
-      "summary": "选图、跑统计检验、标显著性一次做完，适合不想写 R 的人。",
+      "title": "grafify online：绘图与统计检验",
+      "summary": "在浏览器中完成绘图、统计检验与显著性标注，无需编写 R 代码。",
       "date": "2026-08-30",
       "tags": [
         "grafify",
@@ -317,13 +317,13 @@
     },
     {
       "id": "033-circular-tree",
-      "title": "Science 神图复刻：环形细胞注释树（R / Python）",
-      "summary": "环状树 + 多轨道热图，R 与 Python 两套完整代码与输入数据。",
+      "title": "环形细胞注释树的绘制：R 与 Python",
+      "summary": "环状树与多轨道热图的构图方法，附 R、Python 两套脚本与同一份输入数据。",
       "date": "2026-10-18",
       "tags": [
         "环状树",
         "多轨道热图",
-        "顶刊复刻",
+        "文献复现",
         "R",
         "Python"
       ],
@@ -344,8 +344,8 @@
     },
     {
       "id": "039-rust-open-source-suite",
-      "title": "Rust 开源生产力三件套：VectorCraft · WordCraft · PhotoCraft",
-      "summary": "三款 Rust 重写的开源「Adobe 平替」实测：共同的架构底色、各自的真实边界，以及该不该现在换过去的选型建议。",
+      "title": "三个 Rust 重写的内容创作工具：VectorCraft、WordCraft 与 PhotoCraft",
+      "summary": "三款以 Rust 重写、分别对标 Illustrator、Word 与 Photoshop 的开源工具：共同的技术路线、各自的成熟度边界，以及当前是否值得替换。",
       "date": "2026-10-26",
       "tags": [
         "Rust",
@@ -357,8 +357,8 @@
     },
     {
       "id": "040-install-svz-zip",
-      "title": "装一次，之后只管加购：SciViz 的安装与更新",
-      "summary": "拿到 zip 和 svz 不知道该先点哪个？这篇只讲一件事——第一次怎么装、以后怎么加装和更新，每一步都配实拍图。",
+      "title": "SciViz 的安装与更新：zip 与 svz 的分工",
+      "summary": "完整包 zip 用于首次安装，加购包 svz 用于后续加装与更新。本文按操作顺序说明两类包的区别、安装步骤、批量安装与常见提示。",
       "date": "2026-10-29",
       "tags": [
         "安装",
@@ -370,8 +370,8 @@
     },
     {
       "id": "041-panel-forge-guide",
-      "title": "37 号 SCI 拼图工作台：把小图拼成一张能投出去的 Figure",
-      "summary": "四张图拼成一张 A4 面板图，间距、编号、字体全得自己盯。37 号把「定画布 → 放图 → 对齐 → 导出」做成一条直线，全程在浏览器本地完成，不用装 R 包。",
+      "title": "37 号 SCI 拼图工作台：多面板图的组装与导出",
+      "summary": "把已完成的小图拼装为符合期刊要求的多面板图：设定画布与网格、导入 SVG 或位图、合并拆分与绘图框对齐、按目标格式导出。处理全部在浏览器本地完成。",
       "date": "2026-12-01",
       "tags": [
         "拼图",

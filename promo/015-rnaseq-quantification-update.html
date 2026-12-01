@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=15;date=2026-06-06;id=015-rnaseq-quantification-update">
-<title>No.015 · RNA-seq 定量指南（更新版）</title>
+<title>No.015 · RNA-seq 定量单位：Count、RPKM/FPKM 与 TPM</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,19 +271,19 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>RNA-seq 定量指南（更新版）</h1>
-    <p class="lede">Count → RPKM → FPKM → TPM 的换算链条更新，以及最常见的几种错误换算。</p>
+    <h1>RNA-seq 定量单位：Count、RPKM/FPKM 与 TPM</h1>
+    <p class="lede">四种单位的换算关系与适用场景，以及常见的换算错误。</p>
     <div class="chips"><span class="chip">RNA-seq</span><span class="chip">定量</span><span class="chip">更新</span></div>
   </header>
 
   <div class="body">
   <section>
     <h2>从原始 reads 到可比的丰度</h2>
-    <p>本文是定量单位推文的全面更新版，把 RNA-seq 定量的四种核心单位放进同一条流水线：<strong>Count</strong> 是 featureCounts / HTSeq 统计出的原始计数，一切的起点；<strong>RPKM / FPKM</strong> 先校文库再校长度，是历史经典的计量方式<sup>1</sup>；<strong>TPM</strong> 先校长度再缩放到每样本总和一百万，是跨样本比较的首选<sup>2</sup>。一句话记住分工：差异分析用 Count，跨样本可视化用 TPM。</p>
+    <p>RNA-seq 定量涉及四种单位，它们在同一条流水线上各有位置：<strong>Count</strong> 是 featureCounts / HTSeq 统计出的原始计数；<strong>RPKM / FPKM</strong> 先校文库再校长度，是较早采用的计量方式<sup>1</sup>；<strong>TPM</strong> 先校长度再缩放到每样本总和一百万，适合跨样本比较<sup>2</sup>。分工可以概括为：差异分析用 Count，跨样本可视化用 TPM。</p>
   </section>
 
   <section>
-    <h2>Count：原始计数，差异分析的底片</h2>
+    <h2>Count：原始计数与差异分析的输入</h2>
     <p>Count 是比对后由 <code>featureCounts</code> / <code>HTSeq</code> 统计到的每个基因的 reads 数。它保留原始统计分布，是 DESeq2<sup>3</sup> / edgeR 等差异分析工具的专用输入——这些模型基于负二项分布直接对计数建模，不需要先做长度校正。</p>
     <div class="note note-warn">
       <p><strong>局限：</strong>Count 同时受文库大小和基因长度影响，不同样本之间、不同基因之间都不能直接比较数值大小，必须交给统计模型处理。</p>
@@ -291,7 +291,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
 
   <section>
-    <h2>RPKM / FPKM：历史上的长度校正</h2>
+    <h2>RPKM / FPKM：先文库、后长度的校正</h2>
     <p>RPKM（单端）在 2008 年由 Mortazavi 等人提出<sup>1</sup>，对 reads 数同时做文库大小与基因长度校正：</p>
     <pre><code><span class="k">RPKM</span> = (<span class="s">10⁹</span> × C) / (N × L)
 C = 比对到该基因的 reads 数（条）
@@ -315,12 +315,12 @@ L = 基因长度（bp）
 ② 缩放至每样本总和 = 1,000,000（消除文库差异）</code></pre>
     <p>顺序交换后，每个样本的 TPM 总和恒定为 10⁶，因此 TPM 反映的是基因在转录组中的<strong>真实相对丰度</strong>，热图、PCA、聚类、多组学整合等跨样本分析都应优先使用 TPM<sup>2</sup>。Salmon、RSEM 等现代定量工具默认输出 TPM。</p>
     <div class="note note-tip">
-      <p><strong>理性看待：</strong>总和恒定使 TPM 在相对丰度层面比 RPKM/FPKM 更稳健，但它仍受注释版本、基因长度估计方式和长度校正假设的影响——TPM 改善了跨样本可比性，并非「完全可信」的绝对定量。</p>
+      <p><strong>说明：</strong>总和恒定使 TPM 在相对丰度层面比 RPKM/FPKM 更稳健，但它仍受注释版本、基因长度估计方式和长度校正假设的影响；TPM 改善的是跨样本可比性，并非绝对定量。</p>
     </div>
   </section>
 
   <section>
-    <h2>四种单位一览：怎么选</h2>
+    <h2>四种单位的对比与选择</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -333,7 +333,7 @@ L = 基因长度（bp）
         </tbody>
       </table>
     </div>
-    <p>标准流程可以概括为一条链：<strong>Count → DESeq2 做差异分析；TPM → 做可视化比较</strong>。从 Count 到 RPKM/FPKM 再到 TPM，计量方式的演进方向始终是让数据回归可解释的相对丰度，而不是追求单一「完美」单位。</p>
+    <p>标准流程可以概括为两条链：<strong>Count 交给 DESeq2 做差异分析，TPM 用于可视化比较</strong>。从 Count 到 RPKM/FPKM 再到 TPM，单位的变化方向是让数值可解释为相对丰度；没有一种单位适用于全部场景。</p>
   </section>
 
   <section>

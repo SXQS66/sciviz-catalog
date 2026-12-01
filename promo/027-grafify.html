@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=27;date=2026-08-30;id=027-grafify">
-<title>No.027 · grafify online：绘图 + 统计一体</title>
+<title>No.027 · grafify online：绘图与统计检验</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,20 +271,20 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>grafify online：绘图 + 统计一体</h1>
-    <p class="lede">选图、跑统计检验、标显著性一次做完，适合不想写 R 的人。</p>
+    <h1>grafify online：绘图与统计检验</h1>
+    <p class="lede">在浏览器中完成绘图、统计检验与显著性标注，无需编写 R 代码。</p>
     <div class="chips"><span class="chip">grafify</span><span class="chip">统计检验</span><span class="chip">绘图</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>三步走完：选图 → 填数据 → 出图</h2>
-    <p>grafify online 把常见统计图（散点 + 均值线、箱线图、Before–After 配对图等）和背后的统计检验打包成三步：左侧选图型，右侧填参数，不用写一行 R 代码。适合没有编程经验、但需要完成数据分析与作图的科研新手、医学生与生物老师。</p>
+    <h2>操作流程：选图、填参数、导出</h2>
+    <p>grafify online 将常见统计图（散点加均值线、箱线图、Before–After 配对图等）与对应的统计检验整合在同一界面：左侧选图型，右侧填参数，无需编写 R 代码。适用于没有编程经验、但需要完成分析与作图的研究生、医学生与教师。</p>
     <figure><img src="assets/027-grafify/grafify_main_page.jpg" alt="grafify 主界面：左侧选图，右侧填参数" loading="lazy"><figcaption>grafify 主界面：左侧选图，右侧填参数</figcaption></figure>
   </section>
 
   <section>
-    <h2>适合谁：一次把图画完、检验跑完</h2>
+    <h2>适用人群</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>人群</th><th>典型场景</th></tr></thead>
@@ -297,7 +297,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>它解决的问题很集中：不装软件（浏览器直接可用）、不记代码（点选变量即可出图）、统计自动生成（含效应量、置信区间、多重校正）、配色色盲友好可直接投稿。</p>
+    <p>主要特点：浏览器直接可用，无需安装；点选变量即可出图，无需记忆代码；统计结果自动生成，含效应量、置信区间与多重校正；配色对色盲友好，可直接用于投稿。</p>
     <p>访问地址：<code><a href="https://grafifyonline.shinyapps.io/grafify/" target="_blank" rel="noopener">grafifyonline.shinyapps.io/grafify/</a></code></p>
   </section>
 
@@ -315,7 +315,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>一个细节值得记住：坐标轴变换与统计是联动的——改成 log 轴后检验结果会跟着更新，不会出现「图上取了对数、检验还用原始值」的口径错位。</p>
+    <p>坐标轴变换与统计结果是联动的：改为 log 轴后检验结果同步更新，不会出现图上取对数、检验仍用原始值的口径错位。</p>
   </section>
 
   <section>
@@ -324,11 +324,11 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
 
   <section>
-    <h2>上手三步</h2>
+    <h2>操作步骤</h2>
     <h3>Step 1 · 准备数据</h3>
-    <p>Excel 或 CSV，tidy 结构（每列一个变量），支持 .xlsx / .xls / .csv / .tsv。官网示例数据可直接加载，先体验再上传自己的；不会整理？照示例数据的列结构摆即可。</p>
+    <p>Excel 或 CSV，tidy 结构（每列一个变量），支持 .xlsx / .xls / .csv / .tsv。官网示例数据可直接加载，可先试用再上传自己的数据；列结构按示例数据排布即可。</p>
     <h3>Step 2 · 选变量出图</h3>
-    <p>在 Graphs 标签页选 X 轴、Y 轴、分组，点「Variables chosen」→「graffy my data」，图即生成；同一份数据可随时换图型，比较哪种表达最清楚。</p>
+    <p>在 Graphs 标签页选 X 轴、Y 轴、分组，点「Variables chosen」→「graffy my data」，图形随即生成；同一份数据可随时更换图型，比较哪种表达更清晰。</p>
     <h3>Step 3 · 分析并导出</h3>
     <p>切到 ANOVAs 标签，选模型类型（简单 / 混合），点「Analyse my data」得到统计结果表与残差诊断图；图可下载为 PNG / SVG / PDF，结果表可直接复制。</p>
   </section>

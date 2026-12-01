@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=26;date=2026-08-22;id=026-de-enrichment-wgcna">
-<title>No.026 · 转录组故事线：差异 · 富集 · WGCNA</title>
+<title>No.026 · 转录组的分析链条：差异、富集与 WGCNA</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,48 +271,48 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>转录组故事线：差异 · 富集 · WGCNA</h1>
-    <p class="lede">三块分析怎么串成一条能讲的故事线，而不是三张互不相干的图。</p>
+    <h1>转录组的分析链条：差异、富集与 WGCNA</h1>
+    <p class="lede">三类分析的先后关系与数据流向，以及候选基因如何逐层收敛。</p>
     <div class="chips"><span class="chip">转录组</span><span class="chip">差异分析</span><span class="chip">富集</span><span class="chip">WGCNA</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>三块分析是递进，不是并列</h2>
-    <p>差异分析、富集分析、WGCNA 常被当成三个可选模块，其实是一条推导链：差异分析给<strong>素材</strong>（哪些基因变了），富集分析给<strong>框架</strong>（这批基因集中干什么），WGCNA<sup>3</sup> 给<strong>核心答案</strong>（哪些基因群和表型最相关）。三块都能单独成文，但只有串起来才构成一条讲得通的故事线。</p>
+    <h2>三类分析的先后关系</h2>
+    <p>差异分析、富集分析、WGCNA 常被当作可独立选用的模块，实际构成一条推导链：差异分析提供<strong>候选基因</strong>（哪些基因发生变化），富集分析给出<strong>功能框架</strong>（这批基因共同参与哪些过程），WGCNA<sup>3</sup> 定位<strong>与性状相关的模块</strong>（哪些基因群与表型最相关）。三类分析都可以单独成文，但按顺序串联时证据链更完整。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>层</th><th>回答的问题</th><th>产出物</th><th>缺了这一层</th></tr></thead>
         <tbody>
-          <tr><td>差异分析</td><td>谁变了？</td><td>DEG 列表 + 火山图 / MA 图</td><td>故事没有切入点</td></tr>
-          <tr><td>富集分析</td><td>往哪变？</td><td>通路表 + 富集图</td><td>数据没有生物学方向</td></tr>
-          <tr><td>WGCNA</td><td>谁主导、谁驱动？</td><td>模块-性状相关 + hub gene</td><td>停在相关性现象，摸不到驱动机制</td></tr>
+          <tr><td>差异分析</td><td>哪些基因发生变化</td><td>DEG 列表 + 火山图 / MA 图</td><td>缺少切入点</td></tr>
+          <tr><td>富集分析</td><td>功能上偏向什么</td><td>通路表 + 富集图</td><td>数据没有生物学方向</td></tr>
+          <tr><td>WGCNA</td><td>哪些模块与性状相关</td><td>模块-性状相关 + hub gene</td><td>停在相关性现象，无法指向驱动机制</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section>
-    <h2>第一层：差异分析给素材</h2>
+    <h2>第一层：差异分析提供候选基因</h2>
     <p>典型问题形如「疾病组 vs 对照组，哪些基因表达发生了稳定变化」。跑完得到 600 上调 + 400 下调、合计 1000 个 DEGs，这就是后续所有分析的原材料（流程见 No.003，阈值口径见 No.014、No.022）。</p>
-    <p>这一层只回答「谁变了」，还没回答「意味着什么」。最常见的两个失误：盯着几个 fold change 极高的基因深挖，却不知道它在整个体系里的角色；或者只做差异、不做后续，文章永远讲不出机制。</p>
+    <p>这一层只回答哪些基因发生变化，不回答变化意味着什么。常见问题有两类：只挑 fold change 最高的几个基因深入，却不清楚它们在体系中的位置；或止步于差异分析，无法给出机制层面的结论。</p>
   </section>
 
   <section>
-    <h2>第二层：富集分析给框架</h2>
+    <h2>第二层：富集分析确定功能方向</h2>
     <p>把这 1000 个基因交给 GO / KEGG / GSEA，问的是另一个问题：它们是各自变化，还是集中指向某些生物学过程？答案往往很具体——「整体集中在炎症激活与能量代谢紊乱」。散乱的基因名单由此有了生物学落脚点，文章也有了大致的故事方向（方法选择见 No.025，方向拆分见 No.016）。</p>
-    <div class="note note-tip"><p><strong>一句话定位：</strong>富集分析是「基因翻译官」——把冷冰冰的基因名，翻译成读者能理解的生物学功能。</p></div>
+    <div class="note note-tip"><p><strong>定位：</strong>富集分析把基因名单转换为可解释的生物学功能。</p></div>
   </section>
 
   <section>
-    <h2>第三层：WGCNA 给核心答案</h2>
-    <p>WGCNA 换了提问方式：不关心单个基因变化多大，而问哪些基因在所有样本里经常一起变化。表达模式相似的基因聚成模块，再看模块与疾病状态、分期、临床性状的相关性——「谁主导、谁驱动」于是有了候选答案。</p>
-    <p>理想的结果是一个闭环：某个模块与疾病状态高度相关，模块内部富集炎症 / 免疫激活功能，且方向与差异分析、富集分析一致。三者同向，机制方向才算被三个独立视角印证过（WGCNA 实操见 No.037）。</p>
+    <h2>第三层：WGCNA 定位与性状相关的模块</h2>
+    <p>WGCNA 关注的问题不同：不针对单个基因的变化幅度，而是哪些基因在各样本中持续共同变化。表达模式相似的基因聚成模块，再计算模块与疾病状态、分期、临床性状的相关性，从而找到「谁主导、谁驱动」的候选。</p>
+    <p>理想结果是各层结论一致：某个模块与疾病状态高度相关，模块内富集炎症或免疫激活功能，且方向与差异分析、富集分析相同。三者同向时，机制方向才得到三个独立视角的印证（WGCNA 实操见 No.037）。</p>
   </section>
 
   <section>
-    <h2>最关键的误区：先筛 DEG 再做 WGCNA</h2>
-    <p>「全部表达基因 → 差异基因 → WGCNA」看着省事，实际是循环论证：基因已经按病例 / 对照筛过一遍，网络自然围绕组间差异建立，最后再说「发现了与疾病相关的模块」——这结论是筛出来的，不是找出来的。</p>
+    <h2>常见错误：先筛 DEG 再做 WGCNA</h2>
+    <p>先得到差异基因再建 WGCNA 网络，看似省事，实际构成循环论证：基因已按病例与对照筛选过一次，网络会围绕组间差异建立，之后再报告「发现与疾病相关的模块」，该结论由筛选方式决定，而非独立发现。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>环节</th><th>错误流程</th><th>推荐流程</th></tr></thead>
@@ -320,16 +320,16 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
           <tr><td>输入</td><td>先取 DEGs 再建网络</td><td>全部表达基因（过滤低表达后）直接建网络</td></tr>
           <tr><td>两条线</td><td>只有一条，彼此纠缠</td><td>差异分析与 WGCNA 各自独立跑</td></tr>
           <tr><td>汇合</td><td>结论必然「相关」</td><td>模块基因 ∩ DEGs，最后才取交集</td></tr>
-          <tr><td>结论强度</td><td>循环论证，审稿人一问就塌</td><td>两个独立视角互相印证</td></tr>
+          <tr><td>结论强度</td><td>循环论证，经不起审稿追问</td><td>两个独立视角互相印证</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note note-warn"><p><strong>交集不等于核心：</strong>交集基因不会因为「出现两次」就自动成为核心基因，还要看方向是否一致——上调的 DEG 落在与表型负相关的模块里，那是反向证据，不能算命中。</p></div>
+    <div class="note note-warn"><p><strong>交集不等于核心：</strong>交集基因不会因为出现两次就自动成为核心基因，还需确认方向一致。上调的 DEG 落在与表型负相关的模块中属于反向证据，不能计入。</p></div>
   </section>
 
   <section>
-    <h2>从交集到核心：一层层收紧</h2>
-    <p>以「WGCNA 模块（500 基因）∩ DEGs（1000 基因）= 80 个交集基因」为起点，真正的候选是这样缩出来的：</p>
+    <h2>从交集到候选基因</h2>
+    <p>以 WGCNA 模块（500 个基因）与 DEGs（1000 个基因）的 80 个交集基因为起点，候选按下列顺序收敛：</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>步骤</th><th>筛什么</th><th>留下什么</th></tr></thead>
@@ -342,7 +342,7 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
         </tbody>
       </table>
     </div>
-    <p>候选基因是缩出来的，不是一次筛出来的。真正拉开文章档次的，也不是会不会写代码，而是能不能把三块分析串成一条有逻辑、有层次、有落点的故事：<strong>差异供素材、富集搭框架、WGCNA 出核心答案</strong>。</p>
+    <p>候选基因需要逐步收敛，而非一次筛选得出。三类分析的价值在于相互衔接：<strong>差异分析提供候选，富集分析给出功能框架，WGCNA 定位与性状相关的模块</strong>。</p>
   </section>
 
   <section>

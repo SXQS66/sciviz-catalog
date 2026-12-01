@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="sciviz-promo" content="no=7;date=2026-01-18;id=007-color-palettes">
-<title>No.007 · 配色三件套：ColorBrewer / colorspace / Coolors</title>
+<title>No.007 · 科研配色的三类工具：ColorBrewer、colorspace 与 Coolors</title>
 <style>
 /* ============================================================
  * SciViz Kit —— 推文正文皮肤（assets/css/promo-article.css）
@@ -271,15 +271,15 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
       <span class="dot"></span>
       <span>SciViz Kit · 推文与教程</span>
     </div>
-    <h1>配色三件套：ColorBrewer / colorspace / Coolors</h1>
-    <p class="lede">离散与连续怎么挑色板、色盲安全怎么保证、临时配色去哪里找现成的。</p>
+    <h1>科研配色的三类工具：ColorBrewer、colorspace 与 Coolors</h1>
+    <p class="lede">按数据语义选择色板类型、色盲可读性的验证方法，以及临时配色的取用途径。</p>
     <div class="chips"><span class="chip">配色</span><span class="chip">色盲安全</span><span class="chip">ColorBrewer</span></div>
   </header>
 
   <div class="body">
   <section>
-    <h2>先分清数据语义，再挑工具</h2>
-    <p>选配色先分清数据语义：分类用 qualitative、大小用 sequential、正负偏离用 diverging。ColorBrewer 按这三类需求提供审校过的色板；colorspace 让你在感知均匀的色彩空间里调板并检查可读性；Coolors 则是临时要一组好看颜色时最快的路。</p>
+    <h2>按数据语义选择色板类型</h2>
+    <p>选色板前先确定数据语义：分类变量用 qualitative，连续量用 sequential，正负偏离用 diverging。ColorBrewer 提供经审校的三类色板；colorspace 可在感知均匀的色彩空间中生成色板并评估可读性；Coolors 适用于临时取用一组配色。</p>
       <div class="table-wrap">
       <table>
         <thead><tr><th>数据语义</th><th>色板类型</th><th>首选入口</th><th>注意</th></tr></thead>
@@ -293,13 +293,13 @@ sup.ref-cite:focus-visible{outline:2px solid var(--brand);outline-offset:3px;
   </section>
   <section>
     <figure><img src="assets/007-color-palettes/colorbrewer.jpg" alt="ColorBrewer：按「分类 / 顺序 / 发散」三类需求取板" loading="lazy"><figcaption>ColorBrewer：按「分类 / 顺序 / 发散」三类需求取板</figcaption></figure>
-    <figure><img src="assets/007-color-palettes/colorspace.jpg" alt="colorspace：先把色彩空间调均匀，再谈好看" loading="lazy"><figcaption>colorspace：先把色彩空间调均匀，再谈好看</figcaption></figure>
-    <figure><img src="assets/007-color-palettes/coolors.jpg" alt="Coolors：临时要一组配色时最快的那条路" loading="lazy"><figcaption>Coolors：临时要一组配色时最快的那条路</figcaption></figure>
+    <figure><img src="assets/007-color-palettes/colorspace.jpg" alt="colorspace：先把色彩空间调均匀，再谈好看" loading="lazy"><figcaption>colorspace：在感知均匀的色彩空间中生成与评估色板</figcaption></figure>
+    <figure><img src="assets/007-color-palettes/coolors.jpg" alt="Coolors：临时要一组配色时最快的那条路" loading="lazy"><figcaption>Coolors：按关键词或随机生成临时配色</figcaption></figure>
       </section>
 
   <section>
     <h2>R 取板速查</h2>
-    <p>两个最常用的 R 取板入口——ColorBrewer 的 RColorBrewer<sup>1</sup> 与感知均匀的 colorspace<sup>2</sup>：</p>
+    <p>两个常用的 R 包：RColorBrewer<sup>1</sup> 与 colorspace<sup>2</sup>：</p>
     <pre><code><span class="k">library</span>(RColorBrewer)
 <span class="k">library</span>(colorspace)
 
