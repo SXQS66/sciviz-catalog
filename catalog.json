@@ -880,9 +880,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/pie.png?v=29fe8478",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4Nr6ZrioyeV",
-      "version": "3.0.0",
-      "changelog": "支持 Excel 输入；标签可拖动带引线；旋转提速且教程与工具栏全量双语",
+      "version": "3.1.0",
+      "changelog": "修复扇区名称模式下上传报错；引线等长且文本贴近扇区；标签样式改为 DOM 实时生效；样本与类别标签可拖拽",
       "versions": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-03",
+          "notes": "修复扇区名称模式下上传报错；引线等长且文本贴近扇区；标签样式改为 DOM 实时生效；样本与类别标签可拖拽"
+        },
         {
           "version": "3.0.0",
           "date": "2026-11-23",
@@ -1032,9 +1037,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/chord.png?v=8fd46aa2",
       "price": "",
       "buyUrl": "https://xhslink.com/m/RgKRXFiKte",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.2.0",
+      "changelog": "分界处刻度数字自动避让不再压字；弧宽与间隙滑杆加下限封顶，不再退化成饼图或空白；提示框改用视口坐标夹边",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-03",
+          "notes": "分界处刻度数字自动避让不再压字；弧宽与间隙滑杆加下限封顶，不再退化成饼图或空白；提示框改用视口坐标夹边"
+        }
+      ],
       "cn": {
         "name": "弦图",
         "scope": "组间流向与共现；比桑基图更适合环形对比",
@@ -1473,9 +1484,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/radar.png?v=4e0ef89b",
       "price": "",
       "buyUrl": "https://xhslink.com/m/9U9wzDV6aDw",
-      "version": "4.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "4.0.1",
+      "changelog": "拖拽态下标题与样本数值标签的光标恢复为 move，重绘后不再退回手型",
+      "versions": [
+        {
+          "version": "4.0.1",
+          "date": "2026-12-03",
+          "notes": "拖拽态下标题与样本数值标签的光标恢复为 move，重绘后不再退回手型"
+        }
+      ],
       "cn": {
         "name": "雷达图",
         "scope": "多指标样本对比；指标数 5–8 时最清楚",
