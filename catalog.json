@@ -1198,9 +1198,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/circle-packing.png?v=0bad38d7",
       "price": "",
       "buyUrl": "",
-      "version": "2.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.3.0",
+      "changelog": "设置顺序标准化；撤销与工程恢复覆盖数据映射、下钻和多选样式；四种手势统一互斥",
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-05",
+          "notes": "设置顺序标准化；撤销与工程恢复覆盖数据映射、下钻和多选样式；四种手势统一互斥"
+        }
+      ],
       "cn": {
         "name": "圆堆积图",
         "scope": "层级占比的面积表达；比旭日图更强调体量",
