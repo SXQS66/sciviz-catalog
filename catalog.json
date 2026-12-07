@@ -55,9 +55,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/heatmap.png?v=31e13adb",
       "price": "",
       "buyUrl": "https://xhslink.com/m/71f8ozIhzfJ",
-      "version": "8.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "8.2.0",
+      "changelog": "新增分段（非均匀）梯度：指定中点并固定为白色，色条等分两半、两个半区各用自己的色板独立映射；三个配色开关互斥",
       "versions": [
+        {
+          "version": "8.2.0",
+          "date": "2026-12-07",
+          "notes": "新增分段（非均匀）梯度：指定中点并固定为白色，色条等分两半、两个半区各用自己的色板独立映射；三个配色开关互斥"
+        },
         {
           "version": "8.1.0",
           "date": "2026-12-07",
