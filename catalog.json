@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2.1.0",
-  "updatedAt": "2026-12-05",
+  "version": "2.2.0",
+  "updatedAt": "2026-12-07",
   "pkg": {
     "version": "",
     "url": "",
@@ -16,9 +16,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/line.png?v=40b11e02",
       "price": "",
       "buyUrl": "",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.2.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "折线 / 趋势图",
         "scope": "时间序列、剂量响应、重复测量趋势；多系列对比",
@@ -49,9 +55,19 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/heatmap.png?v=31e13adb",
       "price": "",
       "buyUrl": "https://xhslink.com/m/71f8ozIhzfJ",
-      "version": "7.9.0",
-      "changelog": "字体选项中文统一为三类写法，帮助文本去掉「内嵌」字样",
+      "version": "8.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "8.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
+        {
+          "version": "8.0.0",
+          "date": "2026-12-07",
+          "notes": "修复导出图例色条丢失渐变（整条变单色）与横向图例方向错误；首屏不再输出无关设置日志"
+        },
         {
           "version": "7.9.0",
           "date": "2026-11-14",
@@ -98,9 +114,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/volcano.png?v=ced09e80",
       "price": "",
       "buyUrl": "https://www.xiaohongshu.com/goods-detail/6895940302d7b00001661a80",
-      "version": "6.8.0",
-      "changelog": "问题修复：大数据集下 SVG / PNG / PDF 导出均输出全部数据点",
+      "version": "6.9.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "6.9.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "6.8.0",
           "date": "2026-11-13",
@@ -142,9 +163,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/meta-volcano.png?v=cfb3333f",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3YpS4GjsuP1",
-      "version": "5.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "5.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "5.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "代谢组火山图",
         "scope": "代谢组差异代谢物筛选；支持 VIP 与 P 值双阈值",
@@ -173,9 +200,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/degs-volcano.png?v=4cabc8d7",
       "price": "",
       "buyUrl": "https://xhslink.com/m/61yDDGTYMgG",
-      "version": "7.3.0",
-      "changelog": "",
-      "versions": [],
+      "version": "7.4.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "7.4.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "多组差异火山图",
         "scope": "多个比较组的差异基因分面展示；分组着色",
@@ -205,9 +238,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-bar.png?v=3f881dcc",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AlE76Fprnul",
-      "version": "7.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "7.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "7.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "富集气泡条形图",
         "scope": "GO / KEGG 富集结果；条目名过长自动换行",
@@ -238,9 +277,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-lollipop.png?v=92383e23",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AnWujsWji1w",
-      "version": "9.5.0",
-      "changelog": "小版本升级：修正垂直布局下通路名与刻度线的对齐与间距",
+      "version": "9.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "9.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "9.5.0",
           "date": "2026-11-10",
@@ -276,9 +320,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-bubble.png?v=ed6f39a2",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1EdB2lxvuSy",
-      "version": "5.3.0",
-      "changelog": "通用 uiHelpers 接管标签/滚动/回顶；设置区统一 form-range + ui-switch；示例图居中并与绘图区等高；滑杆重绘按帧节流",
+      "version": "5.4.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "5.4.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "5.3.0",
           "date": "2026-11-25",
@@ -320,9 +369,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-lollipop.png?v=c595a05d",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8JS9E3Nc7hL",
-      "version": "7.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "7.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "7.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "GSEA 棒棒糖图",
         "scope": "GSEA 结果按 NES 排序；强调方向与大小",
@@ -351,9 +406,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/go-center-bar.png?v=e0e496e9",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1eTwzMuDItM",
-      "version": "3.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "3.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "GO 分组居中条形图",
         "scope": "GO 三大类（BP / CC / MF）分组对比；共轴居中",
@@ -386,9 +447,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-ridge.png?v=6225baeb",
       "price": "",
       "buyUrl": "https://xhslink.com/m/ENYDAZcaTW",
-      "version": "5.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "5.3.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "5.3.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "GSEA 气泡山脊图",
         "scope": "GSEA 结果叠加山脊图；展示富集分布形状",
@@ -418,9 +485,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-sankey.png?v=4119ef37",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AulWUUv5zvv",
-      "version": "6.6.0",
-      "changelog": "小版本升级：修正子设置块贴边，清理教程冗余图标",
+      "version": "6.7.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "6.7.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "6.6.0",
           "date": "2026-11-11",
@@ -458,9 +530,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-chord.png?v=61b43556",
       "price": "",
       "buyUrl": "https://xhslink.com/m/62jr8IObW8a",
-      "version": "3.5.0",
-      "changelog": "内置示例与上传改用 Excel 工作簿；设置区绑定教程步骤并移除图标；通用模块替换与撤销重做上线",
+      "version": "3.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "3.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "3.5.0",
           "date": "2026-11-16",
@@ -488,6 +565,53 @@
       }
     },
     {
+      "id": "enrichment-circle",
+      "addedAt": "2026-12-06",
+      "group": "enrich",
+      "glyph": "enrichcircle",
+      "thumb": "",
+      "price": "",
+      "buyUrl": "",
+      "version": "1.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-06",
+          "notes": "新增四环富集圈图、任意分类分面、共享坐标、自定义配色与工程恢复；支持 CSV/Excel 和 SVG/PNG 导出"
+        }
+      ],
+      "cn": {
+        "name": "富集分析圈图",
+        "scope": "GO / KEGG 分类、背景与入选基因数、富集比例和显著性渐变；支持分面",
+        "tags": [
+          "富集分析",
+          "圈图",
+          "GO",
+          "KEGG",
+          "环形图",
+          "分面"
+        ]
+      },
+      "en": {
+        "name": "Enrichment Circle",
+        "scope": "GO / KEGG categories, background and foreground counts, enrichment ratio and significance gradients; faceted",
+        "tags": [
+          "enrichment",
+          "circle",
+          "GO",
+          "KEGG",
+          "circular",
+          "facet"
+        ]
+      }
+    },
+    {
       "id": "dot-pie",
       "addedAt": "2026-10-24",
       "group": "enrich",
@@ -495,9 +619,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/dot-pie.png?v=13bea886",
       "price": "",
       "buyUrl": "https://xhslink.com/m/26AyG4tQSdu",
-      "version": "2.0.0",
-      "changelog": "期刊预设色板配色饼图分组且可单独改色；新增撤销/重做；设置区 UI 与教程全面优化",
+      "version": "2.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "2.0.0",
           "date": "2026-11-16",
@@ -533,9 +662,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/bubble.png?v=384d2bcf",
       "price": "",
       "buyUrl": "https://xhslink.com/m/2gmr3zv598l",
-      "version": "6.6.0",
-      "changelog": "",
-      "versions": [],
+      "version": "6.7.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "6.7.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "通用气泡图",
         "scope": "三变量编码（x / y / 大小）；富集、组学汇总通用",
@@ -564,9 +699,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/grouped-dot.png?v=0ea524c8",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4H9SDPltkce",
-      "version": "4.5.0",
-      "changelog": "性能优化：默认单栏336；点尺寸按短边收缩；复用js/general通用模块；教程逐面板",
+      "version": "4.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "4.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "4.5.0",
           "date": "2026-11-19",
@@ -608,9 +748,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/cor-heatmap.png?v=601cabb7",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8ocnYAtnRoK",
-      "version": "3.5.0",
-      "changelog": "",
-      "versions": [],
+      "version": "3.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "3.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "相关性热图",
         "scope": "变量两两相关矩阵；显著性星标与聚类排序",
@@ -640,9 +786,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/circular-heatmap.png?v=bcdfb0ca",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3h3fLkhQQe3",
-      "version": "2.5.0",
-      "changelog": "色板默认值修复；标注样式按需显示；聚类树线型/线宽/透明度；帮助按钮与教程逐面板对齐",
+      "version": "2.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "2.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "2.5.0",
           "date": "2026-11-18",
@@ -678,9 +829,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/cluster-enrich.png?v=587e6309",
       "price": "",
       "buyUrl": "https://xhslink.com/m/5fAl4OAKf9E",
-      "version": "1.5.0",
-      "changelog": "",
-      "versions": [],
+      "version": "1.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "1.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "聚类表达 + 富集",
         "scope": "时序 / 分群表达热图与富集结果并排（ClusterGVis 风格）",
@@ -711,9 +868,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/mantel.png?v=65d0925d",
       "price": "",
       "buyUrl": "https://xhslink.com/m/HHcp4m4Bcy",
-      "version": "3.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "3.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "Mantel 检验相关图",
         "scope": "环境因子与距离矩阵的相关；微生物 / 生态多组学",
@@ -744,9 +907,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/matrix-cor.png?v=76efe283",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1FfxGFOdPgG",
-      "version": "3.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "3.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "两组矩阵相关",
         "scope": "模块 × 性状关联；两组矩阵间的相关系数矩阵",
@@ -777,9 +946,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/venn.png?v=8abf9f53",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8c5qKX87Cnb",
-      "version": "3.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "3.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "韦恩图",
         "scope": "2–5 组基因 / OTU 交集；组数少时最直观",
@@ -810,9 +985,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/upset.png?v=2ae7fcfc",
       "price": "",
       "buyUrl": "https://xhslink.com/m/7BYOOSvoY2Z",
-      "version": "6.5.0",
-      "changelog": "",
-      "versions": [],
+      "version": "6.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "6.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "UpSet 图",
         "scope": "5 组以上集合交集；韦恩图放不下时的标准替代",
@@ -841,9 +1022,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/stacked-bar.png?v=a1b2aedd",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3ioAISG2RCh",
-      "version": "6.0.0",
-      "changelog": "新增横向柱状图与逐类配色；设置界面与教程逐面板升级；通用模块替换冗余脚本",
+      "version": "6.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "6.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "6.0.0",
           "date": "2026-11-22",
@@ -880,9 +1066,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/pie.png?v=29fe8478",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4Nr6ZrioyeV",
-      "version": "3.2.0",
-      "changelog": "新增图例排版面板（开关 / 每行列数 / 每块行数）；数值标签半径滑杆可推到外缘",
+      "version": "3.3.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "3.3.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "3.2.0",
           "date": "2026-12-04",
@@ -927,9 +1118,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/sunburst.png?v=9d3d5661",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4wuOWAI7fze",
-      "version": "2.5.0",
-      "changelog": "分组三列布局；颜色设置补齐；期刊预设不溢出；教程与工具栏全面汉化",
+      "version": "2.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "2.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "2.5.0",
           "date": "2026-11-18",
@@ -964,9 +1160,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/flower.png?v=6e7b1da8",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4mLdgYrJLo0",
-      "version": "3.0.0",
-      "changelog": "帮助区全折叠；新增策展色板；Excel 直接输入；导出与 UI 全量通用模块",
+      "version": "3.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "3.0.0",
           "date": "2026-11-23",
@@ -1003,9 +1204,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/network.png?v=7a3042b1",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1RKmBtMTszG",
-      "version": "6.0.0",
-      "changelog": "大版本升级：2–6 层级、叶层去重、隐藏中间层文本、旋转文字正向、撤销/重做、教程重写",
+      "version": "6.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "6.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "6.0.0",
           "date": "2026-11-11",
@@ -1042,9 +1248,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/chord.png?v=8fd46aa2",
       "price": "",
       "buyUrl": "https://xhslink.com/m/RgKRXFiKte",
-      "version": "2.2.0",
-      "changelog": "分界处刻度数字自动避让不再压字；弧宽与间隙滑杆加下限封顶，不再退化成饼图或空白；提示框改用视口坐标夹边",
+      "version": "2.3.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-03",
@@ -1079,9 +1290,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/sankey.png?v=6584f30c",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AL54L4XGrTk",
-      "version": "5.1.0",
-      "changelog": "默认画布 Nature 双栏；完整重绘缓入动效；标签面板改用标准开关/三元对齐胶囊/统一滑块；层级配色接入色板并保留手改；移除未生效控件；首页改造为折叠面板双语教程",
+      "version": "5.2.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "5.2.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "5.1.0",
           "date": "2026-12-04",
@@ -1121,9 +1337,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/path-net.png?v=610a01b3",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1MXmxSdm1qB",
-      "version": "2.5.0",
-      "changelog": "示例路径与设置区体验优化；补齐双语教程、字体与PNG元数据；修复工程恢复",
+      "version": "2.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "2.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "2.5.0",
           "date": "2026-11-25",
@@ -1165,9 +1386,20 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/zi-pi.png?v=5a4d10cd",
       "price": "",
       "buyUrl": "",
-      "version": "1.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "1.3.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "1.3.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-12-05",
+          "notes": "校准数据与论文文档；修正网络示意、字体面板和双语；工程恢复示例及布局，上传解析可验证"
+        }
+      ],
       "cn": {
         "name": "Zi-Pi 共现网络",
         "scope": "微生物 OTU 共现模块与关键类群识别",
@@ -1195,12 +1427,27 @@
       "addedAt": "2026-10-24",
       "group": "relation",
       "glyph": "packing",
-      "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/circle-packing.png?v=0bad38d7",
+      "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/circle-packing.png?v=45922c52",
       "price": "",
       "buyUrl": "",
-      "version": "2.3.0",
-      "changelog": "设置顺序标准化；撤销与工程恢复覆盖数据映射、下钻和多选样式；四种手势统一互斥",
+      "version": "2.4.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "2.4.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
+        {
+          "version": "2.3.2",
+          "date": "2026-12-05",
+          "notes": "统一 i18n 引擎与字段文档；修复下钻历史、分组色和标题位置恢复、动态语言刷新及窄屏上传布局"
+        },
+        {
+          "version": "2.3.1",
+          "date": "2026-12-05",
+          "notes": "修复标题与背景框；SVG 图例可拖动并随工程恢复；窄屏避让；九节双语教程与五级示例齐全"
+        },
         {
           "version": "2.3.0",
           "date": "2026-12-05",
@@ -1235,9 +1482,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/scatter.png?v=2d5157f9",
       "price": "",
       "buyUrl": "https://xhslink.com/m/2YKt14rWtn3",
-      "version": "4.5.0",
-      "changelog": "轴范围独立成面板；字体改用 fontSettingsKit；等比例模式改为正方形且两轴刻度一致；教程逐面板重做",
+      "version": "4.6.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "4.6.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "4.5.0",
           "date": "2026-11-17",
@@ -1272,9 +1524,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/four-quadrant.png?v=38ece8b8",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AHZbTEf0TSI",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.2.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "四象限散点图",
         "scope": "按两条阈值线分区（上调 / 下调 / 不显著）",
@@ -1304,9 +1562,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/nine-quadrant.png?v=39b8c143",
       "price": "",
       "buyUrl": "https://xhslink.com/m/A2xnnpEcOh0",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.2.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "九象限图",
         "scope": "三条阈值线分层筛选；多指标同时设限",
@@ -1335,9 +1599,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/ternary.png?v=8a921080",
       "price": "",
       "buyUrl": "https://xhslink.com/m/6f5NUVGZFhF",
-      "version": "2.0.0",
-      "changelog": "Excel 首选输入与示例修复；尺寸切换、控件状态、撤销重做与双语文档校准",
+      "version": "2.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "2.0.0",
           "date": "2026-11-29",
@@ -1373,9 +1642,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/box-violin.png?v=3972ba30",
       "price": "",
       "buyUrl": "",
-      "version": "2.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.3.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "箱线 / 小提琴图",
         "scope": "分组分布比较；中位数、离散度与离群点",
@@ -1404,9 +1679,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/survival.png?v=ae142ed1",
       "price": "",
       "buyUrl": "https://xhslink.com/m/5sKACdC4i7R",
-      "version": "2.0.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "生存曲线",
         "scope": "随访数据 KM 曲线；风险表与 log-rank",
@@ -1437,9 +1718,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/forest.png?v=e8a4b3fc",
       "price": "",
       "buyUrl": "",
-      "version": "1.4.0",
-      "changelog": "修复撤销重做、无效数据回退与滑杆长标签布局；工程恢复数据和样式；补齐真实示例表及三组高清导出",
+      "version": "1.5.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "1.5.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "1.4.0",
           "date": "2026-12-05",
@@ -1475,9 +1761,25 @@
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "1.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "1.4.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "1.4.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-05",
+          "notes": "新增排名 CSV 与工程恢复；接入统一标题字体和 Excel 导入；修正双语文档、语言记忆及移动端布局"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-11-18",
+          "notes": "新增排名表、高亮与坐标轴控制，支持期刊尺寸及 SVG/PNG/PDF 导出"
+        }
+      ],
       "cn": {
         "name": "排名变化图",
         "scope": "多时间点排序迁移；看谁上升谁掉队",
@@ -1506,9 +1808,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/radar.png?v=4e0ef89b",
       "price": "",
       "buyUrl": "https://xhslink.com/m/9U9wzDV6aDw",
-      "version": "4.0.1",
-      "changelog": "拖拽态下标题与样本数值标签的光标恢复为 move，重绘后不再退回手型",
+      "version": "4.1.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
+        {
+          "version": "4.1.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
         {
           "version": "4.0.1",
           "date": "2026-12-03",
@@ -1543,9 +1850,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/polar-bar.png?v=8614e8c9",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8LUbg0siLI3",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.2.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "极坐标柱状图",
         "scope": "周期性 / 方向性数据；月份、方位、角度分布",
@@ -1575,9 +1888,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/radial-bar.png?v=b6dea96b",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8ccVF2n9rut",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.2.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "径向条形图",
         "scope": "长列表排名紧凑展示；节省横向空间",
@@ -1599,6 +1918,50 @@
       }
     },
     {
+      "id": "complex-circular",
+      "addedAt": "2026-12-07",
+      "group": "shape",
+      "glyph": "radial",
+      "thumb": "",
+      "price": "",
+      "buyUrl": "",
+      "version": "2.2.0",
+      "changelog": "首发：多圈层分类/热图/柱/针点/点线，缺口与外侧四类统计，配色 JSON、工程恢复及 Excel/高清导出",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "notes": "首发：多圈层分类/热图/柱/针点/点线，缺口与外侧四类统计，配色 JSON、工程恢复及 Excel/高清导出"
+        }
+      ],
+      "cn": {
+        "name": "复杂多圈图",
+        "scope": "样本节点、多轨道分类/热图/柱/针点/点线、缺口与外侧箱线/蜂群/小提琴/堆叠统计",
+        "tags": [
+          "多圈图",
+          "环形热图",
+          "临床队列",
+          "箱线图",
+          "蜂群图",
+          "小提琴图",
+          "circos"
+        ]
+      },
+      "en": {
+        "name": "Complex Circular Plot",
+        "scope": "Sample nodes across categorical, heatmap, bar, stem and point-line tracks with gap or outer statistical summaries",
+        "tags": [
+          "circular plot",
+          "circular heatmap",
+          "clinical cohort",
+          "boxplot",
+          "swarmplot",
+          "violin",
+          "stacked bar"
+        ]
+      }
+    },
+    {
       "id": "rose",
       "addedAt": "2026-10-24",
       "group": "shape",
@@ -1606,9 +1969,20 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/rose.png?v=08fc099a",
       "price": "",
       "buyUrl": "",
-      "version": "1.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "1.4.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "1.4.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-05",
+          "notes": "接入共享 i18n、字体、分段控件与 Excel；工程保存原始表、映射、标题和位置，参数自动保存独立分键；修复 PDF miter、恢复异常、示例 B 变换及窄屏布局"
+        }
+      ],
       "cn": {
         "name": "玫瑰图",
         "scope": "方向性强度分布；比极坐标柱更强调轮廓",
@@ -1630,6 +2004,54 @@
       }
     },
     {
+      "id": "seq-logo",
+      "addedAt": "2026-12-06",
+      "group": "omics",
+      "glyph": "seqlogo",
+      "thumb": "",
+      "price": "",
+      "buyUrl": "",
+      "version": "2.2.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "notes": "首发：DNA/RNA/蛋白序列 Logo，信息素/频率、分面、外部轨道与高清导出 / Initial release: DNA/RNA/protein sequence logos, information/frequency, facets, external tracks and high-resolution export"
+        }
+      ],
+      "cn": {
+        "name": "序列 Logo",
+        "scope": "DNA / RNA / 蛋白保守位点、信息素、频率分布、分面与外部轨道",
+        "tags": [
+          "序列logo",
+          "seq logo",
+          "motif",
+          "保守性",
+          "信息素",
+          "FASTA",
+          "sequence"
+        ]
+      },
+      "en": {
+        "name": "Sequence Logo",
+        "scope": "DNA / RNA / protein motifs, information, frequency tracks, facets and external data",
+        "tags": [
+          "sequence logo",
+          "seqlogo",
+          "motif",
+          "conservation",
+          "information",
+          "FASTA"
+        ]
+      }
+    },
+    {
       "id": "panel-forge",
       "addedAt": "2026-10-24",
       "group": "shape",
@@ -1637,9 +2059,20 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/panel-forge.png?v=0a526fcd",
       "price": "",
       "buyUrl": "",
-      "version": "2.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.3.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-11-28",
+          "notes": "拼图版面与子图交互优化；参数面板与教程同步更新"
+        }
+      ],
       "cn": {
         "name": "SCI 拼图",
         "scope": "多子图排版、A/B/C 标注与尺寸对齐；投稿前拼版",
@@ -1670,9 +2103,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/as-te.png?v=087c1dbd",
       "price": "",
       "buyUrl": "",
-      "version": "2.1.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.2.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "可变剪接 · 转座子互作图",
         "scope": "AS 事件与转座子的位置关系；基因组区间可视化",
@@ -1702,9 +2141,15 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/synteny.png?v=0c6d7576",
       "price": "",
       "buyUrl": "",
-      "version": "1.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "1.3.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "1.3.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "共线性图",
         "scope": "多基因组区间比对；物种间同源块与重排",
@@ -1733,9 +2178,15 @@
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "2.2.0",
-      "changelog": "",
-      "versions": [],
+      "version": "2.3.0",
+      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-07",
+          "notes": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致"
+        }
+      ],
       "cn": {
         "name": "地图可视化",
         "scope": "经纬度采样点与区域着色；地理分布与梯度",
