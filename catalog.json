@@ -1852,15 +1852,20 @@
     },
     {
       "id": "ridge-3d",
-      "addedAt": "2026-12-10",
+      "addedAt": "2026-12-12",
       "group": "dist",
       "glyph": "ridge3d",
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "1.0.0",
-      "changelog": "首发：3D 山脊图可视化（WebGL）。支持 long / matrix / KDE 三种数据布局、自动识别与列映射；山脊几何（高度/深度/间距/X 拉伸/平滑）、按组或按高度配色、渐变与调色板、坐标轴与刻度自定义、光照与材质、相机与自动旋转、动画、hover 详情、高清 PNG/PDF 导出、配置 JSON 与数据 CSV 导入导出、工程保存恢复、参数记忆与中英双语 / Initial release: 3D ridge visualizer (WebGL). Three layouts (long / matrix / KDE) with auto-detect and column mapping; ridge geometry, group or height colouring, gradients and palettes, custom axes and ticks, lighting and materials, camera and auto-rotate, animation, hover details, HD PNG/PDF export, config JSON and data CSV import/export, project save/restore, parameter persistence and bilingual UI",
+      "version": "1.1.0",
+      "changelog": "新增参考图式透视相机、倾斜彩底、峰位虚线与层次淡化；视角/密度等实时可调并支持工程恢复，保留经典平面模式",
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-12",
+          "notes": "新增参考图式透视相机、倾斜彩底、峰位虚线与层次淡化；视角/密度等实时可调并支持工程恢复，保留经典平面模式"
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-10",
@@ -1869,11 +1874,12 @@
       ],
       "cn": {
         "name": "山脊图可视化器",
-        "scope": "把多组分布绘制为层叠的半透明密度曲线（joyplot）；支持行 × 序列分组、期刊尺寸与高清导出",
+        "scope": "透视场景与经典平面双模式；支持视角/底面倾斜/高度/线条密度/配色/峰值标注、行 × 序列分组与高清导出",
         "tags": [
           "山脊图",
           "ridge",
           "joyplot",
+          "透视",
           "分布",
           "密度",
           "Canvas"
@@ -1881,10 +1887,11 @@
       },
       "en": {
         "name": "Ridge Plot Visualizer",
-        "scope": "Stack translucent density curves into a publication-style ridgeline (joyplot); rows × series grouping, journal presets, high-resolution export",
+        "scope": "Perspective and classic flat modes; adjustable camera, ground tilt, height, line density, colour and peak guides, rows × series grouping and HD export",
         "tags": [
           "ridge",
           "joyplot",
+          "perspective",
           "distribution",
           "density",
           "Canvas"
