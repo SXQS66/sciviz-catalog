@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2.3.0",
-  "updatedAt": "2026-12-09",
+  "version": "2.4.0",
+  "updatedAt": "2026-12-12",
   "pkg": {
     "version": "",
     "url": "",
@@ -16,9 +16,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/line.png?v=40b11e02",
       "price": "",
       "buyUrl": "",
-      "version": "2.3.0",
-      "changelog": "加购包可携带公共层修复：装一件工具顺带更新核心代码，卡片版本即时刷新",
+      "version": "2.4.0",
+      "changelog": "安装更新包后弹出本次更新内容窗口（说明随包携带）；project 工程条移到左上竖排，Hub 页面布局同步优化",
       "versions": [
+        {
+          "version": "2.4.0",
+          "date": "2026-12-09",
+          "notes": "安装更新包后弹出本次更新内容窗口（说明随包携带）；project 工程条移到左上竖排，Hub 页面布局同步优化"
+        },
         {
           "version": "2.3.0",
           "date": "2026-12-07",
@@ -60,9 +65,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/heatmap.png?v=31e13adb",
       "price": "",
       "buyUrl": "https://xhslink.com/m/71f8ozIhzfJ",
-      "version": "8.2.0",
-      "changelog": "新增分段（非均匀）梯度：指定中点并固定为白色，色条等分两半、两个半区各用自己的色板独立映射；三个配色开关互斥；分段块帮助按钮移入标题行、控件行两端对齐、下拉标签不再截断",
+      "version": "8.3.0",
+      "changelog": "新增分组后坐标轴标签位置切换；分组设置拆成按行/按列/行列同时三块；设置区与绘图区等高滚动；二元/三元胶囊与两端对齐整理；修复分组切换及示例首次加载时图例与主图重叠",
       "versions": [
+        {
+          "version": "8.3.0",
+          "date": "2026-12-11",
+          "notes": "新增分组后坐标轴标签位置切换；分组设置拆成按行/按列/行列同时三块；设置区与绘图区等高滚动；二元/三元胶囊与两端对齐整理；修复分组切换及示例首次加载时图例与主图重叠"
+        },
         {
           "version": "8.2.0",
           "date": "2026-12-07",
@@ -173,9 +183,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/meta-volcano.png?v=cfb3333f",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3YpS4GjsuP1",
-      "version": "6.3.0",
-      "changelog": "新增渐变/离散背景填色透明度滑块（0.1–1，默认 0.8）、点描边设置块（开关/线型/粗细/跟随圆点或自定义颜色/透明度），以及自定义矩形与 x/y 参考线高亮；样式复用通用 SVG 元素控件，标注支持点选编辑与工程存档恢复",
+      "version": "6.4.0",
+      "changelog": "矩形与参考线改为逐个图形管理：新图形自带一套可直接使用的默认样式（浅琥珀填色 + 细琥珀描边 / 实心琥珀线），每个图形在「已添加图形」列表里各自修改坐标、填色、透明度、描边与线型，移除顶部的初始样式面板；列表项精简为一颗跟随主题的胶囊（坐标摘要靠左、展开与删除靠右），点击图内空白或其他设置即可取消选中；选中的线段改为垫底浅色光晕带 + 两端手柄，不再在可见线上叠一条虚线；内置示例改为加载真实的 Excel 文件",
       "versions": [
+        {
+          "version": "6.4.0",
+          "date": "2026-12-10",
+          "notes": "矩形与参考线改为逐个图形管理：新图形自带一套可直接使用的默认样式（浅琥珀填色 + 细琥珀描边 / 实心琥珀线），每个图形在「已添加图形」列表里各自修改坐标、填色、透明度、描边与线型，移除顶部的初始样式面板；列表项精简为一颗跟随主题的胶囊（坐标摘要靠左、展开与删除靠右），点击图内空白或其他设置即可取消选中；选中的线段改为垫底浅色光晕带 + 两端手柄，不再在可见线上叠一条虚线；内置示例改为加载真实的 Excel 文件"
+        },
         {
           "version": "6.3.0",
           "date": "2026-12-09",
@@ -1836,6 +1851,47 @@
       }
     },
     {
+      "id": "ridge-3d",
+      "addedAt": "2026-12-10",
+      "group": "dist",
+      "glyph": "ridge3d",
+      "thumb": "",
+      "price": "",
+      "buyUrl": "",
+      "version": "1.0.0",
+      "changelog": "首发：3D 山脊图可视化（WebGL）。支持 long / matrix / KDE 三种数据布局、自动识别与列映射；山脊几何（高度/深度/间距/X 拉伸/平滑）、按组或按高度配色、渐变与调色板、坐标轴与刻度自定义、光照与材质、相机与自动旋转、动画、hover 详情、高清 PNG/PDF 导出、配置 JSON 与数据 CSV 导入导出、工程保存恢复、参数记忆与中英双语 / Initial release: 3D ridge visualizer (WebGL). Three layouts (long / matrix / KDE) with auto-detect and column mapping; ridge geometry, group or height colouring, gradients and palettes, custom axes and ticks, lighting and materials, camera and auto-rotate, animation, hover details, HD PNG/PDF export, config JSON and data CSV import/export, project save/restore, parameter persistence and bilingual UI",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-10",
+          "notes": "首发：3D 山脊图可视化（WebGL）。支持 long / matrix / KDE 三种数据布局、自动识别与列映射；山脊几何（高度/深度/间距/X 拉伸/平滑）、按组或按高度配色、渐变与调色板、坐标轴与刻度自定义、光照与材质、相机与自动旋转、动画、hover 详情、高清 PNG/PDF 导出、配置 JSON 与数据 CSV 导入导出、工程保存恢复、参数记忆与中英双语 / Initial release: 3D ridge visualizer (WebGL). Three layouts (long / matrix / KDE) with auto-detect and column mapping; ridge geometry, group or height colouring, gradients and palettes, custom axes and ticks, lighting and materials, camera and auto-rotate, animation, hover details, HD PNG/PDF export, config JSON and data CSV import/export, project save/restore, parameter persistence and bilingual UI"
+        }
+      ],
+      "cn": {
+        "name": "山脊图可视化器",
+        "scope": "把多组分布绘制为层叠的半透明密度曲线（joyplot）；支持行 × 序列分组、期刊尺寸与高清导出",
+        "tags": [
+          "山脊图",
+          "ridge",
+          "joyplot",
+          "分布",
+          "密度",
+          "Canvas"
+        ]
+      },
+      "en": {
+        "name": "Ridge Plot Visualizer",
+        "scope": "Stack translucent density curves into a publication-style ridgeline (joyplot); rows × series grouping, journal presets, high-resolution export",
+        "tags": [
+          "ridge",
+          "joyplot",
+          "distribution",
+          "density",
+          "Canvas"
+        ]
+      }
+    },
+    {
       "id": "radar",
       "addedAt": "2026-10-24",
       "group": "shape",
@@ -2094,9 +2150,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/panel-forge.png?v=0a526fcd",
       "price": "",
       "buyUrl": "",
-      "version": "2.3.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.4.0",
+      "changelog": "新增逐面板编号覆盖与四角偏移、图形九宫格/微调/多选统一对齐、导出前风险检查；新字段完整支持撤销与工程恢复",
       "versions": [
+        {
+          "version": "2.4.0",
+          "date": "2026-12-12",
+          "notes": "新增逐面板编号覆盖与四角偏移、图形九宫格/微调/多选统一对齐、导出前风险检查；新字段完整支持撤销与工程恢复"
+        },
         {
           "version": "2.3.0",
           "date": "2026-12-07",
