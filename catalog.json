@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.4.0",
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-17",
   "pkg": {
     "version": "",
     "url": "",
@@ -617,9 +617,14 @@
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "1.1.1",
-      "changelog": "禁用绘图区滚轮/触控板缩放，保留工具栏缩放与平移；扇区标签保持正向并新增字体样式控制；支持 P / 校正 P 直接切换与分面列选择；精简教程并隐藏重复的数据/配置导出面板",
+      "version": "1.1.2",
+      "changelog": "外观调整复用数据准备结果，颜色编辑器与提示框减少重复 DOM；修复慢速导入竞态、语言切换动态刷新和指针捕获异常；通过导出、工程恢复、边界数据与重复重绘回归",
       "versions": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-13",
+          "notes": "外观调整复用数据准备结果，颜色编辑器与提示框减少重复 DOM；修复慢速导入竞态、语言切换动态刷新和指针捕获异常；通过导出、工程恢复、边界数据与重复重绘回归"
+        },
         {
           "version": "1.1.1",
           "date": "2026-12-09",
@@ -1479,7 +1484,7 @@
       "glyph": "packing",
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/circle-packing.png?v=45922c52",
       "price": "",
-      "buyUrl": "",
+      "buyUrl": "https://xhslink.com/m/ADFGRQaX0VW",
       "version": "2.4.0",
       "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
       "versions": [
@@ -1851,16 +1856,74 @@
       }
     },
     {
+      "id": "ci-interval-timeline",
+      "addedAt": "2026-12-13",
+      "group": "dist",
+      "glyph": "ciInterval",
+      "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/ci-interval-timeline.png?v=8eec414b",
+      "price": "",
+      "buyUrl": "",
+      "version": "1.0.0",
+      "changelog": "新增区间时间轴、原始重复值 t 置信区间、事件映射与审计；支持工程恢复和 SVG/PNG/PDF",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-13",
+          "notes": "新增区间时间轴、原始重复值 t 置信区间、事件映射与审计；支持工程恢复和 SVG/PNG/PDF"
+        }
+      ],
+      "cn": {
+        "name": "置信区间区间条图",
+        "scope": "个体时间轴、生命条与手术参考点；多事件估计值/95% CI、原始重复值 t 区间、分组色条和重叠混色",
+        "tags": [
+          "置信区间",
+          "区间条形图",
+          "时间轴",
+          "肿瘤演化",
+          "临床队列",
+          "森林图",
+          "CI"
+        ]
+      },
+      "en": {
+        "name": "CI Interval Timeline",
+        "scope": "Individual timelines with background lifespans and surgery references; multi-event estimates and 95% CIs, t intervals from replicates, status strips and overlap colours",
+        "tags": [
+          "confidence interval",
+          "interval bar",
+          "timeline",
+          "clonal evolution",
+          "clinical cohort",
+          "CI"
+        ]
+      }
+    },
+    {
       "id": "ridge-3d",
       "addedAt": "2026-12-12",
       "group": "dist",
       "glyph": "ridge3d",
-      "thumb": "",
+      "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/ridge-3d.svg?v=c7703ec7",
       "price": "",
       "buyUrl": "",
-      "version": "1.1.0",
-      "changelog": "新增参考图式透视相机、倾斜彩底、峰位虚线与层次淡化；视角/密度等实时可调并支持工程恢复，保留经典平面模式",
+      "version": "1.3.0",
+      "changelog": "支持直接导入/粘贴 Catalog、Sample、Value 原始观测表并自动计算 KDE；所有列可切换映射并实时重绘，提供数据校验、前 5 行预览及原始数据工程恢复，保留长表/矩阵/KDE 兼容",
       "versions": [
+        {
+          "version": "1.3.0",
+          "date": "2026-12-15",
+          "notes": "支持直接导入/粘贴 Catalog、Sample、Value 原始观测表并自动计算 KDE；所有列可切换映射并实时重绘，提供数据校验、前 5 行预览及原始数据工程恢复，保留长表/矩阵/KDE 兼容"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-14",
+          "notes": "新增第三数值轴及自定义范围；均衡首末山脊留白并稳定几何调整时的取景；X 轴整齐刻度与默认标题；修复图例开关，支持图例/文字拖动、样式编辑、多选对齐及工程恢复；画布与交互层同步居中；新增九格品牌图标和真实山脊 SVG 缩略图"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-12-13",
+          "notes": "移除振幅动画与冗余序列开关；修复画布预设/步进/双向尺寸同步、鼠标与触摸视角回写、慢速自动旋转及不适用控件状态"
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-12",
@@ -2023,9 +2086,14 @@
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "2.2.0",
-      "changelog": "首发：多圈层分类/热图/柱/针点/点线，缺口与外侧四类统计，配色 JSON、工程恢复及 Excel/高清导出",
+      "version": "2.2.1",
+      "changelog": "修复真实 SVG 绘图缺失、控件提交与首次图层刷新、长表示例和自动识别、错误行号、工程恢复及导出图形保留；补全外侧分组统计与小提琴 KDE 显示",
       "versions": [
+        {
+          "version": "2.2.1",
+          "date": "2026-12-13",
+          "notes": "修复真实 SVG 绘图缺失、控件提交与首次图层刷新、长表示例和自动识别、错误行号、工程恢复及导出图形保留；补全外侧分组统计与小提琴 KDE 显示"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-07",
@@ -2106,7 +2174,7 @@
       "addedAt": "2026-12-06",
       "group": "omics",
       "glyph": "seqlogo",
-      "thumb": "",
+      "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/seq-logo.svg?v=660ccfe9",
       "price": "",
       "buyUrl": "",
       "version": "2.2.0",
