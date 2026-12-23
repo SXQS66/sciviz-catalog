@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.4.0",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-23",
   "pkg": {
     "version": "",
     "url": "",
@@ -65,9 +65,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/heatmap.png?v=31e13adb",
       "price": "",
       "buyUrl": "https://xhslink.com/m/71f8ozIhzfJ",
-      "version": "8.3.0",
-      "changelog": "新增分组后坐标轴标签位置切换；分组设置拆成按行/按列/行列同时三块；设置区与绘图区等高滚动；二元/三元胶囊与两端对齐整理；修复分组切换及示例首次加载时图例与主图重叠",
+      "version": "8.4.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "8.4.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "8.3.0",
           "date": "2026-12-11",
@@ -134,9 +139,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/volcano.png?v=ced09e80",
       "price": "",
       "buyUrl": "https://www.xiaohongshu.com/goods-detail/6895940302d7b00001661a80",
-      "version": "6.9.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "6.10.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "6.10.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "6.9.0",
           "date": "2026-12-07",
@@ -183,9 +193,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/meta-volcano.png?v=cfb3333f",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3YpS4GjsuP1",
-      "version": "6.4.0",
-      "changelog": "矩形与参考线改为逐个图形管理：新图形自带一套可直接使用的默认样式（浅琥珀填色 + 细琥珀描边 / 实心琥珀线），每个图形在「已添加图形」列表里各自修改坐标、填色、透明度、描边与线型，移除顶部的初始样式面板；列表项精简为一颗跟随主题的胶囊（坐标摘要靠左、展开与删除靠右），点击图内空白或其他设置即可取消选中；选中的线段改为垫底浅色光晕带 + 两端手柄，不再在可见线上叠一条虚线；内置示例改为加载真实的 Excel 文件",
+      "version": "6.5.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "6.5.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "6.4.0",
           "date": "2026-12-10",
@@ -283,9 +298,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-bar.png?v=3f881dcc",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AlE76Fprnul",
-      "version": "7.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "7.2.0",
+      "changelog": "修复 SVG / PNG / PDF 导出无响应；英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "7.2.0",
+          "date": "2026-12-23",
+          "notes": "修复 SVG / PNG / PDF 导出无响应；英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "7.1.0",
           "date": "2026-12-07",
@@ -322,9 +342,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-lollipop.png?v=92383e23",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AnWujsWji1w",
-      "version": "9.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "9.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "9.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "9.6.0",
           "date": "2026-12-07",
@@ -365,9 +390,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-bubble.png?v=ed6f39a2",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1EdB2lxvuSy",
-      "version": "5.4.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "5.5.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "5.5.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "5.4.0",
           "date": "2026-12-07",
@@ -414,9 +444,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-lollipop.png?v=c595a05d",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8JS9E3Nc7hL",
-      "version": "7.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "7.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "7.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "7.1.0",
           "date": "2026-12-07",
@@ -451,9 +486,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/go-center-bar.png?v=e0e496e9",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1eTwzMuDItM",
-      "version": "3.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "3.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "3.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "3.1.0",
           "date": "2026-12-07",
@@ -492,9 +532,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/gsea-ridge.png?v=6225baeb",
       "price": "",
       "buyUrl": "https://xhslink.com/m/ENYDAZcaTW",
-      "version": "5.3.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "5.4.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "5.4.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "5.3.0",
           "date": "2026-12-07",
@@ -575,9 +620,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/enrich-chord.png?v=61b43556",
       "price": "",
       "buyUrl": "https://xhslink.com/m/62jr8IObW8a",
-      "version": "3.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "3.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "3.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "3.6.0",
           "date": "2026-12-07",
@@ -617,9 +667,14 @@
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "1.1.2",
-      "changelog": "外观调整复用数据准备结果，颜色编辑器与提示框减少重复 DOM；修复慢速导入竞态、语言切换动态刷新和指针捕获异常；通过导出、工程恢复、边界数据与重复重绘回归",
+      "version": "1.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.1.2",
           "date": "2026-12-13",
@@ -674,9 +729,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/dot-pie.png?v=13bea886",
       "price": "",
       "buyUrl": "https://xhslink.com/m/26AyG4tQSdu",
-      "version": "2.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.1.0",
           "date": "2026-12-07",
@@ -717,9 +777,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/bubble.png?v=384d2bcf",
       "price": "",
       "buyUrl": "https://xhslink.com/m/2gmr3zv598l",
-      "version": "6.7.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "6.8.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "6.8.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "6.7.0",
           "date": "2026-12-07",
@@ -754,9 +819,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/grouped-dot.png?v=0ea524c8",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4H9SDPltkce",
-      "version": "4.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "4.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "4.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "4.6.0",
           "date": "2026-12-07",
@@ -803,9 +873,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/cor-heatmap.png?v=601cabb7",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8ocnYAtnRoK",
-      "version": "3.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "3.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "3.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "3.6.0",
           "date": "2026-12-07",
@@ -841,9 +916,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/circular-heatmap.png?v=bcdfb0ca",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3h3fLkhQQe3",
-      "version": "2.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.6.0",
           "date": "2026-12-07",
@@ -884,9 +964,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/cluster-enrich.png?v=587e6309",
       "price": "",
       "buyUrl": "https://xhslink.com/m/5fAl4OAKf9E",
-      "version": "1.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "1.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.6.0",
           "date": "2026-12-07",
@@ -923,9 +1008,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/mantel.png?v=65d0925d",
       "price": "",
       "buyUrl": "https://xhslink.com/m/HHcp4m4Bcy",
-      "version": "3.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "3.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "3.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "3.1.0",
           "date": "2026-12-07",
@@ -962,9 +1052,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/matrix-cor.png?v=76efe283",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1FfxGFOdPgG",
-      "version": "3.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "3.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "3.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "3.1.0",
           "date": "2026-12-07",
@@ -1001,9 +1096,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/venn.png?v=8abf9f53",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8c5qKX87Cnb",
-      "version": "3.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "3.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "3.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "3.1.0",
           "date": "2026-12-07",
@@ -1040,9 +1140,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/upset.png?v=2ae7fcfc",
       "price": "",
       "buyUrl": "https://xhslink.com/m/7BYOOSvoY2Z",
-      "version": "6.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "6.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "6.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "6.6.0",
           "date": "2026-12-07",
@@ -1077,9 +1182,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/stacked-bar.png?v=a1b2aedd",
       "price": "",
       "buyUrl": "https://xhslink.com/m/3ioAISG2RCh",
-      "version": "6.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "6.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "6.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "6.1.0",
           "date": "2026-12-07",
@@ -1121,9 +1231,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/pie.png?v=29fe8478",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4Nr6ZrioyeV",
-      "version": "3.3.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "3.4.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "3.4.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "3.3.0",
           "date": "2026-12-07",
@@ -1173,9 +1288,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/sunburst.png?v=9d3d5661",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4wuOWAI7fze",
-      "version": "2.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.6.0",
           "date": "2026-12-07",
@@ -1215,9 +1335,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/flower.png?v=6e7b1da8",
       "price": "",
       "buyUrl": "https://xhslink.com/m/4mLdgYrJLo0",
-      "version": "3.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "3.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "3.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "3.1.0",
           "date": "2026-12-07",
@@ -1259,9 +1384,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/network.png?v=7a3042b1",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1RKmBtMTszG",
-      "version": "6.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "6.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "6.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "6.1.0",
           "date": "2026-12-07",
@@ -1303,9 +1433,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/chord.png?v=8fd46aa2",
       "price": "",
       "buyUrl": "https://xhslink.com/m/RgKRXFiKte",
-      "version": "2.3.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.4.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.4.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.3.0",
           "date": "2026-12-07",
@@ -1345,9 +1480,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/sankey.png?v=6584f30c",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AL54L4XGrTk",
-      "version": "5.2.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "5.3.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "5.3.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "5.2.0",
           "date": "2026-12-07",
@@ -1392,9 +1532,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/path-net.png?v=610a01b3",
       "price": "",
       "buyUrl": "https://xhslink.com/m/1MXmxSdm1qB",
-      "version": "2.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.6.0",
           "date": "2026-12-07",
@@ -1441,9 +1586,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/zi-pi.png?v=5a4d10cd",
       "price": "",
       "buyUrl": "",
-      "version": "1.3.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "1.4.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.4.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.3.0",
           "date": "2026-12-07",
@@ -1537,9 +1687,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/scatter.png?v=2d5157f9",
       "price": "",
       "buyUrl": "https://xhslink.com/m/2YKt14rWtn3",
-      "version": "4.6.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "4.7.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "4.7.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "4.6.0",
           "date": "2026-12-07",
@@ -1579,9 +1734,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/four-quadrant.png?v=38ece8b8",
       "price": "",
       "buyUrl": "https://xhslink.com/m/AHZbTEf0TSI",
-      "version": "2.2.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.3.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-07",
@@ -1617,9 +1777,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/nine-quadrant.png?v=39b8c143",
       "price": "",
       "buyUrl": "https://xhslink.com/m/A2xnnpEcOh0",
-      "version": "2.2.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.3.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-07",
@@ -1654,9 +1819,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/ternary.png?v=8a921080",
       "price": "",
       "buyUrl": "https://xhslink.com/m/6f5NUVGZFhF",
-      "version": "2.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.1.0",
           "date": "2026-12-07",
@@ -1734,9 +1904,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/survival.png?v=ae142ed1",
       "price": "",
       "buyUrl": "https://xhslink.com/m/5sKACdC4i7R",
-      "version": "2.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.1.0",
           "date": "2026-12-07",
@@ -1773,9 +1948,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/forest.png?v=e8a4b3fc",
       "price": "",
       "buyUrl": "",
-      "version": "1.5.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "1.6.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.6.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.5.0",
           "date": "2026-12-07",
@@ -1816,9 +1996,14 @@
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "1.4.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "1.5.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.5.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.4.0",
           "date": "2026-12-07",
@@ -1863,9 +2048,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/ci-interval-timeline.png?v=8eec414b",
       "price": "",
       "buyUrl": "",
-      "version": "1.0.0",
-      "changelog": "新增区间时间轴、原始重复值 t 置信区间、事件映射与审计；支持工程恢复和 SVG/PNG/PDF",
+      "version": "1.1.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-13",
@@ -1906,9 +2096,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/ridge-3d.svg?v=c7703ec7",
       "price": "",
       "buyUrl": "",
-      "version": "1.3.0",
-      "changelog": "支持直接导入/粘贴 Catalog、Sample、Value 原始观测表并自动计算 KDE；所有列可切换映射并实时重绘，提供数据校验、前 5 行预览及原始数据工程恢复，保留长表/矩阵/KDE 兼容",
+      "version": "1.4.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.4.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.3.0",
           "date": "2026-12-15",
@@ -1969,9 +2164,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/radar.png?v=4e0ef89b",
       "price": "",
       "buyUrl": "https://xhslink.com/m/9U9wzDV6aDw",
-      "version": "4.1.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "4.2.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "4.2.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "4.1.0",
           "date": "2026-12-07",
@@ -2011,9 +2211,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/polar-bar.png?v=8614e8c9",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8LUbg0siLI3",
-      "version": "2.2.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.3.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-07",
@@ -2049,9 +2254,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/radial-bar.png?v=b6dea96b",
       "price": "",
       "buyUrl": "https://xhslink.com/m/8ccVF2n9rut",
-      "version": "2.2.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.3.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-07",
@@ -2086,9 +2296,14 @@
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "2.2.1",
-      "changelog": "修复真实 SVG 绘图缺失、控件提交与首次图层刷新、长表示例和自动识别、错误行号、工程恢复及导出图形保留；补全外侧分组统计与小提琴 KDE 显示",
+      "version": "2.3.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.2.1",
           "date": "2026-12-13",
@@ -2135,9 +2350,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/rose.png?v=08fc099a",
       "price": "",
       "buyUrl": "",
-      "version": "1.4.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "1.5.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.5.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.4.0",
           "date": "2026-12-07",
@@ -2177,9 +2397,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/seq-logo.svg?v=660ccfe9",
       "price": "",
       "buyUrl": "",
-      "version": "2.2.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.3.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-07",
@@ -2225,9 +2450,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/panel-forge.png?v=0a526fcd",
       "price": "",
       "buyUrl": "",
-      "version": "2.4.0",
-      "changelog": "新增逐面板编号覆盖与四角偏移、图形九宫格/微调/多选统一对齐、导出前风险检查；新字段完整支持撤销与工程恢复",
+      "version": "2.5.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.5.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.4.0",
           "date": "2026-12-12",
@@ -2274,9 +2504,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/as-te.png?v=087c1dbd",
       "price": "",
       "buyUrl": "",
-      "version": "2.2.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.3.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-07",
@@ -2312,9 +2547,14 @@
       "thumb": "https://sxqs66.github.io/sciviz-catalog/thumbs/synteny.png?v=0c6d7576",
       "price": "",
       "buyUrl": "",
-      "version": "1.3.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "1.4.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "1.4.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "1.3.0",
           "date": "2026-12-07",
@@ -2349,9 +2589,14 @@
       "thumb": "",
       "price": "",
       "buyUrl": "",
-      "version": "2.3.0",
-      "changelog": "修复导出输出问题：PNG / SVG / PDF 与屏幕一致",
+      "version": "2.4.0",
+      "changelog": "英文模式按钮简化为 Drag / Edit / Select",
       "versions": [
+        {
+          "version": "2.4.0",
+          "date": "2026-12-23",
+          "notes": "英文模式按钮简化为 Drag / Edit / Select"
+        },
         {
           "version": "2.3.0",
           "date": "2026-12-07",
